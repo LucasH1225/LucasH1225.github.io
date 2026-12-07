@@ -1,0 +1,1495 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-BDTMv4pMJMiT70D0Nc2O0U6wf27PezFJ0L+wkblvRBk=' 'sha256-Nb3jlwUU0NyvdUIXaFYlKL7tZ3qdFIbEnfL9CDA2g7E=' 'strict-dynamic'; style-src 'unsafe-inline'; connect-src https://api.github.com; img-src blob:; font-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Capture</title>
+<style>
+:root {
+  --bg: #f6f5f2; --panel: #ffffff; --text: #1d1d1b; --muted: #6b6a66; --line: #e2e0da;
+  --owner: #e7efff; --owner-line: #c9d8f5; --accent: #2f5fd0; --ok: #1f7a44; --warn: #a15c00;
+  --bad: #b3261e; --code: #f0eee9;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #161615; --panel: #1f1f1d; --text: #ecebe6; --muted: #a09e97; --line: #34332f;
+    --owner: #1d2a44; --owner-line: #2d4170; --accent: #8fb0ff; --ok: #6fd39a; --warn: #f0b45a;
+    --bad: #ff8a80; --code: #2a2a27;
+  }
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+body { background: var(--bg); color: var(--text); font: 15px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", sans-serif; }
+header { position: sticky; top: 0; z-index: 5; background: var(--panel); border-bottom: 1px solid var(--line); }
+.bar { max-width: 960px; margin: 0 auto; padding: 8px 16px; display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.bar h1 { font-size: 16px; margin: 0; font-weight: 600; }
+.state { font-size: 13px; color: var(--muted); margin-left: auto; display: flex; flex-wrap: wrap; gap: 4px 10px; align-items: center; }
+.dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: var(--muted); margin-right: 4px; vertical-align: middle; }
+.dot.on { background: var(--warn); animation: pulse 1.2s infinite; }
+.dot.idle { background: var(--ok); }
+.dot.err { background: var(--bad); }
+@keyframes pulse { 50% { opacity: .3; } }
+nav { display: flex; gap: 4px; max-width: 960px; margin: 0 auto; padding: 0 16px; }
+nav button { background: none; border: 0; border-bottom: 2px solid transparent; color: var(--muted); padding: 6px 10px; font: inherit; cursor: pointer; }
+nav button[aria-selected="true"] { color: var(--text); border-bottom-color: var(--accent); }
+main { max-width: 960px; margin: 0 auto; padding: 12px 16px 16px; }
+section[hidden] { display: none; }
+main, .msg, .card, .md { min-width: 0; max-width: 100%; }
+body { overflow-x: hidden; }
+#chat { padding-bottom: 150px; }
+.msg { margin: 10px 0; padding: 10px 12px; border-radius: 10px; background: var(--panel); border: 1px solid var(--line); overflow-wrap: anywhere; }
+.msg.owner { background: var(--owner); border-color: var(--owner-line); margin-left: 12%; white-space: pre-wrap; }
+.msg.system { background: none; border: 0; text-align: center; color: var(--muted); font-size: 13px; }
+.meta { font-size: 12px; color: var(--muted); margin-bottom: 4px; white-space: normal; }
+.md h1, .md h2, .md h3, .md h4 { margin: 12px 0 6px; line-height: 1.3; }
+.md h1 { font-size: 19px; } .md h2 { font-size: 17px; } .md h3, .md h4 { font-size: 15px; }
+.md p { margin: 6px 0; }
+.md ul, .md ol { margin: 6px 0; padding-left: 22px; }
+.md code { background: var(--code); padding: 1px 4px; border-radius: 4px; font: 13px/1.4 ui-monospace, Menlo, monospace; }
+.md pre { background: var(--code); padding: 10px; border-radius: 6px; overflow-x: auto; }
+.md pre code { padding: 0; background: none; }
+.md blockquote { margin: 6px 0; padding-left: 10px; border-left: 3px solid var(--line); color: var(--muted); }
+.md hr { border: 0; border-top: 1px solid var(--line); }
+.md .tw { overflow-x: auto; }
+.md table { border-collapse: collapse; margin: 6px 0; font-size: 14px; }
+.md th, .md td { border: 1px solid var(--line); padding: 4px 8px; text-align: left; vertical-align: top; }
+a { color: var(--accent); }
+.composer { position: fixed; bottom: 0; left: 0; right: 0; background: var(--panel); border-top: 1px solid var(--line); z-index: 5; }
+.composer .in { max-width: 960px; margin: 0 auto; padding: 8px 16px; display: flex; gap: 8px; align-items: flex-end; }
+.composer textarea { flex: 1; min-height: 44px; max-height: 40vh; resize: vertical; padding: 8px; border-radius: 8px; border: 1px solid var(--line); background: var(--bg); color: var(--text); font: inherit; }
+.composer button { padding: 10px 16px; border-radius: 8px; border: 0; background: var(--accent); color: #fff; font: inherit; font-weight: 600; cursor: pointer; }
+@media (prefers-color-scheme: dark) { .composer button { color: #10131a; } }
+.composer button:disabled { opacity: .5; cursor: default; }
+.sendinfo { max-width: 960px; margin: 0 auto; padding: 0 16px 6px; font-size: 12px; color: var(--muted); min-height: 18px; }
+.sendinfo.err { color: var(--bad); }
+.card { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; margin: 10px 0; overflow-wrap: anywhere; }
+.card h3 { margin: 0 0 4px; font-size: 15px; }
+.tag { display: inline-block; font-size: 12px; padding: 1px 8px; border-radius: 10px; border: 1px solid var(--line); color: var(--muted); }
+.tag.running { color: var(--warn); border-color: var(--warn); }
+.tag.completed { color: var(--ok); border-color: var(--ok); }
+.tag.failed, .tag.killed { color: var(--bad); border-color: var(--bad); }
+details summary { cursor: pointer; color: var(--accent); font-size: 13px; margin-top: 6px; }
+.small { font-size: 13px; color: var(--muted); }
+.row { padding: 6px 0; border-bottom: 1px solid var(--line); font-size: 14px; }
+.row:last-child { border-bottom: 0; }
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 10px; }
+.big { font-size: 20px; font-weight: 600; }
+.click { margin: 8px max(16px, calc((100% - 928px) / 2)) 8px; padding: 8px 12px; border: 1px solid var(--warn); border-radius: 8px; background: var(--panel); color: var(--text); }
+.click b { color: var(--warn); }
+.click pre { max-height: 30vh; overflow: auto; margin: 6px 0 0; white-space: pre-wrap; overflow-wrap: anywhere; font: 13px/1.4 ui-monospace, Menlo, monospace; color: var(--muted); }
+.chanbar { display: flex; flex-wrap: wrap; gap: 6px; max-width: 960px; margin: 0 auto; padding: 6px 16px 8px; }
+.chanbar[hidden] { display: none; }
+.chanbtn { flex: 0 0 auto; min-height: 42px; display: flex; align-items: center; gap: 6px; padding: 6px 14px; border-radius: 21px; border: 1px solid var(--line); background: var(--bg); color: var(--text); font: inherit; font-size: 14px; cursor: pointer; max-width: 82vw; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; touch-action: manipulation; }
+.chanbtn[aria-pressed="true"] { border-color: var(--accent); background: var(--owner); font-weight: 600; }
+.chanbtn .dot { margin-right: 0; flex: 0 0 auto; }
+.chanst { color: var(--muted); font-size: 12px; font-weight: 400; }
+@media (max-width: 520px) { .chanst { display: none; } .chanbtn { max-width: calc(100vw - 32px); } }
+.dot.warn { background: var(--warn); }
+.msg.progress { background: none; border-style: dashed; color: var(--muted); font-size: 14px; }
+pre.screen { background: var(--code); padding: 10px; border-radius: 6px; margin: 6px 0; max-width: 100%; overflow-x: auto; white-space: pre-wrap; overflow-wrap: anywhere; font: 12px/1.35 ui-monospace, Menlo, monospace; }
+.viewnote { font-size: 12px; color: var(--muted); margin: 8px 0; }
+.grouph { font-size: 14px; color: var(--muted); margin: 14px 0 4px; font-weight: 600; }
+.more { display: block; margin: 8px auto; background: none; border: 1px solid var(--line); color: var(--muted); border-radius: 8px; padding: 4px 12px; font: inherit; font-size: 13px; cursor: pointer; }
+nav { overflow-x: auto; scrollbar-width: none; }
+nav button { white-space: nowrap; flex: 0 0 auto; }
+@media (max-width: 520px) { nav { gap: 0; padding: 0 8px; } nav button { padding: 6px 7px; } }
+.pvbadge { display: inline-block; min-width: 18px; padding: 0 5px; border-radius: 9px; background: var(--bad); color: #fff; font-size: 11px; font-weight: 700; line-height: 18px; text-align: center; }
+.pvbadge[hidden] { display: none; }
+@media (prefers-color-scheme: dark) { .pvbadge { color: #10131a; } }
+.pvset { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; margin: 10px 0; padding: 0 12px; overflow-wrap: anywhere; }
+.pvset > summary { list-style: none; padding: 10px 0; color: var(--text); font-size: 15px; margin: 0; }
+.pvset > summary::-webkit-details-marker { display: none; }
+.pvset > summary::before { content: "▸ "; color: var(--muted); }
+.pvset[open] > summary::before { content: "▾ "; }
+.pvset > summary b { font-weight: 600; }
+.pvq { border-left: 3px solid var(--warn); padding: 4px 10px; margin: 8px 0; background: var(--bg); border-radius: 0 6px 6px 0; }
+.pvitem { margin: 12px 0 16px; }
+.pvframe { width: 100%; background: var(--code); border: 1px solid var(--line); border-radius: 6px; display: flex; align-items: center; justify-content: center; overflow: hidden; padding: 0; cursor: zoom-in; color: var(--muted); font: inherit; font-size: 13px; touch-action: manipulation; }
+.pvframe img { display: block; width: 100%; height: 100%; object-fit: contain; }
+.pvitem figcaption { font-size: 14px; margin-top: 4px; }
+.pvviewer { position: fixed; inset: 0; z-index: 50; background: rgba(0, 0, 0, .92); display: flex; flex-direction: column; }
+.pvviewer[hidden] { display: none; }
+.pvvbar { display: flex; align-items: center; gap: 8px; padding: 8px 12px; color: #eee; font-size: 13px; }
+.pvvbar span { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.pvvbar button { flex: 0 0 auto; min-height: 40px; padding: 6px 14px; border-radius: 8px; border: 1px solid #666; background: #222; color: #fff; font: inherit; cursor: pointer; }
+.pvvscroll { flex: 1; overflow: auto; -webkit-overflow-scrolling: touch; touch-action: pan-x pan-y pinch-zoom; }
+.pvvscroll img { display: block; margin: auto; }
+.pvvscroll.fit { display: flex; align-items: center; justify-content: center; }
+.pvvscroll.fit img { max-width: 100%; max-height: 100%; object-fit: contain; }
+.gameov { position: fixed; inset: 0; z-index: 60; background: #000; display: flex; flex-direction: column; }
+.gamebar { display: flex; align-items: center; gap: 8px; padding: 6px 12px; color: #eee; font-size: 13px; }
+.gamebar span { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.gamebar button, .playbtn { flex: 0 0 auto; min-height: 40px; padding: 6px 14px; border-radius: 8px; border: 1px solid #666; background: #222; color: #fff; font: inherit; cursor: pointer; }
+.playbtn { background: var(--accent); border: 0; font-weight: 600; margin-top: 6px; }
+@media (prefers-color-scheme: dark) { .playbtn { color: #10131a; } }
+.playbtn:disabled { opacity: .5; cursor: default; }
+.gamearea { flex: 1; min-height: 0; display: flex; align-items: center; justify-content: center; }
+.gamestage { width: min(100vw, calc((100vh - 52px) * 16 / 9)); width: min(100vw, calc((100dvh - 52px) * 16 / 9)); aspect-ratio: 16 / 9; background: #000; }
+.gamestage iframe { display: block; width: 100%; height: 100%; border: 0; }
+.gamenote { color: #ccc; padding: 0 12px 6px; min-height: 0; }
+.healthline { margin: 6px max(16px, calc((100% - 928px) / 2)); padding: 6px 12px; border-radius: 8px; border: 1px solid var(--warn); color: var(--warn); background: var(--panel); font-size: 14px; }
+.healthline[hidden] { display: none; }
+.ownpics { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+.ownpics img { width: 72px; height: 72px; object-fit: cover; border-radius: 6px; border: 1px solid var(--owner-line); }
+.skip { position: absolute; left: -9999px; }
+.skip:focus { left: 8px; top: 8px; z-index: 10; background: var(--panel); padding: 4px 8px; }
+.login { max-width: 520px; margin: 32px auto; }
+.login input { width: 100%; padding: 10px; border-radius: 8px; border: 1px solid var(--line); background: var(--bg); color: var(--text); font: 14px ui-monospace, Menlo, monospace; }
+.login button, .linkbtn { margin-top: 10px; padding: 10px 16px; border-radius: 8px; border: 0; background: var(--accent); color: #fff; font: inherit; font-weight: 600; cursor: pointer; }
+@media (prefers-color-scheme: dark) { .login button { color: #10131a; } }
+.linkbtn { background: none; color: var(--muted); border: 1px solid var(--line); padding: 2px 8px; margin: 0; font-size: 12px; font-weight: 400; }
+.alert { margin: 8px max(16px, calc((100% - 928px) / 2)) 8px; padding: 8px 12px; border-radius: 8px; border: 1px solid var(--bad); color: var(--bad); background: var(--panel); font-size: 14px; }
+.sends { max-width: 960px; margin: 0 auto; padding: 0 16px 6px; font-size: 12px; color: var(--muted); }
+.sends .ok { color: var(--ok); } .sends .bad { color: var(--bad); } .sends .warn { color: var(--warn); }
+.sends { max-height: 38vh; overflow-y: auto; }
+.sendrec { padding: 3px 0; }
+.sendtext { margin: 4px 0; padding: 6px 8px; border-radius: 6px; background: var(--owner); border: 1px solid var(--owner-line); color: var(--text); white-space: pre-wrap; overflow-wrap: anywhere; max-height: 7.5em; overflow-y: auto; font-size: 13px; }
+.sendbtns button { margin: 2px 6px 2px 0; padding: 4px 10px; border-radius: 6px; border: 1px solid var(--line); background: var(--bg); color: var(--text); font: inherit; font-size: 13px; cursor: pointer; min-height: 32px; }
+.thumbs { max-width: 960px; margin: 0 auto; padding: 8px 16px 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.thumbs[hidden] { display: none; }
+.thumb { position: relative; width: 64px; height: 64px; border-radius: 6px; overflow: hidden; border: 1px solid var(--line); background: var(--code); font-size: 11px; color: var(--muted); display: flex; align-items: center; justify-content: center; text-align: center; }
+.thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.thumb button { position: absolute; top: 2px; right: 2px; width: 24px; height: 24px; border-radius: 12px; border: 0; background: rgba(0,0,0,.7); color: #fff; font: 14px/24px sans-serif; padding: 0; cursor: pointer; }
+.composer .attach { padding: 10px 12px; background: var(--bg); color: var(--text); border: 1px solid var(--line); font-weight: 400; }
+.composer.drag { outline: 2px dashed var(--accent); outline-offset: -4px; }
+.sends .ownpics img { width: 48px; height: 48px; }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header>
+  <div class="bar">
+    <h1>Capture chat</h1>
+    <div class="state"><span id="work"><span class="dot"></span>starting…</span><span id="upd"></span><button class="linkbtn" id="forget" hidden>Forget token on this device</button></div>
+  </div>
+  <nav role="tablist" id="tabs" hidden>
+    <button role="tab" data-tab="chat" aria-selected="true">Chat</button>
+    <button role="tab" data-tab="agents" aria-selected="false">Agents <span id="agentcount"></span></button>
+    <button role="tab" data-tab="status" aria-selected="false">Status</button>
+    <button role="tab" data-tab="previews" aria-selected="false">Previews <span id="pvbadge" class="pvbadge" hidden></span></button>
+    <button role="tab" data-tab="play" aria-selected="false">Play</button>
+  </nav>
+  <div id="chanbar" class="chanbar" role="group" aria-label="Chats" hidden></div>
+  <div id="alert" class="alert" hidden></div>
+  <div id="healthline" class="healthline" role="status" hidden></div>
+  <div id="click" class="click" hidden></div>
+</header>
+<main id="main">
+  <section id="login" class="login" hidden>
+    <h2>GitHub access token</h2>
+    <p class="small">This page reads and writes one private GitHub repository. Paste a fine-grained token that can only reach that repository (Contents: read and write). It is kept in this browser only and sent only to api.github.com.</p>
+    <input id="tok" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="github_pat_…">
+    <button id="savetok">Save on this device</button>
+    <p class="small" id="loginmsg"></p>
+  </section>
+  <section id="chat" hidden><div id="msgs"></div><div id="codexview" hidden></div></section>
+  <section id="agents" hidden><div id="workerlist"></div><div id="agentlist" class="small">Loading…</div></section>
+  <section id="status" hidden><div id="healthbox"></div><div id="statusbox" class="small">Loading…</div></section>
+  <section id="previews" hidden><div id="pvbox"></div></section>
+  <section id="play" hidden><div id="gamebox"></div></section>
+</main>
+<div class="composer" id="composer" hidden>
+  <div class="thumbs" id="thumbs" hidden></div>
+  <div class="in">
+    <button id="attach" class="attach" type="button" aria-label="Attach pictures (up to 4)" title="Attach pictures (up to 4)"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.5l-8.5 8.5a5.5 5.5 0 0 1-7.8-7.8l9.2-9.2a3.7 3.7 0 0 1 5.2 5.2l-9.2 9.2a1.8 1.8 0 0 1-2.6-2.6l8.5-8.5"/></svg></button>
+    <input type="file" id="file" accept="image/*" multiple hidden>
+    <textarea id="text" placeholder="Message the chat (Ctrl+Enter or ⌘+Enter to send)" maxlength="8000"></textarea>
+    <button id="send">Send</button>
+  </div>
+  <div class="sendinfo" id="sendinfo"></div>
+  <div class="sends" id="sends"></div>
+</div>
+<script type="text/plain" id="gameboot">"use strict";
+(function () {
+  var urls = [], started = false;
+  function tell(m) { try { parent.postMessage(m, "*"); } catch (e) {} }
+  window.addEventListener("message", function (e) {
+    if (e.source !== parent) return;
+    var d = e.data;
+    if (d && d.type === "studio-game-close") { urls.forEach(function (u) { URL.revokeObjectURL(u); }); urls = []; return; }
+    if (started || !d || d.type !== "studio-game-files" || !Array.isArray(d.files)) return;
+    started = true;
+    var assets = {}, texts = {}, script = null;
+    d.files.forEach(function (f) {
+      if (typeof f.path !== "string" || !(f.buf instanceof ArrayBuffer)) return;
+      if (/\.json$/.test(f.path)) { try { texts[f.path] = new TextDecoder().decode(f.buf); } catch (x) {} }
+      var u = URL.createObjectURL(new Blob([f.buf], { type: String(f.type || "") }));
+      urls.push(u);
+      if (f.path === d.script) script = u; else assets[f.path] = u;
+    });
+    window.__assets = assets;
+    window.__assetText = texts;
+    if (!script) { tell({ type: "studio-game-error", text: "no game script" }); return; }
+    var s = document.createElement("script");
+    s.src = script;
+    s.onerror = function () { tell({ type: "studio-game-error", text: "the game script did not load" }); };
+    document.body.appendChild(s);
+  });
+  window.addEventListener("error", function (ev) { tell({ type: "studio-game-error", text: String(ev.message || "error").slice(0, 300) }); });
+  tell({ type: "studio-game-ready" });
+})();</script>
+<script>
+"use strict";
+const API = "https://api.github.com/repos/LucasH1225/capture-remote";
+const KEY = "capture-remote-token";
+const POLL_MS = 4000, LATE_MS = 3 * 60 * 1000;
+let token = null, etag = null, state = null, showAll = false, timer = null, failures = 0, stopped = false;
+let messages = [];
+const SENDS_KEY = "capture-remote-sends", KEEP_SENDS = 30;
+let sends = loadSends();   // {id, at, text, chan, chanName, chars, result, error, pics, hidden}; kept on this device
+const sentBlobs = new Map();   // id -> [Blob]  (this page load only: for thumbnails and "Send again")
+const sentUrls = new Map();    // id -> [object URL]
+const SHOW = 60;
+
+function esc(s) {
+  return String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+}
+function inline(s) {
+  // s is raw text; returns safe HTML
+  const codes = [];
+  s = s.replace(/`([^`\n]+)`/g, (m, c) => { codes.push(c); return "\u0000" + (codes.length - 1) + "\u0000"; });
+  s = esc(s);
+  s = s.replace(/\[([^\]\n]+)\]\(([^)\s]+)\)/g, (m, t, u) => {
+    const raw = u.replace(/&amp;/g, "&");
+    if (/^https?:\/\//i.test(raw)) return '<a href="' + esc(raw) + '" target="_blank" rel="noopener noreferrer">' + t + "</a>";
+    return t + ' <span class="small">(' + u + ")</span>";
+  });
+  s = s.replace(/(^|[\s(])(https?:\/\/[^\s<]+[^\s<.,;:)\]])/g, (m, p, u) =>
+    p + '<a href="' + u + '" target="_blank" rel="noopener noreferrer">' + u + "</a>");
+  s = s.replace(/\*\*([^*\n]+?)\*\*/g, "<strong>$1</strong>");
+  s = s.replace(/__([^_\n]+?)__/g, "<strong>$1</strong>");
+  s = s.replace(/(^|[^*\w])\*([^*\s][^*\n]*?)\*(?!\w)/g, "$1<em>$2</em>");
+  s = s.replace(/~~([^~\n]+)~~/g, "<del>$1</del>");
+  s = s.replace(/\u0000(\d+)\u0000/g, (m, i) => "<code>" + esc(codes[+i]) + "</code>");
+  return s;
+}
+function splitRow(l) {
+  l = l.trim().replace(/^\|/, "").replace(/\|$/, "");
+  return l.split(/(?<!\\)\|/).map(c => c.trim().replace(/\\\|/g, "|"));
+}
+function md(src) {
+  const L = src.replace(/\r/g, "").split("\n");
+  let out = [], i = 0;
+  const isTableSep = l => /^\s*\|?\s*:?-{2,}:?\s*(\|\s*:?-{2,}:?\s*)*\|?\s*$/.test(l);
+  while (i < L.length) {
+    const l = L[i];
+    let m;
+    if ((m = l.match(/^\s*(```|~~~)/))) {
+      const fence = m[1]; const buf = []; i++;
+      while (i < L.length && !L[i].trim().startsWith(fence)) buf.push(L[i++]);
+      i++;
+      out.push("<pre><code>" + esc(buf.join("\n")) + "</code></pre>");
+      continue;
+    }
+    if (!l.trim()) { i++; continue; }
+    if ((m = l.match(/^(#{1,6})\s+(.*)$/))) {
+      const n = Math.min(4, m[1].length);
+      out.push("<h" + n + ">" + inline(m[2]) + "</h" + n + ">"); i++; continue;
+    }
+    if (/^\s*([-*_])(\s*\1){2,}\s*$/.test(l)) { out.push("<hr>"); i++; continue; }
+    if (l.includes("|") && i + 1 < L.length && isTableSep(L[i + 1])) {
+      const head = splitRow(l); i += 2; const rows = [];
+      while (i < L.length && L[i].includes("|") && L[i].trim()) rows.push(splitRow(L[i++]));
+      let t = '<div class="tw"><table><thead><tr>' + head.map(c => "<th>" + inline(c) + "</th>").join("") + "</tr></thead><tbody>";
+      for (const r of rows) t += "<tr>" + r.map(c => "<td>" + inline(c) + "</td>").join("") + "</tr>";
+      out.push(t + "</tbody></table></div>");
+      continue;
+    }
+    if (/^\s*>/.test(l)) {
+      const buf = [];
+      while (i < L.length && /^\s*>/.test(L[i])) buf.push(L[i++].replace(/^\s*>\s?/, ""));
+      out.push("<blockquote>" + md(buf.join("\n")) + "</blockquote>");
+      continue;
+    }
+    if (/^\s*([-*+]|\d+[.)])\s+/.test(l)) {
+      const ordered = /^\s*\d+[.)]/.test(l);
+      const items = [];
+      while (i < L.length && L[i].trim()) {
+        const mm = L[i].match(/^(\s*)([-*+]|\d+[.)])\s+(.*)$/);
+        if (mm) items.push({ d: mm[1].length, t: mm[3] });
+        else if (items.length) items[items.length - 1].t += " " + L[i].trim();
+        else break;
+        i++;
+      }
+      out.push(listHtml(items, ordered));
+      continue;
+    }
+    const buf = [];
+    while (i < L.length && L[i].trim() && !/^\s*(```|~~~|#{1,6}\s|>)/.test(L[i]) &&
+           !/^\s*([-*+]|\d+[.)])\s+/.test(L[i]) &&
+           !(L[i].includes("|") && i + 1 < L.length && isTableSep(L[i + 1]))) buf.push(L[i++]);
+    if (!buf.length) { out.push("<p>" + inline(L[i++]) + "</p>"); continue; }
+    out.push("<p>" + buf.map(inline).join("<br>") + "</p>");
+  }
+  return out.join("");
+}
+function listHtml(items, ordered) {
+  const tag = ordered ? "ol" : "ul";
+  let h = "<" + tag + ">", base = items.length ? items[0].d : 0, k = 0;
+  while (k < items.length) {
+    const it = items[k]; let inner = inline(it.t); k++;
+    const sub = [];
+    while (k < items.length && items[k].d > base) sub.push(items[k++]);
+    if (sub.length) inner += listHtml(sub, false);
+    h += "<li>" + inner + "</li>";
+  }
+  return h + "</" + tag + ">";
+}
+function fmtTime(iso) {
+  if (!iso) return "";
+  const d = new Date(iso); if (isNaN(d)) return "";
+  const now = new Date();
+  const same = d.toDateString() === now.toDateString();
+  return (same ? "" : d.toLocaleDateString([], { month: "short", day: "numeric" }) + " ") +
+    d.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+}
+function fmtDur(ms) {
+  if (ms == null) return "";
+  const s = Math.round(ms / 1000);
+  if (s < 60) return s + " s";
+  const m = Math.floor(s / 60);
+  if (m < 60) return m + " min " + (s % 60) + " s";
+  return Math.floor(m / 60) + " h " + (m % 60) + " min";
+}
+function nearBottom() { return window.innerHeight + window.scrollY >= document.body.scrollHeight - 200; }
+
+function renderChat(stick) {
+  const box = document.getElementById("msgs");
+  const list = showAll ? messages : messages.slice(-SHOW);
+  let h = "";
+  if (!showAll && messages.length > SHOW) h += '<button class="more" id="more">Show ' + (messages.length - SHOW) + " older messages</button>";
+  for (const m of list) {
+    if (m.role === "system") { h += '<div class="msg system">' + esc(m.text) + "</div>"; continue; }
+    const who = m.role === "owner" ? "You" : "Claude";
+    h += '<div class="msg ' + m.role + '"><div class="meta">' + who + " · " + esc(fmtTime(m.ts)) + "</div>" +
+      (m.role === "owner" ? ownerHtml(m) : '<div class="md">' + md(m.text) + "</div>") + "</div>";
+  }
+  box.innerHTML = h || '<p class="small">No messages yet.</p>';
+  const more = document.getElementById("more");
+  if (more) more.onclick = () => { showAll = true; renderChat(false); };
+  if (stick) window.scrollTo(0, document.body.scrollHeight);
+}
+let workersRunning = 0;
+function renderAgents(agents) {
+  const run = agents.filter(a => a.status === "running").length + workersRunning;
+  document.getElementById("agentcount").textContent = run ? "(" + run + " running)" : "";
+  let h = workersRunning || document.getElementById("workerlist").innerHTML ? '<h2 class="grouph">Sub-agents of the coordinator</h2>' : "";
+  for (const a of agents) {
+    const st = a.status || "unknown";
+    let act = "";
+    if (st === "running" && a.output_age_s != null) act = " · output written " + fmtDur(a.output_age_s * 1000) + " ago";
+    h += '<div class="card"><h3>' + esc(a.description) + '</h3><div class="small"><span class="tag ' + esc(st) + '">' + esc(st) + "</span> " +
+      esc(a.type || "") + (a.model ? " · " + esc(a.model) : "") +
+      (a.started ? " · started " + esc(fmtTime(a.started)) : "") +
+      (a.duration_ms != null ? " · " + (st === "running" ? "for " : "took ") + esc(fmtDur(a.duration_ms)) : "") + esc(act) + "</div>";
+    if (a.report) {
+      const first = a.report.split("\n").filter(x => x.trim()).slice(0, 3).join("\n");
+      h += '<div class="md">' + md(first) + "</div>";
+      if (a.report.length > first.length + 5) h += '<details><summary>Full report</summary><div class="md">' + md(a.report) + "</div></details>";
+    }
+    h += "</div>";
+  }
+  document.getElementById("agentlist").innerHTML = h || "No sub-agents in the recent part of the chat.";
+}
+function renderStatus(s) {
+  if (!s) return;
+  let h = '<div class="grid">';
+  h += '<div class="card"><div class="small">Free disk space</div><div class="big">' + (s.disk ? esc(s.disk.free_gb) + " GB" : "unknown") + "</div></div>";
+  h += "</div>";
+  const n = s.notes || {};
+  for (const [k, label] of [["waitingForOwner", "Waiting for you"], ["plannedNext", "Planned next"]]) {
+    if (n[k] && n[k].length) {
+      h += '<div class="card"><h3>' + label + "</h3>" + n[k].map(x => '<div class="row">' + inline(x) + "</div>").join("") + "</div>";
+    }
+  }
+  const marks = { done: "done", now: "now", next: "next", you: "you", later: "later" };
+  for (const g of (s.todo || [])) {
+    h += '<div class="card"><h3>' + esc(g.title) + "</h3>" + (g.stage ? '<div class="small">' + esc(g.stage) + "</div>" : "");
+    for (const it of (g.items || [])) {
+      h += '<div class="row"><span class="small">' + esc(marks[it.state] || it.state || "") + "</span> · " + esc(it.text) + "</div>";
+    }
+    h += "</div>";
+  }
+  if (n.updated) h += '<p class="small">Status updated ' + esc(n.updated) + "</p>";
+  h += '<div class="card"><h3>Latest activity</h3>';
+  for (const r of (s.activity || [])) {
+    h += '<div class="row"><span class="small">' + (r.at ? esc(fmtTime(r.at)) + " · " : "") + esc(r.who) + " · " + esc(r.state) + "</span><br>" + esc(r.what) +
+      (r.note ? '<div class="small">' + esc(r.note) + "</div>" : "") + "</div>";
+  }
+  h += "</div>";
+  document.getElementById("statusbox").innerHTML = h;
+}
+
+function renderClick(c) {
+  const box = document.getElementById("click");
+  if (!c) { box.hidden = true; box.innerHTML = ""; return; }
+  box.hidden = false;
+  const what = c.kind === "codex-approval" ? "Waiting for an approval on the Mac" : "Waiting for a click on the Mac";
+  box.innerHTML = "<b>" + what + "</b> <span class=\"small\">since " + esc(fmtTime(c.since)) +
+    " · typed messages cannot answer this box</span>" + (c.text ? "<pre>" + esc(c.text) + "</pre>" : "");
+}
+
+// ---------- chats (channels): the Claude designer chat first, then Codex chats ----------
+const CHAN_KEY = "capture-remote-channel";
+let curChan = "claude", chanList = [], lastD = null, codexSig = "";
+try { curChan = localStorage.getItem(CHAN_KEY) || "claude"; } catch (e) {}
+function chanById(id) { return chanList.find(c => c.id === id) || null; }
+function dotFor(st) {
+  if (st === "working") return "on";
+  if (st === "idle") return "idle";
+  if (st === "waiting for approval" || st === "waiting for a click") return "warn";
+  return "err";
+}
+function syncChanBar() {
+  const bar = document.getElementById("chanbar");
+  const nav = document.querySelector("nav");
+  const tab = document.querySelector('nav button[aria-selected="true"]');
+  bar.hidden = !(bar.dataset.multi && !nav.hidden && (!tab || tab.dataset.tab === "chat"));
+}
+function renderChanBar(chs) {
+  chanList = chs || [];
+  if (!chanList.some(c => c.id === curChan)) curChan = "claude";
+  const bar = document.getElementById("chanbar");
+  bar.dataset.multi = chanList.length > 1 ? "1" : "";
+  let h = "";
+  if (chanList.length > 1) for (const c of chanList) {
+    const st = c.status || "unknown";
+    h += '<button type="button" class="chanbtn" data-chan="' + esc(c.id) + '" aria-pressed="' + (c.id === curChan) + '">' +
+      '<span class="dot ' + dotFor(st) + '"></span>' + esc(c.name) + ' <span class="chanst">' + esc(st) + "</span></button>";
+  }
+  if (bar.innerHTML !== h) {
+    bar.innerHTML = h;
+    for (const b of bar.querySelectorAll(".chanbtn")) b.onclick = () => selectChan(b.dataset.chan);
+  }
+  syncChanBar();
+}
+function selectChan(id) {
+  curChan = id;
+  try { localStorage.setItem(CHAN_KEY, id); } catch (e) {}
+  codexSig = "";
+  renderChanBar(chanList);
+  renderChanView(true);
+  if (lastD) renderClick(clickFor(lastD));
+  if (typeof refreshHeader === "function") refreshHeader();
+  if (id === "claude") window.scrollTo(0, document.body.scrollHeight);
+}
+function clickFor(d) {
+  const c = chanById(curChan);
+  if (!c || c.kind !== "codex") return d.needs_click;
+  return c.needs_click || null;
+}
+function workHtml(d) {
+  const c = chanById(curChan);
+  if (c && c.kind === "codex") return '<span class="dot ' + dotFor(c.status) + '"></span>' + esc(c.status || "unknown");
+  return d.working ? '<span class="dot on"></span>working…' : '<span class="dot idle"></span>idle';
+}
+function renderChanView(stick) {
+  const c = chanById(curChan);
+  const codex = !!(c && c.kind === "codex");
+  document.getElementById("msgs").hidden = codex;
+  const v = document.getElementById("codexview");
+  v.hidden = !codex;
+  document.getElementById("text").placeholder = "Message " + (c ? c.name : "the chat") + " (Ctrl+Enter or ⌘+Enter to send)";
+  if (!codex) { codexSig = ""; return; }
+  const ms = c.messages || [];
+  const last = ms.length ? ms[ms.length - 1] : null;
+  const sig = JSON.stringify([c.id, c.status, c.source, c.problem || "", ms.length, last ? last.id + ":" + last.text.length : "", c.screen || ""]);
+  if (sig === codexSig) return;
+  codexSig = sig;
+  let h = "";
+  if (c.problem) h += '<p class="viewnote">Not reachable: ' + esc(c.problem) + "</p>";
+  if (c.source === "screen") {
+    h += '<p class="viewnote">Screen view: this Codex chat has no session file yet (Codex writes one after the first message), so this is the text visible in its terminal, last ' +
+      "300 lines at most.</p><pre class=\"screen\">" + esc(c.screen || "") + "</pre>";
+  } else if (c.source === "file") {
+    h += '<p class="viewnote">From the Codex session file · last ' + ms.length + " messages · dashed boxes are progress notes</p>";
+    for (const m of ms) {
+      if (m.role === "system") { h += '<div class="msg system">' + esc(m.text) + "</div>"; continue; }
+      const who = m.role === "owner" ? "You" : (m.role === "progress" ? "Codex · progress" : "Codex");
+      h += '<div class="msg ' + (m.role === "owner" ? "owner" : m.role === "progress" ? "progress" : "assistant") + '"><div class="meta">' +
+        esc(who) + " · " + esc(fmtTime(m.ts)) + "</div>" + (m.role === "owner" ? ownerHtml(m) : '<div class="md">' + md(m.text) + "</div>") + "</div>";
+    }
+    if (!ms.length) h += '<p class="small">No messages yet.</p>';
+  }
+  if (c.status === "working") h += '<div class="msg system">working…</div>';
+  v.innerHTML = h;
+  if (stick) window.scrollTo(0, document.body.scrollHeight);
+}
+function renderWorkers(ws) {
+  ws = ws || [];
+  workersRunning = ws.filter(w => w.status === "running").length;
+  const box = document.getElementById("workerlist");
+  if (!ws.length) { box.innerHTML = ""; return; }
+  const open = new Set(Array.from(box.querySelectorAll("details[open]"), x => x.dataset.k));
+  let h = '<h2 class="grouph">Codex workers</h2>';
+  ws.forEach((w, i) => {
+    const st = w.status || "unknown";
+    const cls = st === "running" ? "running" : st === "finished" ? "completed" : "failed";
+    let dur = w.duration_ms;
+    if (dur == null && w.started) { const t = Date.parse(w.started); if (!isNaN(t)) dur = Date.now() - t; }
+    h += '<div class="card"><h3>' + esc(w.name) + '</h3><div class="small"><span class="tag ' + cls + '">' + esc(st) + "</span>" +
+      (w.model ? " · " + esc(w.model) : "") + (w.started ? " · started " + esc(fmtTime(w.started)) : "") +
+      (dur != null ? " · " + (st === "running" ? "for " : "took ") + esc(fmtDur(dur)) : "") + "</div>";
+    if (w.note) h += '<div class="small">' + esc(w.note) + "</div>";
+    if (w.final) {
+      const first = w.final.split("\n").filter(x => x.trim()).slice(0, 3).join("\n");
+      h += '<div class="md">' + md(first) + "</div>";
+      if (w.final.length > first.length + 5) h += '<details data-k="f' + i + '"' + (open.has("f" + i) ? " open" : "") + '><summary>Full final message</summary><div class="md">' + md(w.final) + "</div></details>";
+    }
+    if (w.recent) h += '<details data-k="r' + i + '"' + (open.has("r" + i) || (st === "running" && !open.size) ? " open" : "") + "><summary>Recent activity" +
+      (w.log_at ? " (log written " + esc(fmtTime(w.log_at)) + ")" : "") + '</summary><pre class="screen">' + esc(w.recent) + "</pre></details>";
+    h += "</div>";
+  });
+  box.innerHTML = h;
+}
+
+// ---------- previews: picture sets; each page supplies previewsApi {index(), blob(path)} ----------
+const PV_SEEN_KEY = "capture-remote-previews-seen";
+let pvSets = null, pvSummary = null, pvLoading = false, pvWantKey = null, pvLoadedKey = null, pvSig = "", pvError = "";
+const pvBlobs = new Map();      // path -> Blob, kept for this session
+const pvUrls = new Map();       // frame element -> object URL shown in it
+const pvClosed = new Set();     // set ids the viewer collapsed
+const pvOpenIds = new Set();    // set ids the viewer opened (beyond the newest)
+let pvObserver = null, pvViewerUrl = null;
+function pvSeen() { try { return localStorage.getItem(PV_SEEN_KEY) || ""; } catch (e) { return ""; } }
+function pvSetSeen(v) { try { localStorage.setItem(PV_SEEN_KEY, v); } catch (e) {} }
+function pvTabOpen() { const t = document.querySelector('nav button[aria-selected="true"]'); return !!t && t.dataset.tab === "previews"; }
+function pvNewest(sets) { return (sets || []).reduce((m, s) => ((s.added_at || "") > m ? s.added_at : m), ""); }
+function pvValid(s) {
+  return s && typeof s === "object" && typeof s.id === "string" && Array.isArray(s.items) &&
+    s.items.every(i => i && typeof i.path === "string" && /^previews\/[a-z0-9][a-z0-9-]{0,63}\/\d{1,3}-[0-9a-f]{12}\.(png|jpg)$/.test(i.path));
+}
+function pvKey(sum) { return sum ? (sum.updated_at || "") + "|" + (sum.count || 0) : "none"; }
+
+// called with state.previews on every state update (old states have none)
+function renderPreviewBadge(sum) {
+  pvSummary = sum && typeof sum === "object" ? sum : null;
+  pvWantKey = pvKey(pvSummary);
+  const b = document.getElementById("pvbadge");
+  const seen = pvSeen();
+  const fresh = !!(pvSummary && pvSummary.count && pvSummary.updated_at && pvSummary.updated_at > seen && !pvTabOpen());
+  let n = 0;
+  if (fresh && pvSets && pvLoadedKey === pvWantKey) n = pvSets.filter(s => (s.added_at || "") > seen).length;
+  b.hidden = !n; b.textContent = n ? String(n) : "";
+  b.setAttribute("aria-label", n ? n + " new" : "");
+  if (pvWantKey !== pvLoadedKey && (fresh || pvTabOpen())) loadPreviews();
+}
+function onPreviewsTab() {
+  window.scrollTo(0, 0);   // the chat leaves the page scrolled to its bottom
+  if (pvSets) markPreviewsSeen();
+  if (pvSets == null || pvWantKey !== pvLoadedKey || pvError) loadPreviews(); else pvRelayout();
+  renderPreviewBadge(pvSummary);
+}
+function markPreviewsSeen() {
+  const nw = pvNewest(pvSets);
+  if (nw && nw > pvSeen()) pvSetSeen(nw);
+}
+async function loadPreviews() {
+  if (pvLoading) return;
+  pvLoading = true;
+  const key = pvWantKey;
+  const box = document.getElementById("pvbox");
+  if (pvSets == null) box.innerHTML = '<p class="small">Loading…</p>';
+  try {
+    const sets = await previewsApi.index();   // array, or null when unchanged
+    if (sets) pvSets = (Array.isArray(sets) ? sets : []).filter(pvValid);
+    pvLoadedKey = key; pvError = "";
+  } catch (e) {
+    pvError = (e && e.message) || "no connection";
+    pvLoadedKey = key;   // do not retry on every poll; reopening the tab retries
+  }
+  pvLoading = false;
+  renderPreviews();
+  if (pvTabOpen() && pvSets) markPreviewsSeen();
+  renderPreviewBadge(pvSummary);
+}
+function pvDropUrl(frame) {
+  const u = pvUrls.get(frame);
+  if (u) { URL.revokeObjectURL(u); pvUrls.delete(frame); }
+  frame.textContent = "Picture";
+  frame.dataset.state = "";
+}
+function renderPreviews() {
+  const box = document.getElementById("pvbox");
+  if (pvSets == null) {
+    box.innerHTML = '<p class="small">' + (pvError ? "Could not load the previews: " + esc(pvError) : "Loading…") + "</p>";
+    return;
+  }
+  const sig = JSON.stringify(pvSets);
+  const note = document.getElementById("pverr");
+  if (sig === pvSig) { if (note) note.textContent = pvError ? "Could not refresh: " + pvError : ""; return; }
+  pvSig = sig;
+  for (const f of Array.from(pvUrls.keys())) pvDropUrl(f);
+  if (pvObserver) pvObserver.disconnect();
+  let h = '<p class="small" id="pverr">' + (pvError ? "Could not refresh: " + esc(pvError) : "") + "</p>";
+  if (!pvSets.length) h += '<p class="small">No pictures to look at yet.</p>';
+  pvSets.forEach((s, si) => {
+    const open = si === 0 ? !pvClosed.has(s.id) : pvOpenIds.has(s.id);
+    h += '<details class="pvset" data-id="' + esc(s.id) + '"' + (open ? " open" : "") + "><summary><b>" + esc(s.title || s.id) + '</b><br><span class="small">' +
+      s.items.length + " picture" + (s.items.length === 1 ? "" : "s") + (s.added_at ? " · added " + esc(fmtTime(s.added_at)) : "") + "</span></summary>";
+    if (s.intro) h += "<p>" + esc(s.intro) + "</p>";
+    if (s.question) h += '<p class="pvq"><b>Question:</b> ' + esc(s.question) + "</p>";
+    s.items.forEach((it, k) => {
+      const w = +it.width > 0 ? +it.width : 16, hh = +it.height > 0 ? +it.height : 9;
+      h += '<figure class="pvitem"><button type="button" class="pvframe" style="aspect-ratio: ' + w + " / " + hh + '" data-path="' + esc(it.path) +
+        '" data-cap="' + esc(it.caption || "") + '" aria-label="Enlarge picture ' + (k + 1) + '">Picture</button><figcaption><b>' + (k + 1) + ".</b> " + esc(it.caption || "") +
+        (it.bytes ? ' <span class="small">(' + Math.round(it.bytes / 1024) + " KB)</span>" : "") + "</figcaption></figure>";
+    });
+    h += "</details>";
+  });
+  box.innerHTML = h;
+  if (!pvObserver && "IntersectionObserver" in window) {
+    pvObserver = new IntersectionObserver(es => {
+      for (const e of es) if (e.isIntersecting) { pvObserver.unobserve(e.target); pvLoadImage(e.target); }
+    }, { rootMargin: "300px 0px" });
+  }
+  for (const d of box.querySelectorAll("details.pvset")) {
+    d.addEventListener("toggle", () => {
+      const first = d === box.querySelector("details.pvset");
+      if (d.open) { pvClosed.delete(d.dataset.id); pvOpenIds.add(d.dataset.id); }
+      else { if (first) pvClosed.add(d.dataset.id); pvOpenIds.delete(d.dataset.id); }
+      for (const f of d.querySelectorAll(".pvframe")) {
+        if (d.open) pvWatch(f);
+        else { if (pvObserver) pvObserver.unobserve(f); pvDropUrl(f); }
+      }
+    });
+  }
+  for (const f of box.querySelectorAll(".pvframe")) f.onclick = () => openViewer(f.dataset.path, f.dataset.cap);
+  pvRelayout();
+}
+function pvWatch(f) {
+  if (f.dataset.state) return;
+  if (pvObserver) pvObserver.observe(f); else pvLoadImage(f);
+}
+// observe the frames of open sets; done when the tab becomes visible (hidden sections never intersect)
+function pvRelayout() {
+  for (const d of document.querySelectorAll("#pvbox details.pvset[open]")) for (const f of d.querySelectorAll(".pvframe")) pvWatch(f);
+}
+async function pvGetBlob(path) {
+  let b = pvBlobs.get(path);
+  if (!b) {   // GitHub labels raw files with its own media type: give the blob the image's type
+    const raw = await previewsApi.blob(path);
+    b = new Blob([raw], { type: /\.png$/.test(path) ? "image/png" : "image/jpeg" });
+    pvBlobs.set(path, b);
+  }
+  return b;
+}
+async function pvLoadImage(f) {
+  if (f.dataset.state) return;
+  f.dataset.state = "loading"; f.textContent = "Loading picture…";
+  try {
+    const b = await pvGetBlob(f.dataset.path);
+    const d = f.closest("details");
+    if (!f.isConnected || !d || !d.open || f.dataset.state !== "loading") { if (f.dataset.state === "loading") f.dataset.state = ""; return; }
+    const u = URL.createObjectURL(b);
+    pvUrls.set(f, u);
+    const img = new Image();
+    img.alt = f.dataset.cap; img.decoding = "async"; img.src = u;
+    f.textContent = ""; f.appendChild(img);
+    f.dataset.state = "loaded";
+  } catch (e) {
+    f.dataset.state = ""; f.textContent = "Could not load this picture: " + ((e && e.message) || "no connection") + " (scroll away and back to retry)";
+    if (pvObserver) setTimeout(() => { const d = f.closest("details"); if (f.isConnected && d && d.open) pvObserver.observe(f); }, 5000);
+  }
+}
+function pvViewerEl() {
+  let v = document.getElementById("pvviewer");
+  if (v) return v;
+  v = document.createElement("div");
+  v.id = "pvviewer"; v.className = "pvviewer"; v.hidden = true;
+  v.setAttribute("role", "dialog"); v.setAttribute("aria-modal", "true"); v.setAttribute("aria-label", "Picture");
+  v.innerHTML = '<div class="pvvbar"><span id="pvvcap"></span><button type="button" id="pvvsize">Actual size</button><button type="button" id="pvvclose">Close</button></div>' +
+    '<div class="pvvscroll fit" id="pvvscroll"><img id="pvvimg" alt=""></div>';
+  document.body.appendChild(v);
+  const sc = v.querySelector("#pvvscroll"), btn = v.querySelector("#pvvsize");
+  const toggle = () => { const fit = sc.classList.toggle("fit"); btn.textContent = fit ? "Actual size" : "Fit to screen"; };
+  btn.onclick = toggle;
+  v.querySelector("#pvvimg").onclick = toggle;
+  v.querySelector("#pvvclose").onclick = closeViewer;
+  document.addEventListener("keydown", e => { if (e.key === "Escape" && !v.hidden) closeViewer(); });
+  return v;
+}
+async function openViewer(path, cap) {
+  const v = pvViewerEl();
+  const img = v.querySelector("#pvvimg"), sc = v.querySelector("#pvvscroll");
+  v.querySelector("#pvvcap").textContent = cap || "";
+  sc.classList.add("fit"); v.querySelector("#pvvsize").textContent = "Actual size";
+  img.removeAttribute("src"); img.alt = cap || "";
+  v.hidden = false;
+  document.documentElement.style.overflow = "hidden";
+  v.querySelector("#pvvclose").focus();
+  try {
+    const b = await pvGetBlob(path);
+    if (v.hidden) return;
+    if (pvViewerUrl) URL.revokeObjectURL(pvViewerUrl);
+    pvViewerUrl = URL.createObjectURL(b);
+    img.src = pvViewerUrl;
+  } catch (e) { v.querySelector("#pvvcap").textContent = "Could not load this picture: " + ((e && e.message) || "no connection"); }
+}
+function closeViewer() {
+  const v = document.getElementById("pvviewer");
+  if (!v || v.hidden) return;
+  v.hidden = true;
+  document.documentElement.style.overflow = "";
+  v.querySelector("#pvvimg").removeAttribute("src");
+  if (pvViewerUrl) { URL.revokeObjectURL(pvViewerUrl); pvViewerUrl = null; }
+}
+function resetPreviews() {
+  closeViewer();
+  for (const f of Array.from(pvUrls.keys())) pvDropUrl(f);
+  pvBlobs.clear(); pvSets = null; pvSig = ""; pvLoadedKey = null; pvError = "";
+  document.getElementById("pvbox").innerHTML = "";
+  document.getElementById("pvbadge").hidden = true;
+}
+
+// ---------- owner messages: picture lines added by the Mac ----------
+const PIC_LINE_RE = /^\[picture from the Capture page: (?:.*\/)?([^\/\]]+)\]$/;
+function ownerText(t) {
+  return String(t).split("\n").map(l => { const m = l.match(PIC_LINE_RE); return m ? "[picture: " + m[1] + "]" : l; }).join("\n");
+}
+function ownerHtml(m) {
+  return esc(ownerText(m.text)) + (typeof ownerExtra === "function" ? ownerExtra(m) : "");
+}
+
+// ---------- health of the Mac (state.health, published by sync.py) ----------
+function healthProblem(h) {
+  if (!h || typeof h !== "object") return "";
+  if (h.terminal_ok === false) return "The terminal app is not answering";
+  const per = h.load1 != null && h.cpus ? h.load1 / h.cpus : 0;
+  if (per > 1.5 || (h.terminal_ok && h.terminal_secs > 3)) return "The Mac is busy: messages may be slow";
+  return "";
+}
+function renderHealth(h) {
+  const line = document.getElementById("healthline");
+  if (line) {
+    let t = healthProblem(h);
+    if (h && h.queue) t += (t ? " · " : "") + h.queue + " message" + (h.queue === 1 ? "" : "s") + " waiting on the Mac";
+    line.hidden = !t; line.textContent = t;
+  }
+  const box = document.getElementById("healthbox");
+  if (!box) return;
+  if (!h || typeof h !== "object") { box.innerHTML = ""; return; }
+  const per = h.load1 != null && h.cpus ? (h.load1 / h.cpus).toFixed(1) : "?";
+  const age = h.last_delivery_age_s;
+  let h2 = '<div class="grid">';
+  h2 += '<div class="card"><div class="small">Mac load (1 / 5 min)</div><div class="big">' + esc(h.load1) + " / " + esc(h.load5) +
+    '</div><div class="small">' + esc(h.cpus) + " processors · " + esc(per) + " per processor (busy above 1.5)</div></div>";
+  h2 += '<div class="card"><div class="small">Terminal app</div><div class="big">' +
+    (h.terminal_ok == null ? "not checked" : h.terminal_ok ? "answered in " + esc(h.terminal_secs) + " s" : "not answering") +
+    '</div><div class="small">checked ' + esc(fmtTime(h.terminal_checked_at)) + " (slow above 3 s)</div></div>";
+  h2 += '<div class="card"><div class="small">Last delivered message</div><div class="big">' +
+    (h.last_delivery_at ? esc(fmtTime(h.last_delivery_at)) : "none yet") + '</div><div class="small">' +
+    (age != null ? esc(fmtDur(age * 1000)) + " before the last report" : "") + "</div></div>";
+  h2 += '<div class="card"><div class="small">Messages waiting on the Mac</div><div class="big">' + esc(h.queue || 0) + "</div></div>";
+  box.innerHTML = h2 + "</div>";
+}
+
+// ---------- Play: games in a sandboxed frame; each page supplies gamesApi {index(), manifest(id), file(id, path)} ----------
+// The frame has sandbox="allow-scripts" and no allow-same-origin: an opaque origin that cannot reach
+// this page's storage (the token), cookies or DOM. The page never sends the token into it; it sends the
+// game's files (bytes) by postMessage, and the frame's bootstrap makes blob URLs of them itself.
+const GAME_ID_RE = /^[a-z0-9][a-z0-9-]{0,63}$/;
+const GAME_PATH_RE = /^(?:[A-Za-z0-9_][A-Za-z0-9_.-]{0,99}\/){0,7}[A-Za-z0-9_][A-Za-z0-9_.-]{0,99}\.(js|json|jpg|jpeg|png|webp|html)$/;
+const GAME_MAX_TOTAL = 40 * 1024 * 1024;
+let gmList = null, gmKey = null, gmLoadedKey = null, gmBusy = false, gmError = "";
+let gmFrame = null, gmPending = null, gmOverlay = null;
+function gmTabOpen() { const t = document.querySelector('nav button[aria-selected="true"]'); return !!t && t.dataset.tab === "play"; }
+function fmtBytes(n) { return n >= 1048576 ? (n / 1048576).toFixed(1) + " MB" : Math.max(1, Math.round(n / 1024)) + " KB"; }
+function renderGamesSummary(sum) {
+  gmKey = sum && sum.updated_at ? sum.updated_at + "|" + sum.count : "none";
+  if (gmTabOpen() && gmKey !== gmLoadedKey) loadGames();
+}
+function onPlayTab() { window.scrollTo(0, 0); if (gmList == null || gmKey !== gmLoadedKey || gmError) loadGames(); }
+async function loadGames() {
+  if (gmBusy) return;
+  gmBusy = true;
+  const key = gmKey, box = document.getElementById("gamebox");
+  if (gmList == null) box.innerHTML = '<p class="small">Loading…</p>';
+  try {
+    const d = await gamesApi.index();
+    if (d) gmList = (Array.isArray(d) ? d : []).filter(g => g && typeof g.id === "string" && GAME_ID_RE.test(g.id));
+    gmError = "";
+  } catch (e) { gmError = (e && e.message) || "no connection"; }
+  gmLoadedKey = key; gmBusy = false;
+  renderGames();
+}
+function renderGames() {
+  const box = document.getElementById("gamebox");
+  if (gmList == null) { box.innerHTML = '<p class="small">' + (gmError ? "Could not load the games: " + esc(gmError) : "Loading…") + "</p>"; return; }
+  let h = gmError ? '<p class="small">Could not refresh: ' + esc(gmError) + "</p>" : "";
+  if (!gmList.length) h += '<p class="small">No games to play yet.</p>';
+  const list = gmList.slice().sort((a, b) => (b.added_at || "") > (a.added_at || "") ? 1 : -1);
+  for (const g of list) {
+    h += '<div class="card"><h3>' + esc(g.title || g.id) + '</h3><div class="small">' + (g.bytes ? fmtBytes(+g.bytes) + " · " : "") +
+      (g.files ? esc(g.files) + " files · " : "") + (g.added_at ? "added " + esc(fmtTime(g.added_at)) : "") + "</div>" +
+      (g.note ? "<p>" + esc(g.note) + "</p>" : "") +
+      '<button type="button" class="playbtn" data-id="' + esc(g.id) + '">Load and play</button> <span class="small gmprog" data-id="' + esc(g.id) + '"></span></div>';
+  }
+  h += '<p class="small">A game is loaded only when you press its button (mind mobile data). Files already loaded on this device are reused. The game runs walled off from this page: it cannot see your token.</p>';
+  box.innerHTML = h;
+  for (const b of box.querySelectorAll(".playbtn")) b.onclick = () => playGame(b.dataset.id, b);
+}
+// IndexedDB cache of game files, keyed by sha256; every call tolerates a missing or failing database
+function gmDb() {
+  return new Promise(res => {
+    try {
+      const rq = indexedDB.open("capture-games", 1);
+      rq.onupgradeneeded = () => { try { rq.result.createObjectStore("files", { keyPath: "sha" }); } catch (e) {} };
+      rq.onsuccess = () => res(rq.result);
+      rq.onerror = () => res(null);
+      rq.onblocked = () => res(null);
+    } catch (e) { res(null); }
+  });
+}
+function gmDbGet(db, sha) {
+  return new Promise(res => {
+    if (!db) return res(null);
+    try { const rq = db.transaction("files").objectStore("files").get(sha); rq.onsuccess = () => res(rq.result || null); rq.onerror = () => res(null); }
+    catch (e) { res(null); }
+  });
+}
+function gmDbPut(db, rec) {
+  return new Promise(res => {
+    if (!db) return res(false);
+    try { const tx = db.transaction("files", "readwrite"); tx.objectStore("files").put(rec); tx.oncomplete = () => res(true); tx.onerror = () => res(false); tx.onabort = () => res(false); }
+    catch (e) { res(false); }
+  });
+}
+function gmDbPrune(db, gid, keep) {   // drop this game's files that its new version no longer lists
+  return new Promise(res => {
+    if (!db) return res();
+    try {
+      const tx = db.transaction("files", "readwrite"), st = tx.objectStore("files");
+      const rq = st.openCursor();
+      rq.onsuccess = () => { const c = rq.result; if (!c) return; if (c.value.gid === gid && !keep.has(c.value.sha)) c.delete(); c.continue(); };
+      tx.oncomplete = tx.onerror = tx.onabort = () => res();
+    } catch (e) { res(); }
+  });
+}
+async function sha256hex(buf) {
+  const d = await crypto.subtle.digest("SHA-256", buf);
+  return Array.from(new Uint8Array(d), b => b.toString(16).padStart(2, "0")).join("");
+}
+function gmCheckManifest(m, gid) {
+  if (!m || typeof m !== "object" || !Array.isArray(m.files)) throw new Error("the game's file list is unreadable");
+  let total = 0;
+  for (const f of m.files) {
+    if (!f || typeof f.path !== "string" || !GAME_PATH_RE.test(f.path) || f.path.includes("..") ||
+        !/^[0-9a-f]{64}$/.test(f.sha256 || "") || !Number.isInteger(f.bytes) || f.bytes < 0) throw new Error("the game's file list has a bad entry");
+    total += f.bytes;
+  }
+  const script = m.script || "bundle.js";
+  if (!m.files.some(f => f.path === script)) throw new Error("the game has no " + script);
+  if (total > GAME_MAX_TOTAL) throw new Error("the game is larger than 40 MB");
+  return script;
+}
+async function playGame(gid, btn) {
+  if (!GAME_ID_RE.test(gid) || gmFrame) return;
+  const prog = document.querySelector('.gmprog[data-id="' + gid + '"]');
+  const say = t => { if (prog) prog.textContent = t; };
+  if (!(window.crypto && crypto.subtle)) { say("This browser cannot check the game's files (no secure context)."); return; }
+  btn.disabled = true;
+  try {
+    say("Loading the file list…");
+    const m = await gamesApi.manifest(gid);
+    const script = gmCheckManifest(m, gid);
+    const want = m.files.filter(f => !/\.html$/.test(f.path));   // the frame builds its own page
+    const total = want.reduce((s, f) => s + f.bytes, 0);
+    let done = 0, fetched = 0;
+    const db = await gmDb();
+    const out = new Array(want.length);
+    const show = () => say("Loaded " + fmtBytes(done) + " of " + fmtBytes(total) + (fetched < done ? " (" + fmtBytes(done - fetched) + " from this device)" : ""));
+    let next = 0;
+    async function worker() {
+      while (next < want.length) {
+        const i = next++, f = want[i];
+        let buf = null;
+        const hit = await gmDbGet(db, f.sha256);
+        if (hit && hit.buf instanceof ArrayBuffer && await sha256hex(hit.buf) === f.sha256) buf = hit.buf;
+        else {
+          buf = await gamesApi.file(gid, f.path);
+          if (buf.byteLength !== f.bytes || await sha256hex(buf) !== f.sha256)
+            throw new Error("file " + f.path + " is damaged (its checksum does not match); not started");
+          await gmDbPut(db, { sha: f.sha256, gid: gid, buf: buf, at: Date.now() });
+          fetched += f.bytes;
+        }
+        out[i] = { path: f.path, type: f.type || "application/octet-stream", buf: buf };
+        done += f.bytes; show();
+      }
+    }
+    show();
+    await Promise.all([worker(), worker(), worker(), worker()]);
+    await gmDbPrune(db, gid, new Set(m.files.map(f => f.sha256)));
+    try { if (db) db.close(); } catch (e) {}
+    say("Loaded " + fmtBytes(total) + (fetched < total ? " (" + fmtBytes(total - fetched) + " from this device)" : "") + ".");
+    openGame(m.title || gid, out, script);
+  } catch (e) {
+    say("Not started: " + ((e && e.message) || "no connection"));
+  }
+  btn.disabled = false;
+}
+function openGame(title, files, script) {
+  const boot = document.getElementById("gameboot").textContent;
+  const doc = '<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">' +
+    "<style>html,body{margin:0;height:100%;background:#000;overflow:hidden}#game{width:100%;height:100%}</style></head>" +
+    '<body><div id="game"></div><script>' + boot + "</scr" + "ipt></body></html>";
+  const ov = document.createElement("div");
+  ov.className = "gameov"; ov.setAttribute("role", "dialog"); ov.setAttribute("aria-modal", "true"); ov.setAttribute("aria-label", title);
+  ov.innerHTML = '<div class="gamebar"><span></span><button type="button" class="gmfull">Full screen</button><button type="button" class="gmclose">Close game</button></div>' +
+    '<div class="gamearea"><div class="gamestage"></div></div><div class="gamenote small"></div>';
+  ov.querySelector(".gamebar span").textContent = title;
+  const fr = document.createElement("iframe");
+  fr.setAttribute("sandbox", "allow-scripts");
+  fr.setAttribute("referrerpolicy", "no-referrer");
+  fr.setAttribute("allow", "fullscreen");
+  fr.title = title;
+  fr.srcdoc = doc;
+  ov.querySelector(".gamestage").appendChild(fr);
+  document.body.appendChild(ov);
+  document.documentElement.style.overflow = "hidden";
+  gmOverlay = ov; gmFrame = fr; gmPending = { files: files, script: script };
+  ov.querySelector(".gmclose").onclick = closeGame;
+  ov.querySelector(".gmfull").onclick = async () => {
+    const note = ov.querySelector(".gamenote");
+    try {
+      if (document.fullscreenElement || document.webkitFullscreenElement) { await (document.exitFullscreen || document.webkitExitFullscreen).call(document); return; }
+      const f = ov.requestFullscreen || ov.webkitRequestFullscreen;
+      if (!f) throw new Error("no");
+      await f.call(ov);
+    } catch (e) { note.textContent = "Full screen is not available here; turn the phone sideways for a bigger picture."; }
+  };
+}
+function closeGame() {
+  if (!gmOverlay) return;
+  try { if (gmFrame && gmFrame.contentWindow) gmFrame.contentWindow.postMessage({ type: "studio-game-close" }, "*"); } catch (e) {}
+  try { if (document.fullscreenElement) document.exitFullscreen(); } catch (e) {}
+  if (gmFrame) { gmFrame.srcdoc = ""; gmFrame.remove(); }
+  gmOverlay.remove();
+  gmOverlay = null; gmFrame = null; gmPending = null;
+  document.documentElement.style.overflow = "";
+}
+window.addEventListener("message", e => {
+  if (!gmFrame || e.source !== gmFrame.contentWindow) return;   // only our own frame, and only these two kinds
+  const d = e.data || {};
+  if (d.type === "studio-game-ready" && gmPending) {
+    const p = gmPending; gmPending = null;
+    gmFrame.contentWindow.postMessage({ type: "studio-game-files", script: p.script, files: p.files }, "*", p.files.map(f => f.buf));
+    try { gmFrame.focus(); } catch (x) {}
+  } else if (d.type === "studio-game-error" && gmOverlay) {
+    gmOverlay.querySelector(".gamenote").textContent = "The game reported a problem: " + String(d.text || "").slice(0, 300);
+  }
+});
+document.addEventListener("keydown", e => { if (e.key === "Escape" && gmOverlay && !document.fullscreenElement) closeGame(); });
+
+function getTok() { try { return localStorage.getItem(KEY); } catch (e) { return null; } }
+function setTok(t) { try { if (t) localStorage.setItem(KEY, t); else localStorage.removeItem(KEY); } catch (e) {} }
+function $(id) { return document.getElementById(id); }
+function alertMsg(t) { const a = $("alert"); a.hidden = !t; a.textContent = t || ""; }
+function headers(extra) {
+  const h = { "Authorization": "Bearer " + token, "X-GitHub-Api-Version": "2022-11-28" };
+  return Object.assign(h, extra || {});
+}
+
+function showLogin(msg) {
+  stopped = true;
+  clearTimeout(timer);
+  $("login").hidden = false;
+  for (const id of TABS) $(id).hidden = true;
+  $("tabs").hidden = true; $("composer").hidden = true; $("forget").hidden = !token;
+  syncChanBar();
+  $("loginmsg").textContent = msg || "";
+  $("work").innerHTML = '<span class="dot"></span>no token';
+}
+function showApp() {
+  stopped = false;
+  $("login").hidden = true; $("tabs").hidden = false; $("forget").hidden = false;
+  const sel = document.querySelector('nav button[aria-selected="true"]').dataset.tab;
+  for (const id of TABS) $(id).hidden = id !== sel;
+  $("composer").hidden = sel !== "chat";
+  syncChanBar();
+}
+
+function rateMsg(r) {
+  const reset = +r.headers.get("x-ratelimit-reset");
+  const when = reset ? new Date(reset * 1000).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }) : "later";
+  return { text: "GitHub rate limit reached for this token; the page tries again at " + when + ".",
+           wait: reset ? Math.max(5000, reset * 1000 - Date.now() + 2000) : 60000 };
+}
+// returns null if fine, or {fatal, text, wait}
+function apiProblem(r) {
+  if (r.status === 401) return { fatal: true, text: "GitHub refused the token (401): it is wrong, expired or revoked. Paste a new one." };
+  if (r.status === 429 || (r.status === 403 && r.headers.get("x-ratelimit-remaining") === "0")) return Object.assign({ fatal: false }, rateMsg(r));
+  if (r.status === 403) return { fatal: true, text: "GitHub refused the request (403): the token lacks permission. It needs Contents: read and write on the capture-remote repository." };
+  if (r.status === 404) return { fatal: true, text: "Not found (404): the token cannot see the capture-remote repository, or the Mac has never published. Check the token's repository access." };
+  return { fatal: false, text: "GitHub answered " + r.status + "; trying again.", wait: 15000 };
+}
+
+function schedule(ms) {
+  clearTimeout(timer);
+  if (stopped || document.hidden) return;   // paused while the tab is hidden
+  timer = setTimeout(poll, ms);
+}
+
+async function poll() {
+  if (stopped || !token) return;
+  if (document.hidden) return;
+  let wait = POLL_MS;
+  try {
+    const h = headers({ "Accept": "application/vnd.github.raw+json" });
+    if (etag) h["If-None-Match"] = etag;
+    const r = await fetch(API + "/contents/state.json?ref=state", { headers: h, cache: "no-store", referrerPolicy: "no-referrer" });
+    if (r.status === 304) {
+      alertMsg("");
+    } else if (r.ok) {
+      etag = r.headers.get("ETag");
+      const d = await r.json();
+      alertMsg("");
+      render(d);
+    } else {
+      const p = apiProblem(r);
+      if (p.fatal) { etag = null; showLogin(p.text); alertMsg(p.text); return; }
+      alertMsg(p.text); wait = p.wait;
+    }
+    failures = 0;
+  } catch (e) {
+    failures++;
+    $("work").innerHTML = '<span class="dot err"></span>no connection';
+    wait = Math.min(POLL_MS * (1 + failures), 30000);
+  }
+  freshness();
+  schedule(wait);
+}
+
+function freshness() {
+  if (!state) return;
+  const pub = Date.parse(state.published_at);
+  const late = !isNaN(pub) && Date.now() - pub > LATE_MS;
+  if (late) {
+    $("work").innerHTML = '<span class="dot err"></span>Mac not reporting since ' + esc(fmtTime(state.published_at));
+  } else {
+    $("work").innerHTML = workHtml(state);
+  }
+  const c = chanById(curChan);
+  $("upd").textContent = "last activity " + fmtTime(c && c.kind === "codex" ? c.last_event : state.last_event) + " · Mac " + fmtTime(state.published_at);
+}
+function refreshHeader() { freshness(); }
+
+function render(d) {
+  const first = state == null;
+  state = d;
+  const stick = nearBottom() || first;
+  const sig = (m) => m.id + ":" + m.rev;
+  const changed = first || d.messages.length !== messages.length || (d.messages.length && sig(d.messages[d.messages.length - 1]) !== sig(messages[messages.length - 1]));
+  messages = d.messages || [];
+  lastD = d;
+  if (changed) renderChat(stick);
+  renderChanBar(d.channels || []);
+  renderChanView(stick);
+  const nw = Date.now();
+  for (const w of (d.workers || [])) {
+    const st = Date.parse(w.started);
+    if (w.status === "running" && !isNaN(st)) w.duration_ms = nw - st;
+  }
+  renderWorkers(d.workers || []);
+  renderPreviewBadge(d.previews);
+  renderGamesSummary(d.games);
+  renderHealth(d.health);
+  const now = Date.now();
+  for (const a of (d.agents || [])) {
+    const st = Date.parse(a.started);
+    if (a.status === "running" && !isNaN(st)) a.duration_ms = now - st;
+    const oa = Date.parse(a.output_at);
+    a.output_age_s = (a.status === "running" && !isNaN(oa)) ? Math.max(0, Math.round((now - oa) / 1000)) : null;
+  }
+  renderAgents(d.agents || []);
+  renderStatus(d.status);
+  renderClick(clickFor(d));
+  renderSends();
+}
+
+const TABS = ["chat", "agents", "status", "previews", "play"];
+// ---------- sent messages: kept on this device with their delivery result ----------
+function loadSends() {
+  try { const a = JSON.parse(localStorage.getItem(SENDS_KEY) || "[]"); return Array.isArray(a) ? a.filter(r => r && typeof r.id === "string").slice(-KEEP_SENDS) : []; }
+  catch (e) { return []; }
+}
+function saveSends() {
+  while (sends.length > KEEP_SENDS) { const r = sends.shift(); dropSentPics(r.id); }
+  try { localStorage.setItem(SENDS_KEY, JSON.stringify(sends)); } catch (e) {}
+}
+function dropSentPics(id) {
+  for (const u of sentUrls.get(id) || []) URL.revokeObjectURL(u);
+  sentUrls.delete(id); sentBlobs.delete(id);
+}
+function picUrls(id) {
+  if (!sentUrls.has(id) && sentBlobs.has(id)) sentUrls.set(id, sentBlobs.get(id).map(b => URL.createObjectURL(b)));
+  return sentUrls.get(id) || [];
+}
+function picsHtml(id) {
+  const us = picUrls(id);
+  return us.length ? '<div class="ownpics">' + us.map((u, i) => '<img alt="picture ' + (i + 1) + '" src="' + esc(u) + '">').join("") + "</div>" : "";
+}
+// thumbnails under the owner's own message in the chat (pictures sent from this device, this page load)
+function ownerExtra(m) {
+  if (!/\[picture (?:\d+ )?from the Capture page/.test(m.text || "")) return "";
+  const body = (m.text || "").split("\n").filter(l => !/^\[picture (?:\d+ )?from the Capture page/.test(l)).join("\n").trim();
+  const t = Date.parse(m.ts);
+  for (let i = sends.length - 1; i >= 0; i--) {
+    const r = sends[i];
+    if (!sentBlobs.has(r.id) || (r.text || "").trim() !== body) continue;
+    const at = Date.parse(r.at);
+    if (!isNaN(t) && !isNaN(at) && (t < at - 120000 || t > at + 45 * 60000)) continue;
+    return picsHtml(r.id);
+  }
+  return "";
+}
+// what a record's state means for the owner
+function sendState(r) {
+  if (r.error) return { t: "Not sent: " + r.error, c: "bad", plain: true };
+  if (r.sending) return { t: r.sending, c: "", busy: true };
+  const res = r.result || "";
+  if (!res) return { t: "In the mailbox, waiting for the Mac…", c: "", risky: "it is still in the mailbox and the Mac may deliver it" };
+  if (res === "delivered") return { t: "Delivered", c: "ok", done: true };
+  if (res === "delivering") return { t: "The Mac is typing it…", c: "", risky: "the Mac is delivering it right now" };
+  if (/^waiting/.test(res)) return { t: "Waiting on the Mac: " + res.replace(/^waiting:\s*/, ""), c: "warn", risky: "the Mac still holds it and keeps trying" };
+  if (/^typed but not submitted/.test(res)) return { t: "Typed but not submitted (press Enter in that chat on the Mac)", c: "warn", risky: "it is already typed into the chat's input box on the Mac" };
+  if (/^may have been typed/.test(res)) return { t: "May have been typed: check the chat on the Mac", c: "warn", risky: "it may already be in the chat" };
+  return { t: "Not delivered: " + res.replace(/^refused:\s*/, ""), c: "bad", plain: true };
+}
+function renderSends() {
+  const dl = (state && state.deliveries) || {};
+  let changed = false;
+  for (const r of sends) {
+    const d = dl[r.id];
+    if (d && d.result && d.result !== r.result && !r.error) { r.result = d.result; changed = true; }
+  }
+  if (changed) saveSends();
+  const vis = sends.filter((r, i) => !r.hidden && (i >= sends.length - 3 || !sendState(r).done));
+  let h = "";
+  for (const r of vis.slice(-8)) {
+    const st = sendState(r);
+    const n = (r.pics || []).length;
+    h += '<div class="sendrec"><span class="' + st.c + '">' + esc(st.t) + "</span> · to " + esc(r.chanName || "the coordinator chat") + " · " + esc(fmtTime(r.at)) +
+      " · " + (r.chars || 0) + " characters" + (n ? " · " + n + " picture" + (n === 1 ? "" : "s") : "");
+    if (!st.done && !st.busy) {
+      h += (r.text ? '<div class="sendtext">' + esc(r.text) + "</div>" : "") + picsHtml(r.id) +
+        '<div class="sendbtns"><button type="button" data-act="again" data-id="' + esc(r.id) + '">Send again</button>' +
+        '<button type="button" data-act="edit" data-id="' + esc(r.id) + '">Edit</button>' +
+        '<button type="button" data-act="hide" data-id="' + esc(r.id) + '">Hide</button></div>';
+    }
+    h += "</div>";
+  }
+  const box = $("sends");
+  if (box.innerHTML !== h) {
+    box.innerHTML = h;
+    for (const b of box.querySelectorAll("button[data-act]")) b.onclick = () => sendAction(b.dataset.act, b.dataset.id);
+  }
+}
+function sendAction(act, id) {
+  const r = sends.find(x => x.id === id);
+  if (!r) return;
+  const st = sendState(r);
+  const blobs = sentBlobs.get(id) || [];
+  const lostPics = (r.pics || []).length && !blobs.length;
+  if (act === "hide") { r.hidden = true; saveSends(); renderSends(); return; }
+  if (act === "again") {
+    if (st.risky && !confirm("Careful: " + st.risky + ". Sending it again could make it appear twice in the chat.\n\nSend it again anyway?")) return;
+    if (lostPics && !confirm("The pictures of this message are no longer on this page (they are kept only until the page is reloaded). Send the text only?")) return;
+    if (!r.text && !blobs.length) return;
+    r.hidden = true; saveSends();
+    doSend(r.text || "", blobs.map((b, i) => ({ blob: b, ext: b.type === "image/png" ? "png" : "jpg", name: "picture " + (i + 1) })), r.chan, r.chanName);
+    return;
+  }
+  if (act === "edit") {
+    if (st.risky && !confirm("Careful: " + st.risky + ". If you change and send it, the chat could get both versions.\n\nEdit it anyway?")) return;
+    const ta = $("text");
+    if ((ta.value.trim() || attach.length) && !confirm("Replace what is in the message box now?")) return;
+    clearAttach();
+    ta.value = r.text || "";
+    for (const b of blobs.slice(0, MAX_PICS)) addPrepared({ blob: b, ext: b.type === "image/png" ? "png" : "jpg", name: "picture" });
+    r.hidden = true; saveSends(); renderSends();
+    if (lostPics) { $("sendinfo").className = "sendinfo err"; $("sendinfo").textContent = "Its pictures are no longer on this page: attach them again."; }
+    ta.focus();
+  }
+}
+
+function b64bytes(bytes) {
+  let bin = "";
+  for (let i = 0; i < bytes.length; i += 0x8000) bin += String.fromCharCode.apply(null, bytes.subarray(i, i + 0x8000));
+  return btoa(bin);
+}
+function b64utf8(s) { return b64bytes(new TextEncoder().encode(s)); }
+function randHex(n) {
+  const a = new Uint8Array(n); crypto.getRandomValues(a);
+  return Array.from(a, b => b.toString(16).padStart(2, "0")).join("");
+}
+function stampNow(now) { return now.toISOString().replace(/[-:]/g, "").replace(/\.(\d{3})Z$/, "$1Z"); }
+
+// ---------- pictures: up to 4, made smaller in the browser before upload ----------
+const MAX_PICS = 4, MAX_SIDE = 2000, PIC_LIMIT = 1.5 * 1024 * 1024;
+const attach = [];   // {blob, ext, name, url} ready to send, or {pending, name}
+function clearAttach() { for (const a of attach) if (a.url) URL.revokeObjectURL(a.url); attach.length = 0; renderThumbs(); }
+function renderThumbs() {
+  const box = $("thumbs");
+  box.hidden = !attach.length;
+  box.innerHTML = attach.map((a, i) => '<div class="thumb">' + (a.url ? '<img alt="' + esc(a.name) + '" src="' + esc(a.url) + '">' : esc(a.pending ? "preparing…" : "")) +
+    '<button type="button" data-i="' + i + '" aria-label="Remove picture ' + (i + 1) + '">×</button></div>').join("");
+  for (const b of box.querySelectorAll("button")) b.onclick = () => { const a = attach.splice(+b.dataset.i, 1)[0]; if (a && a.url) URL.revokeObjectURL(a.url); renderThumbs(); };
+}
+function addPrepared(p) { attach.push({ blob: p.blob, ext: p.ext, name: p.name, url: URL.createObjectURL(p.blob) }); renderThumbs(); }
+function loadImg(url) {
+  return new Promise((res, rej) => { const im = new Image(); im.onload = () => res(im); im.onerror = () => rej(new Error("this picture's format cannot be read in this browser")); im.src = url; });
+}
+function canvasBlob(c, type, q) { return new Promise(res => c.toBlob(b => res(b), type, q)); }
+function hasAlpha(img) {
+  const c = document.createElement("canvas"); c.width = 64; c.height = 64;
+  const g = c.getContext("2d"); g.drawImage(img, 0, 0, 64, 64);
+  const d = g.getImageData(0, 0, 64, 64).data;
+  for (let i = 3; i < d.length; i += 4) if (d[i] < 250) return true;
+  return false;
+}
+// returns {blob, ext, w, h}: at most 2000 px on the long side, under about 1.5 MB
+async function prepImage(file) {
+  const url = URL.createObjectURL(file);
+  try {
+    const img = await loadImg(url);
+    const w0 = img.naturalWidth, h0 = img.naturalHeight;
+    if (!w0 || !h0) throw new Error("the picture is empty");
+    const png = file.type === "image/png" && hasAlpha(img);
+    let scale = Math.min(1, MAX_SIDE / Math.max(w0, h0));
+    for (let round = 0; round < 6; round++) {
+      const w = Math.max(1, Math.round(w0 * scale)), h = Math.max(1, Math.round(h0 * scale));
+      const c = document.createElement("canvas"); c.width = w; c.height = h;
+      const g = c.getContext("2d");
+      if (png) {
+        g.drawImage(img, 0, 0, w, h);
+        const b = await canvasBlob(c, "image/png");
+        if (b && b.size <= PIC_LIMIT) return { blob: b, ext: "png", w, h };
+        g.globalCompositeOperation = "destination-over";
+      }
+      g.fillStyle = "#fff"; g.fillRect(0, 0, w, h);
+      if (!png) g.drawImage(img, 0, 0, w, h);
+      for (const q of [0.85, 0.75, 0.62]) {
+        const b = await canvasBlob(c, "image/jpeg", q);
+        if (b && b.size <= PIC_LIMIT) return { blob: b, ext: "jpg", w, h };
+      }
+      scale *= 0.75;
+    }
+    throw new Error("could not make the picture small enough");
+  } finally { URL.revokeObjectURL(url); }
+}
+async function addFiles(files) {
+  const info = $("sendinfo");
+  for (const f of Array.from(files || [])) {
+    if (!/^image\//.test(f.type || "") && !/\.(jpe?g|png|webp|gif|heic|heif|bmp)$/i.test(f.name || "")) continue;
+    if (attach.length >= MAX_PICS) { info.className = "sendinfo err"; info.textContent = "At most " + MAX_PICS + " pictures per message."; break; }
+    const slot = { pending: true, name: f.name || "picture" };
+    attach.push(slot); renderThumbs();
+    try {
+      const p = await prepImage(f);
+      const i = attach.indexOf(slot);
+      if (i < 0) continue;   // removed while it was being prepared
+      attach[i] = { blob: p.blob, ext: p.ext, name: slot.name, url: URL.createObjectURL(p.blob), w: p.w, h: p.h };
+    } catch (e) {
+      const i = attach.indexOf(slot); if (i >= 0) attach.splice(i, 1);
+      info.className = "sendinfo err"; info.textContent = "Picture not added (" + (f.name || "pasted") + "): " + ((e && e.message) || "unreadable");
+    }
+    renderThumbs();
+  }
+}
+
+async function putFile(path, b64, what) {
+  const r = await fetch(API + "/contents/" + path, {
+    method: "PUT", cache: "no-store", referrerPolicy: "no-referrer",
+    headers: headers({ "Accept": "application/vnd.github+json", "Content-Type": "application/json" }),
+    body: JSON.stringify({ message: what, content: b64, branch: "main" }) });
+  if (r.status === 201 || r.status === 200) {
+    let sha = null; try { sha = (await r.json()).content.sha; } catch (e) {}
+    return { ok: true, sha };
+  }
+  return { ok: false, problem: apiProblem(r) };
+}
+async function deleteFile(path, sha) {
+  try {
+    await fetch(API + "/contents/" + path, { method: "DELETE", cache: "no-store", referrerPolicy: "no-referrer",
+      headers: headers({ "Accept": "application/vnd.github+json", "Content-Type": "application/json" }),
+      body: JSON.stringify({ message: "page: upload not used", sha: sha, branch: "main" }) });
+  } catch (e) {}
+}
+
+async function send() {
+  const ta = $("text"), info = $("sendinfo");
+  const text = ta.value.trim();
+  if (attach.some(a => a.pending)) { info.className = "sendinfo"; info.textContent = "Wait: a picture is still being prepared."; return; }
+  const pics = attach.slice();
+  if ((!text && !pics.length) || !token) return;
+  if (text.length > 8000) { info.className = "sendinfo err"; info.textContent = "Longer than 8,000 characters."; return; }
+  const ch = chanById(curChan);
+  ta.value = "";
+  attach.length = 0; renderThumbs();
+  await doSend(text, pics, curChan, ch ? ch.name : "");
+  for (const a of pics) if (a.url) URL.revokeObjectURL(a.url);
+}
+// the message goes into `sends` first, so its text stays on the page whatever happens
+async function doSend(text, pics, chan, chanName) {
+  const btn = $("send"), info = $("sendinfo");
+  btn.disabled = true; info.className = "sendinfo"; info.textContent = "";
+  const now = new Date();
+  const id = "m" + randHex(12);
+  const rec = { id: id, at: now.toISOString(), text: text, chan: chan, chanName: chanName, chars: text.length, result: null,
+                pics: pics.map(p => ({ bytes: p.blob.size })), sending: "Sending…" };
+  sends.push(rec);
+  if (pics.length) sentBlobs.set(id, pics.map(p => p.blob));
+  saveSends(); renderSends();
+  const uploaded = [];
+  const fail = (t, fatal) => { rec.error = t; delete rec.sending; saveSends(); renderSends(); info.className = "sendinfo err"; info.textContent = "Not sent: " + t; if (fatal) showLogin(t); };
+  try {
+    const images = [];
+    for (let i = 0; i < pics.length; i++) {
+      rec.sending = "Uploading picture " + (i + 1) + " of " + pics.length + " (" + Math.round(pics[i].blob.size / 1024) + " KB)…"; renderSends();
+      const bytes = new Uint8Array(await pics[i].blob.arrayBuffer());
+      let sha256 = null;
+      try { sha256 = Array.from(new Uint8Array(await crypto.subtle.digest("SHA-256", bytes)), b => b.toString(16).padStart(2, "0")).join(""); } catch (e) {}
+      const path = "uploads/" + stampNow(new Date()) + "-" + randHex(6) + "." + (pics[i].ext === "png" ? "png" : "jpg");
+      const r = await putFile(path, b64bytes(bytes), "picture from the page");
+      if (!r.ok) {
+        for (const u of uploaded) deleteFile(u.path, u.sha);
+        return fail("picture " + (i + 1) + " could not be uploaded: " + r.problem.text, r.problem.fatal);
+      }
+      uploaded.push({ path, sha: r.sha });
+      const im = { path: path, bytes: bytes.length };
+      if (sha256) im.sha256 = sha256;
+      images.push(im);
+    }
+    rec.sending = "Sending the message…"; renderSends();
+    const msg = { id: id, text: text, sent_at: new Date().toISOString() };
+    if (chan !== "claude") msg.channel = chan;
+    if (images.length) msg.images = images;
+    const name = stampNow(new Date()) + "-" + randHex(4) + ".json";
+    const r = await putFile("inbox/" + name, b64utf8(JSON.stringify(msg)), "message from the page");
+    if (!r.ok) {
+      for (const u of uploaded) deleteFile(u.path, u.sha);
+      return fail(r.problem.text, r.problem.fatal);
+    }
+    delete rec.sending; saveSends();
+  } catch (e) {
+    for (const u of uploaded) deleteFile(u.path, u.sha);
+    return fail("no connection.");
+  } finally {
+    setTimeout(() => { btn.disabled = false; }, 2000);
+  }
+  renderSends();
+  etag = null; schedule(1500);
+}
+
+$("send").onclick = send;
+$("text").addEventListener("keydown", e => {
+  if (e.key === "Enter" && (e.ctrlKey || e.metaKey)) { e.preventDefault(); send(); }
+});
+$("attach").onclick = () => $("file").click();
+$("file").onchange = () => { const f = Array.from($("file").files || []); $("file").value = ""; addFiles(f); };
+$("text").addEventListener("paste", e => {
+  const fs = Array.from((e.clipboardData && e.clipboardData.files) || []).filter(f => /^image\//.test(f.type));
+  if (fs.length) { e.preventDefault(); addFiles(fs); }
+});
+for (const ev of ["dragenter", "dragover"]) $("composer").addEventListener(ev, e => {
+  if (e.dataTransfer && Array.from(e.dataTransfer.types || []).includes("Files")) { e.preventDefault(); $("composer").classList.add("drag"); }
+});
+$("composer").addEventListener("dragleave", () => $("composer").classList.remove("drag"));
+$("composer").addEventListener("drop", e => {
+  $("composer").classList.remove("drag");
+  if (e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files.length) { e.preventDefault(); addFiles(e.dataTransfer.files); }
+});
+// a picture dropped anywhere else must not make the browser leave the page
+window.addEventListener("dragover", e => e.preventDefault());
+window.addEventListener("drop", e => { if (!$("composer").contains(e.target)) e.preventDefault(); });
+for (const b of document.querySelectorAll("nav button")) {
+  b.onclick = () => {
+    for (const x of document.querySelectorAll("nav button")) x.setAttribute("aria-selected", x === b ? "true" : "false");
+    for (const id of TABS) $(id).hidden = id !== b.dataset.tab;
+    $("composer").hidden = b.dataset.tab !== "chat";
+    syncChanBar();
+    if (b.dataset.tab === "chat") window.scrollTo(0, document.body.scrollHeight);
+    if (b.dataset.tab === "previews") onPreviewsTab();
+    if (b.dataset.tab === "play") onPlayTab();
+  };
+}
+$("savetok").onclick = () => {
+  const t = $("tok").value.trim();
+  if (!/^[A-Za-z0-9_]{20,255}$/.test(t)) { $("loginmsg").textContent = "That does not look like a GitHub token."; return; }
+  token = t; setTok(t); $("tok").value = ""; etag = null; alertMsg("");
+  showApp(); poll();
+};
+$("forget").onclick = () => {
+  setTok(null); token = null; etag = null; state = null; messages = [];
+  $("msgs").innerHTML = ""; $("codexview").innerHTML = ""; $("workerlist").innerHTML = ""; codexSig = ""; lastD = null;
+  $("agentlist").innerHTML = ""; $("statusbox").innerHTML = ""; renderClick(null); alertMsg("");
+  resetPreviews(); pvEtag = null; closeGame(); gmList = null; gmEtag = null; $("gamebox").innerHTML = "";
+  renderHealth(null); clearAttach();
+  showLogin("The token was removed from this device.");
+};
+// previews: the list and the pictures live on branch "media"; the token goes only to api.github.com, in a header
+let pvEtag = null;
+const previewsApi = {
+  async index() {
+    const h = headers({ "Accept": "application/vnd.github.raw+json" });
+    if (pvEtag) h["If-None-Match"] = pvEtag;
+    const r = await fetch(API + "/contents/previews.json?ref=media", { headers: h, cache: "no-store", referrerPolicy: "no-referrer" });
+    if (r.status === 304) return null;
+    if (r.status === 404) { pvEtag = null; return []; }   // nothing published yet
+    if (!r.ok) throw new Error(apiProblem(r).text);
+    const d = await r.json();
+    pvEtag = r.headers.get("ETag");
+    return d;
+  },
+  async blob(path) {
+    if (!/^previews\/[a-z0-9-]+\/\d{1,3}-[0-9a-f]{12}\.(png|jpg)$/.test(path)) throw new Error("bad picture path");
+    const r = await fetch(API + "/contents/" + path + "?ref=media", { headers: headers({ "Accept": "application/vnd.github.raw+json" }), referrerPolicy: "no-referrer" });
+    if (!r.ok) throw new Error(apiProblem(r).text);
+    return await r.blob();
+  },
+};
+// games: the list, each manifest and each file live on branch "media"; read with the token, run without it
+let gmEtag = null;
+function gamePath(id, path) {
+  if (!GAME_ID_RE.test(id) || !GAME_PATH_RE.test(path) || path.includes("..")) throw new Error("bad game path");
+  return "games/" + id + "/" + path.split("/").map(encodeURIComponent).join("/");
+}
+const gamesApi = {
+  async index() {
+    const h = headers({ "Accept": "application/vnd.github.raw+json" });
+    if (gmEtag) h["If-None-Match"] = gmEtag;
+    const r = await fetch(API + "/contents/games.json?ref=media", { headers: h, cache: "no-store", referrerPolicy: "no-referrer" });
+    if (r.status === 304) return null;
+    if (r.status === 404) { gmEtag = null; return []; }
+    if (!r.ok) throw new Error(apiProblem(r).text);
+    const d = await r.json();
+    gmEtag = r.headers.get("ETag");
+    return d;
+  },
+  async manifest(id) {
+    const r = await fetch(API + "/contents/" + gamePath(id, "manifest.json") + "?ref=media", { headers: headers({ "Accept": "application/vnd.github.raw+json" }), cache: "no-store", referrerPolicy: "no-referrer" });
+    if (!r.ok) throw new Error(apiProblem(r).text);
+    return JSON.parse(new TextDecoder().decode(await r.arrayBuffer()));
+  },
+  async file(id, path) {
+    const r = await fetch(API + "/contents/" + gamePath(id, path) + "?ref=media", { headers: headers({ "Accept": "application/vnd.github.raw+json" }), cache: "no-store", referrerPolicy: "no-referrer" });
+    if (!r.ok) throw new Error(path + ": " + apiProblem(r).text);
+    return await r.arrayBuffer();
+  },
+};
+document.addEventListener("visibilitychange", () => {
+  if (document.hidden) clearTimeout(timer);
+  else if (token && !stopped) poll();
+});
+setInterval(() => { if (!document.hidden) freshness(); }, 30000);
+
+token = getTok();
+renderSends();
+if (token) { showApp(); poll(); } else showLogin("");
+</script>
+</body>
+</html>
