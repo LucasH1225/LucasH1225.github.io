@@ -33,6 +33,10 @@ defaults:
     values:
       layout: personal-post
       section: writing
+  - scope:
+      path: "studio"
+    values:
+      sitemap: false
 plugins:
   - jekyll-feed
   - jekyll-sitemap

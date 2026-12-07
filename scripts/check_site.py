@@ -23,6 +23,9 @@ EXPECTED = {'/', '/projects/', '/blog/', '/cv/', '/404.html', '/personal-ai-assi
 } | set(POSTS)
 COMPATIBILITY = {'/blog/2025/A2life/', '/blog/2025/test/'}
 EXPECTED |= COMPATIBILITY
+# Private static pages: copied as-is, noindex, not in the sitemap, not checked as site pages.
+PRIVATE = {'/studio/'}
+EXPECTED |= PRIVATE
 
 
 class Document(HTMLParser):
@@ -70,6 +73,8 @@ def check(site):
         route = route_for(path, site)
         text = path.read_text()
         doc = docs[route] = Document(text)
+        if route in PRIVATE:
+            continue
         if doc.htmls != 1 or doc.h1s != 1 or doc.mains != 1:
             errors.append(f'{route}: expected one document, H1 and main landmark')
         if not doc.language or 'main' not in doc.ids or '#main' not in doc.references:
@@ -95,6 +100,8 @@ def check(site):
 
     references = 0
     for route, doc in docs.items():
+        if route in PRIVATE:
+            continue
         for ref in doc.references:
             parsed = urlsplit(urljoin(ORIGIN + route, ref))
             if parsed.scheme not in ('http', 'https') or parsed.netloc != 'haojunhan.com':
@@ -130,9 +137,11 @@ def check(site):
         errors.append('Feed must contain exactly the published posts')
     sitemap = ET.parse(site/'sitemap.xml')
     listed = {node.text for node in sitemap.findall('.//{http://www.sitemaps.org/schemas/sitemap/0.9}loc')}
-    required = {ORIGIN + route for route in EXPECTED - COMPATIBILITY if route != '/404.html'}
+    required = {ORIGIN + route for route in EXPECTED - COMPATIBILITY - PRIVATE if route != '/404.html'}
     if not required.issubset(listed):
         errors.append(f'Sitemap missing: {required - listed}')
+    if {ORIGIN + route for route in PRIVATE} & listed:
+        errors.append('A private page is listed in the sitemap')
     if errors:
         raise SystemExit('\n'.join(errors))
     print(f'PASS: {len(paths)} pages, {references} local references, {len(POSTS)} published feed entries, sitemap, metadata and public-file inventory.')
