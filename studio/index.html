@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-9Jlu7TJdgYTy4OHe4Jb2EscEsprk5qXj/0p4l6eAm8w='; style-src 'unsafe-inline'; connect-src https://api.github.com; img-src blob:; font-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-a/5Vak6W/9istKu1x4IVwXl67WE8sNSL3Jg4P7+ykMA=' 'sha256-Nb3jlwUU0NyvdUIXaFYlKL7tZ3qdFIbEnfL9CDA2g7E=' 'strict-dynamic'; style-src 'unsafe-inline'; connect-src https://api.github.com; img-src blob:; font-src 'none'; base-uri 'none'; form-action 'none'">
 <title>Studio</title>
 <style>
 :root {
@@ -119,6 +119,21 @@ nav button { white-space: nowrap; flex: 0 0 auto; }
 .pvvscroll img { display: block; margin: auto; }
 .pvvscroll.fit { display: flex; align-items: center; justify-content: center; }
 .pvvscroll.fit img { max-width: 100%; max-height: 100%; object-fit: contain; }
+.gameov { position: fixed; inset: 0; z-index: 60; background: #000; display: flex; flex-direction: column; }
+.gamebar { display: flex; align-items: center; gap: 8px; padding: 6px 12px; color: #eee; font-size: 13px; }
+.gamebar span { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.gamebar button, .playbtn { flex: 0 0 auto; min-height: 40px; padding: 6px 14px; border-radius: 8px; border: 1px solid #666; background: #222; color: #fff; font: inherit; cursor: pointer; }
+.playbtn { background: var(--accent); border: 0; font-weight: 600; margin-top: 6px; }
+@media (prefers-color-scheme: dark) { .playbtn { color: #10131a; } }
+.playbtn:disabled { opacity: .5; cursor: default; }
+.gamearea { flex: 1; min-height: 0; display: flex; align-items: center; justify-content: center; }
+.gamestage { width: min(100vw, calc((100vh - 52px) * 16 / 9)); width: min(100vw, calc((100dvh - 52px) * 16 / 9)); aspect-ratio: 16 / 9; background: #000; }
+.gamestage iframe { display: block; width: 100%; height: 100%; border: 0; }
+.gamenote { color: #ccc; padding: 0 12px 6px; min-height: 0; }
+.healthline { margin: 6px max(16px, calc((100% - 928px) / 2)); padding: 6px 12px; border-radius: 8px; border: 1px solid var(--warn); color: var(--warn); background: var(--panel); font-size: 14px; }
+.healthline[hidden] { display: none; }
+.ownpics { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+.ownpics img { width: 72px; height: 72px; object-fit: cover; border-radius: 6px; border: 1px solid var(--owner-line); }
 .skip { position: absolute; left: -9999px; }
 .skip:focus { left: 8px; top: 8px; z-index: 10; background: var(--panel); padding: 4px 8px; }
 .login { max-width: 520px; margin: 32px auto; }
@@ -129,6 +144,18 @@ nav button { white-space: nowrap; flex: 0 0 auto; }
 .alert { margin: 8px max(16px, calc((100% - 928px) / 2)) 8px; padding: 8px 12px; border-radius: 8px; border: 1px solid var(--bad); color: var(--bad); background: var(--panel); font-size: 14px; }
 .sends { max-width: 960px; margin: 0 auto; padding: 0 16px 6px; font-size: 12px; color: var(--muted); }
 .sends .ok { color: var(--ok); } .sends .bad { color: var(--bad); } .sends .warn { color: var(--warn); }
+.sends { max-height: 38vh; overflow-y: auto; }
+.sendrec { padding: 3px 0; }
+.sendtext { margin: 4px 0; padding: 6px 8px; border-radius: 6px; background: var(--owner); border: 1px solid var(--owner-line); color: var(--text); white-space: pre-wrap; overflow-wrap: anywhere; max-height: 7.5em; overflow-y: auto; font-size: 13px; }
+.sendbtns button { margin: 2px 6px 2px 0; padding: 4px 10px; border-radius: 6px; border: 1px solid var(--line); background: var(--bg); color: var(--text); font: inherit; font-size: 13px; cursor: pointer; min-height: 32px; }
+.thumbs { max-width: 960px; margin: 0 auto; padding: 8px 16px 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.thumbs[hidden] { display: none; }
+.thumb { position: relative; width: 64px; height: 64px; border-radius: 6px; overflow: hidden; border: 1px solid var(--line); background: var(--code); font-size: 11px; color: var(--muted); display: flex; align-items: center; justify-content: center; text-align: center; }
+.thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.thumb button { position: absolute; top: 2px; right: 2px; width: 24px; height: 24px; border-radius: 12px; border: 0; background: rgba(0,0,0,.7); color: #fff; font: 14px/24px sans-serif; padding: 0; cursor: pointer; }
+.composer .attach { padding: 10px 12px; background: var(--bg); color: var(--text); border: 1px solid var(--line); font-weight: 400; }
+.composer.drag { outline: 2px dashed var(--accent); outline-offset: -4px; }
+.sends .ownpics img { width: 48px; height: 48px; }
 </style>
 </head>
 <body>
@@ -143,9 +170,11 @@ nav button { white-space: nowrap; flex: 0 0 auto; }
     <button role="tab" data-tab="agents" aria-selected="false">Agents <span id="agentcount"></span></button>
     <button role="tab" data-tab="status" aria-selected="false">Status</button>
     <button role="tab" data-tab="previews" aria-selected="false">Previews <span id="pvbadge" class="pvbadge" hidden></span></button>
+    <button role="tab" data-tab="play" aria-selected="false">Play</button>
   </nav>
   <div id="chanbar" class="chanbar" role="group" aria-label="Chats" hidden></div>
   <div id="alert" class="alert" hidden></div>
+  <div id="healthline" class="healthline" role="status" hidden></div>
   <div id="click" class="click" hidden></div>
 </header>
 <main id="main">
@@ -158,17 +187,50 @@ nav button { white-space: nowrap; flex: 0 0 auto; }
   </section>
   <section id="chat" hidden><div id="msgs"></div><div id="codexview" hidden></div></section>
   <section id="agents" hidden><div id="workerlist"></div><div id="agentlist" class="small">Loading…</div></section>
-  <section id="status" hidden><div id="statusbox" class="small">Loading…</div></section>
+  <section id="status" hidden><div id="healthbox"></div><div id="statusbox" class="small">Loading…</div></section>
   <section id="previews" hidden><div id="pvbox"></div></section>
+  <section id="play" hidden><div id="gamebox"></div></section>
 </main>
 <div class="composer" id="composer" hidden>
+  <div class="thumbs" id="thumbs" hidden></div>
   <div class="in">
+    <button id="attach" class="attach" type="button" aria-label="Attach pictures (up to 4)" title="Attach pictures (up to 4)"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.5l-8.5 8.5a5.5 5.5 0 0 1-7.8-7.8l9.2-9.2a3.7 3.7 0 0 1 5.2 5.2l-9.2 9.2a1.8 1.8 0 0 1-2.6-2.6l8.5-8.5"/></svg></button>
+    <input type="file" id="file" accept="image/*" multiple hidden>
     <textarea id="text" placeholder="Message the chat (Ctrl+Enter or ⌘+Enter to send)" maxlength="8000"></textarea>
     <button id="send">Send</button>
   </div>
   <div class="sendinfo" id="sendinfo"></div>
   <div class="sends" id="sends"></div>
 </div>
+<script type="text/plain" id="gameboot">"use strict";
+(function () {
+  var urls = [], started = false;
+  function tell(m) { try { parent.postMessage(m, "*"); } catch (e) {} }
+  window.addEventListener("message", function (e) {
+    if (e.source !== parent) return;
+    var d = e.data;
+    if (d && d.type === "studio-game-close") { urls.forEach(function (u) { URL.revokeObjectURL(u); }); urls = []; return; }
+    if (started || !d || d.type !== "studio-game-files" || !Array.isArray(d.files)) return;
+    started = true;
+    var assets = {}, texts = {}, script = null;
+    d.files.forEach(function (f) {
+      if (typeof f.path !== "string" || !(f.buf instanceof ArrayBuffer)) return;
+      if (/\.json$/.test(f.path)) { try { texts[f.path] = new TextDecoder().decode(f.buf); } catch (x) {} }
+      var u = URL.createObjectURL(new Blob([f.buf], { type: String(f.type || "") }));
+      urls.push(u);
+      if (f.path === d.script) script = u; else assets[f.path] = u;
+    });
+    window.__assets = assets;
+    window.__assetText = texts;
+    if (!script) { tell({ type: "studio-game-error", text: "no game script" }); return; }
+    var s = document.createElement("script");
+    s.src = script;
+    s.onerror = function () { tell({ type: "studio-game-error", text: "the game script did not load" }); };
+    document.body.appendChild(s);
+  });
+  window.addEventListener("error", function (ev) { tell({ type: "studio-game-error", text: String(ev.message || "error").slice(0, 300) }); });
+  tell({ type: "studio-game-ready" });
+})();</script>
 <script>
 "use strict";
 const API = "https://api.github.com/repos/LucasH1225/studio-remote";
@@ -176,7 +238,10 @@ const KEY = "studio-remote-token";
 const POLL_MS = 4000, LATE_MS = 3 * 60 * 1000;
 let token = null, etag = null, state = null, showAll = false, timer = null, failures = 0, stopped = false;
 let messages = [];
-const sends = [];   // {id, at, chars, result, chan}
+const SENDS_KEY = "studio-remote-sends", KEEP_SENDS = 30;
+let sends = loadSends();   // {id, at, text, chan, chanName, chars, result, error, pics, hidden}; kept on this device
+const sentBlobs = new Map();   // id -> [Blob]  (this page load only: for thumbnails and "Send again")
+const sentUrls = new Map();    // id -> [object URL]
 const SHOW = 60;
 
 function esc(s) {
@@ -300,7 +365,7 @@ function renderChat(stick) {
     if (m.role === "system") { h += '<div class="msg system">' + esc(m.text) + "</div>"; continue; }
     const who = m.role === "owner" ? "You" : "Claude";
     h += '<div class="msg ' + m.role + '"><div class="meta">' + who + " · " + esc(fmtTime(m.ts)) + "</div>" +
-      (m.role === "owner" ? esc(m.text) : '<div class="md">' + md(m.text) + "</div>") + "</div>";
+      (m.role === "owner" ? ownerHtml(m) : '<div class="md">' + md(m.text) + "</div>") + "</div>";
   }
   box.innerHTML = h || '<p class="small">No messages yet.</p>';
   const more = document.getElementById("more");
@@ -439,7 +504,7 @@ function renderChanView(stick) {
       if (m.role === "system") { h += '<div class="msg system">' + esc(m.text) + "</div>"; continue; }
       const who = m.role === "owner" ? "You" : (m.role === "progress" ? "Codex · progress" : "Codex");
       h += '<div class="msg ' + (m.role === "owner" ? "owner" : m.role === "progress" ? "progress" : "assistant") + '"><div class="meta">' +
-        esc(who) + " · " + esc(fmtTime(m.ts)) + "</div>" + (m.role === "owner" ? esc(m.text) : '<div class="md">' + md(m.text) + "</div>") + "</div>";
+        esc(who) + " · " + esc(fmtTime(m.ts)) + "</div>" + (m.role === "owner" ? ownerHtml(m) : '<div class="md">' + md(m.text) + "</div>") + "</div>";
     }
     if (!ms.length) h += '<p class="small">No messages yet.</p>';
   }
@@ -674,6 +739,245 @@ function resetPreviews() {
   document.getElementById("pvbadge").hidden = true;
 }
 
+// ---------- owner messages: picture lines added by the Mac ----------
+const PIC_LINE_RE = /^\[picture from the studio page: (?:.*\/)?([^\/\]]+)\]$/;
+function ownerText(t) {
+  return String(t).split("\n").map(l => { const m = l.match(PIC_LINE_RE); return m ? "[picture: " + m[1] + "]" : l; }).join("\n");
+}
+function ownerHtml(m) {
+  return esc(ownerText(m.text)) + (typeof ownerExtra === "function" ? ownerExtra(m) : "");
+}
+
+// ---------- health of the Mac (state.health, published by sync.py) ----------
+function healthProblem(h) {
+  if (!h || typeof h !== "object") return "";
+  if (h.terminal_ok === false) return "The terminal app is not answering";
+  const per = h.load1 != null && h.cpus ? h.load1 / h.cpus : 0;
+  if (per > 1.5 || (h.terminal_ok && h.terminal_secs > 3)) return "The Mac is busy: messages may be slow";
+  return "";
+}
+function renderHealth(h) {
+  const line = document.getElementById("healthline");
+  if (line) {
+    let t = healthProblem(h);
+    if (h && h.queue) t += (t ? " · " : "") + h.queue + " message" + (h.queue === 1 ? "" : "s") + " waiting on the Mac";
+    line.hidden = !t; line.textContent = t;
+  }
+  const box = document.getElementById("healthbox");
+  if (!box) return;
+  if (!h || typeof h !== "object") { box.innerHTML = ""; return; }
+  const per = h.load1 != null && h.cpus ? (h.load1 / h.cpus).toFixed(1) : "?";
+  const age = h.last_delivery_age_s;
+  let h2 = '<div class="grid">';
+  h2 += '<div class="card"><div class="small">Mac load (1 / 5 min)</div><div class="big">' + esc(h.load1) + " / " + esc(h.load5) +
+    '</div><div class="small">' + esc(h.cpus) + " processors · " + esc(per) + " per processor (busy above 1.5)</div></div>";
+  h2 += '<div class="card"><div class="small">Terminal app</div><div class="big">' +
+    (h.terminal_ok == null ? "not checked" : h.terminal_ok ? "answered in " + esc(h.terminal_secs) + " s" : "not answering") +
+    '</div><div class="small">checked ' + esc(fmtTime(h.terminal_checked_at)) + " (slow above 3 s)</div></div>";
+  h2 += '<div class="card"><div class="small">Last delivered message</div><div class="big">' +
+    (h.last_delivery_at ? esc(fmtTime(h.last_delivery_at)) : "none yet") + '</div><div class="small">' +
+    (age != null ? esc(fmtDur(age * 1000)) + " before the last report" : "") + "</div></div>";
+  h2 += '<div class="card"><div class="small">Messages waiting on the Mac</div><div class="big">' + esc(h.queue || 0) + "</div></div>";
+  box.innerHTML = h2 + "</div>";
+}
+
+// ---------- Play: games in a sandboxed frame; each page supplies gamesApi {index(), manifest(id), file(id, path)} ----------
+// The frame has sandbox="allow-scripts" and no allow-same-origin: an opaque origin that cannot reach
+// this page's storage (the token), cookies or DOM. The page never sends the token into it; it sends the
+// game's files (bytes) by postMessage, and the frame's bootstrap makes blob URLs of them itself.
+const GAME_ID_RE = /^[a-z0-9][a-z0-9-]{0,63}$/;
+const GAME_PATH_RE = /^(?:[A-Za-z0-9_][A-Za-z0-9_.-]{0,99}\/){0,7}[A-Za-z0-9_][A-Za-z0-9_.-]{0,99}\.(js|json|jpg|jpeg|png|webp|html)$/;
+const GAME_MAX_TOTAL = 40 * 1024 * 1024;
+let gmList = null, gmKey = null, gmLoadedKey = null, gmBusy = false, gmError = "";
+let gmFrame = null, gmPending = null, gmOverlay = null;
+function gmTabOpen() { const t = document.querySelector('nav button[aria-selected="true"]'); return !!t && t.dataset.tab === "play"; }
+function fmtBytes(n) { return n >= 1048576 ? (n / 1048576).toFixed(1) + " MB" : Math.max(1, Math.round(n / 1024)) + " KB"; }
+function renderGamesSummary(sum) {
+  gmKey = sum && sum.updated_at ? sum.updated_at + "|" + sum.count : "none";
+  if (gmTabOpen() && gmKey !== gmLoadedKey) loadGames();
+}
+function onPlayTab() { window.scrollTo(0, 0); if (gmList == null || gmKey !== gmLoadedKey || gmError) loadGames(); }
+async function loadGames() {
+  if (gmBusy) return;
+  gmBusy = true;
+  const key = gmKey, box = document.getElementById("gamebox");
+  if (gmList == null) box.innerHTML = '<p class="small">Loading…</p>';
+  try {
+    const d = await gamesApi.index();
+    if (d) gmList = (Array.isArray(d) ? d : []).filter(g => g && typeof g.id === "string" && GAME_ID_RE.test(g.id));
+    gmError = "";
+  } catch (e) { gmError = (e && e.message) || "no connection"; }
+  gmLoadedKey = key; gmBusy = false;
+  renderGames();
+}
+function renderGames() {
+  const box = document.getElementById("gamebox");
+  if (gmList == null) { box.innerHTML = '<p class="small">' + (gmError ? "Could not load the games: " + esc(gmError) : "Loading…") + "</p>"; return; }
+  let h = gmError ? '<p class="small">Could not refresh: ' + esc(gmError) + "</p>" : "";
+  if (!gmList.length) h += '<p class="small">No games to play yet.</p>';
+  const list = gmList.slice().sort((a, b) => (b.added_at || "") > (a.added_at || "") ? 1 : -1);
+  for (const g of list) {
+    h += '<div class="card"><h3>' + esc(g.title || g.id) + '</h3><div class="small">' + (g.bytes ? fmtBytes(+g.bytes) + " · " : "") +
+      (g.files ? esc(g.files) + " files · " : "") + (g.added_at ? "added " + esc(fmtTime(g.added_at)) : "") + "</div>" +
+      (g.note ? "<p>" + esc(g.note) + "</p>" : "") +
+      '<button type="button" class="playbtn" data-id="' + esc(g.id) + '">Load and play</button> <span class="small gmprog" data-id="' + esc(g.id) + '"></span></div>';
+  }
+  h += '<p class="small">A game is loaded only when you press its button (mind mobile data). Files already loaded on this device are reused. The game runs walled off from this page: it cannot see your token.</p>';
+  box.innerHTML = h;
+  for (const b of box.querySelectorAll(".playbtn")) b.onclick = () => playGame(b.dataset.id, b);
+}
+// IndexedDB cache of game files, keyed by sha256; every call tolerates a missing or failing database
+function gmDb() {
+  return new Promise(res => {
+    try {
+      const rq = indexedDB.open("studio-games", 1);
+      rq.onupgradeneeded = () => { try { rq.result.createObjectStore("files", { keyPath: "sha" }); } catch (e) {} };
+      rq.onsuccess = () => res(rq.result);
+      rq.onerror = () => res(null);
+      rq.onblocked = () => res(null);
+    } catch (e) { res(null); }
+  });
+}
+function gmDbGet(db, sha) {
+  return new Promise(res => {
+    if (!db) return res(null);
+    try { const rq = db.transaction("files").objectStore("files").get(sha); rq.onsuccess = () => res(rq.result || null); rq.onerror = () => res(null); }
+    catch (e) { res(null); }
+  });
+}
+function gmDbPut(db, rec) {
+  return new Promise(res => {
+    if (!db) return res(false);
+    try { const tx = db.transaction("files", "readwrite"); tx.objectStore("files").put(rec); tx.oncomplete = () => res(true); tx.onerror = () => res(false); tx.onabort = () => res(false); }
+    catch (e) { res(false); }
+  });
+}
+function gmDbPrune(db, gid, keep) {   // drop this game's files that its new version no longer lists
+  return new Promise(res => {
+    if (!db) return res();
+    try {
+      const tx = db.transaction("files", "readwrite"), st = tx.objectStore("files");
+      const rq = st.openCursor();
+      rq.onsuccess = () => { const c = rq.result; if (!c) return; if (c.value.gid === gid && !keep.has(c.value.sha)) c.delete(); c.continue(); };
+      tx.oncomplete = tx.onerror = tx.onabort = () => res();
+    } catch (e) { res(); }
+  });
+}
+async function sha256hex(buf) {
+  const d = await crypto.subtle.digest("SHA-256", buf);
+  return Array.from(new Uint8Array(d), b => b.toString(16).padStart(2, "0")).join("");
+}
+function gmCheckManifest(m, gid) {
+  if (!m || typeof m !== "object" || !Array.isArray(m.files)) throw new Error("the game's file list is unreadable");
+  let total = 0;
+  for (const f of m.files) {
+    if (!f || typeof f.path !== "string" || !GAME_PATH_RE.test(f.path) || f.path.includes("..") ||
+        !/^[0-9a-f]{64}$/.test(f.sha256 || "") || !Number.isInteger(f.bytes) || f.bytes < 0) throw new Error("the game's file list has a bad entry");
+    total += f.bytes;
+  }
+  const script = m.script || "bundle.js";
+  if (!m.files.some(f => f.path === script)) throw new Error("the game has no " + script);
+  if (total > GAME_MAX_TOTAL) throw new Error("the game is larger than 40 MB");
+  return script;
+}
+async function playGame(gid, btn) {
+  if (!GAME_ID_RE.test(gid) || gmFrame) return;
+  const prog = document.querySelector('.gmprog[data-id="' + gid + '"]');
+  const say = t => { if (prog) prog.textContent = t; };
+  if (!(window.crypto && crypto.subtle)) { say("This browser cannot check the game's files (no secure context)."); return; }
+  btn.disabled = true;
+  try {
+    say("Loading the file list…");
+    const m = await gamesApi.manifest(gid);
+    const script = gmCheckManifest(m, gid);
+    const want = m.files.filter(f => !/\.html$/.test(f.path));   // the frame builds its own page
+    const total = want.reduce((s, f) => s + f.bytes, 0);
+    let done = 0, fetched = 0;
+    const db = await gmDb();
+    const out = new Array(want.length);
+    const show = () => say("Loaded " + fmtBytes(done) + " of " + fmtBytes(total) + (fetched < done ? " (" + fmtBytes(done - fetched) + " from this device)" : ""));
+    let next = 0;
+    async function worker() {
+      while (next < want.length) {
+        const i = next++, f = want[i];
+        let buf = null;
+        const hit = await gmDbGet(db, f.sha256);
+        if (hit && hit.buf instanceof ArrayBuffer && await sha256hex(hit.buf) === f.sha256) buf = hit.buf;
+        else {
+          buf = await gamesApi.file(gid, f.path);
+          if (buf.byteLength !== f.bytes || await sha256hex(buf) !== f.sha256)
+            throw new Error("file " + f.path + " is damaged (its checksum does not match); not started");
+          await gmDbPut(db, { sha: f.sha256, gid: gid, buf: buf, at: Date.now() });
+          fetched += f.bytes;
+        }
+        out[i] = { path: f.path, type: f.type || "application/octet-stream", buf: buf };
+        done += f.bytes; show();
+      }
+    }
+    show();
+    await Promise.all([worker(), worker(), worker(), worker()]);
+    await gmDbPrune(db, gid, new Set(m.files.map(f => f.sha256)));
+    try { if (db) db.close(); } catch (e) {}
+    say("Loaded " + fmtBytes(total) + (fetched < total ? " (" + fmtBytes(total - fetched) + " from this device)" : "") + ".");
+    openGame(m.title || gid, out, script);
+  } catch (e) {
+    say("Not started: " + ((e && e.message) || "no connection"));
+  }
+  btn.disabled = false;
+}
+function openGame(title, files, script) {
+  const boot = document.getElementById("gameboot").textContent;
+  const doc = '<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">' +
+    "<style>html,body{margin:0;height:100%;background:#000;overflow:hidden}#game{width:100%;height:100%}</style></head>" +
+    '<body><div id="game"></div><script>' + boot + "</scr" + "ipt></body></html>";
+  const ov = document.createElement("div");
+  ov.className = "gameov"; ov.setAttribute("role", "dialog"); ov.setAttribute("aria-modal", "true"); ov.setAttribute("aria-label", title);
+  ov.innerHTML = '<div class="gamebar"><span></span><button type="button" class="gmfull">Full screen</button><button type="button" class="gmclose">Close game</button></div>' +
+    '<div class="gamearea"><div class="gamestage"></div></div><div class="gamenote small"></div>';
+  ov.querySelector(".gamebar span").textContent = title;
+  const fr = document.createElement("iframe");
+  fr.setAttribute("sandbox", "allow-scripts");
+  fr.setAttribute("referrerpolicy", "no-referrer");
+  fr.setAttribute("allow", "fullscreen");
+  fr.title = title;
+  fr.srcdoc = doc;
+  ov.querySelector(".gamestage").appendChild(fr);
+  document.body.appendChild(ov);
+  document.documentElement.style.overflow = "hidden";
+  gmOverlay = ov; gmFrame = fr; gmPending = { files: files, script: script };
+  ov.querySelector(".gmclose").onclick = closeGame;
+  ov.querySelector(".gmfull").onclick = async () => {
+    const note = ov.querySelector(".gamenote");
+    try {
+      if (document.fullscreenElement || document.webkitFullscreenElement) { await (document.exitFullscreen || document.webkitExitFullscreen).call(document); return; }
+      const f = ov.requestFullscreen || ov.webkitRequestFullscreen;
+      if (!f) throw new Error("no");
+      await f.call(ov);
+    } catch (e) { note.textContent = "Full screen is not available here; turn the phone sideways for a bigger picture."; }
+  };
+}
+function closeGame() {
+  if (!gmOverlay) return;
+  try { if (gmFrame && gmFrame.contentWindow) gmFrame.contentWindow.postMessage({ type: "studio-game-close" }, "*"); } catch (e) {}
+  try { if (document.fullscreenElement) document.exitFullscreen(); } catch (e) {}
+  if (gmFrame) { gmFrame.srcdoc = ""; gmFrame.remove(); }
+  gmOverlay.remove();
+  gmOverlay = null; gmFrame = null; gmPending = null;
+  document.documentElement.style.overflow = "";
+}
+window.addEventListener("message", e => {
+  if (!gmFrame || e.source !== gmFrame.contentWindow) return;   // only our own frame, and only these two kinds
+  const d = e.data || {};
+  if (d.type === "studio-game-ready" && gmPending) {
+    const p = gmPending; gmPending = null;
+    gmFrame.contentWindow.postMessage({ type: "studio-game-files", script: p.script, files: p.files }, "*", p.files.map(f => f.buf));
+    try { gmFrame.focus(); } catch (x) {}
+  } else if (d.type === "studio-game-error" && gmOverlay) {
+    gmOverlay.querySelector(".gamenote").textContent = "The game reported a problem: " + String(d.text || "").slice(0, 300);
+  }
+});
+document.addEventListener("keydown", e => { if (e.key === "Escape" && gmOverlay && !document.fullscreenElement) closeGame(); });
+
 function getTok() { try { return localStorage.getItem(KEY); } catch (e) { return null; } }
 function setTok(t) { try { if (t) localStorage.setItem(KEY, t); else localStorage.removeItem(KEY); } catch (e) {} }
 function $(id) { return document.getElementById(id); }
@@ -687,7 +991,7 @@ function showLogin(msg) {
   stopped = true;
   clearTimeout(timer);
   $("login").hidden = false;
-  for (const id of ["chat", "agents", "status", "previews"]) $(id).hidden = true;
+  for (const id of TABS) $(id).hidden = true;
   $("tabs").hidden = true; $("composer").hidden = true; $("forget").hidden = !token;
   syncChanBar();
   $("loginmsg").textContent = msg || "";
@@ -697,7 +1001,7 @@ function showApp() {
   stopped = false;
   $("login").hidden = true; $("tabs").hidden = false; $("forget").hidden = false;
   const sel = document.querySelector('nav button[aria-selected="true"]').dataset.tab;
-  for (const id of ["chat", "agents", "status", "previews"]) $(id).hidden = id !== sel;
+  for (const id of TABS) $(id).hidden = id !== sel;
   $("composer").hidden = sel !== "chat";
   syncChanBar();
 }
@@ -785,6 +1089,8 @@ function render(d) {
   }
   renderWorkers(d.workers || []);
   renderPreviewBadge(d.previews);
+  renderGamesSummary(d.games);
+  renderHealth(d.health);
   const now = Date.now();
   for (const a of (d.agents || [])) {
     const st = Date.parse(a.started);
@@ -798,66 +1104,278 @@ function render(d) {
   renderSends();
 }
 
+const TABS = ["chat", "agents", "status", "previews", "play"];
+// ---------- sent messages: kept on this device with their delivery result ----------
+function loadSends() {
+  try { const a = JSON.parse(localStorage.getItem(SENDS_KEY) || "[]"); return Array.isArray(a) ? a.filter(r => r && typeof r.id === "string").slice(-KEEP_SENDS) : []; }
+  catch (e) { return []; }
+}
+function saveSends() {
+  while (sends.length > KEEP_SENDS) { const r = sends.shift(); dropSentPics(r.id); }
+  try { localStorage.setItem(SENDS_KEY, JSON.stringify(sends)); } catch (e) {}
+}
+function dropSentPics(id) {
+  for (const u of sentUrls.get(id) || []) URL.revokeObjectURL(u);
+  sentUrls.delete(id); sentBlobs.delete(id);
+}
+function picUrls(id) {
+  if (!sentUrls.has(id) && sentBlobs.has(id)) sentUrls.set(id, sentBlobs.get(id).map(b => URL.createObjectURL(b)));
+  return sentUrls.get(id) || [];
+}
+function picsHtml(id) {
+  const us = picUrls(id);
+  return us.length ? '<div class="ownpics">' + us.map((u, i) => '<img alt="picture ' + (i + 1) + '" src="' + esc(u) + '">').join("") + "</div>" : "";
+}
+// thumbnails under the owner's own message in the chat (pictures sent from this device, this page load)
+function ownerExtra(m) {
+  if (!/\[picture (?:\d+ )?from the studio page/.test(m.text || "")) return "";
+  const body = (m.text || "").split("\n").filter(l => !/^\[picture (?:\d+ )?from the studio page/.test(l)).join("\n").trim();
+  const t = Date.parse(m.ts);
+  for (let i = sends.length - 1; i >= 0; i--) {
+    const r = sends[i];
+    if (!sentBlobs.has(r.id) || (r.text || "").trim() !== body) continue;
+    const at = Date.parse(r.at);
+    if (!isNaN(t) && !isNaN(at) && (t < at - 120000 || t > at + 45 * 60000)) continue;
+    return picsHtml(r.id);
+  }
+  return "";
+}
+// what a record's state means for the owner
+function sendState(r) {
+  if (r.error) return { t: "Not sent: " + r.error, c: "bad", plain: true };
+  if (r.sending) return { t: r.sending, c: "", busy: true };
+  const res = r.result || "";
+  if (!res) return { t: "In the mailbox, waiting for the Mac…", c: "", risky: "it is still in the mailbox and the Mac may deliver it" };
+  if (res === "delivered") return { t: "Delivered", c: "ok", done: true };
+  if (res === "delivering") return { t: "The Mac is typing it…", c: "", risky: "the Mac is delivering it right now" };
+  if (/^waiting/.test(res)) return { t: "Waiting on the Mac: " + res.replace(/^waiting:\s*/, ""), c: "warn", risky: "the Mac still holds it and keeps trying" };
+  if (/^typed but not submitted/.test(res)) return { t: "Typed but not submitted (press Enter in that chat on the Mac)", c: "warn", risky: "it is already typed into the chat's input box on the Mac" };
+  if (/^may have been typed/.test(res)) return { t: "May have been typed: check the chat on the Mac", c: "warn", risky: "it may already be in the chat" };
+  return { t: "Not delivered: " + res.replace(/^refused:\s*/, ""), c: "bad", plain: true };
+}
 function renderSends() {
   const dl = (state && state.deliveries) || {};
-  let h = "";
-  for (const s of sends.slice(-3).reverse()) {
-    const r = dl[s.id];
-    let t, c = "";
-    if (!s.result && r) s.result = r.result;
-    if (s.error) { t = "Not sent: " + s.error; c = "bad"; }
-    else if (!s.result) t = "In the mailbox, waiting for the Mac…";
-    else if (s.result === "delivered") { t = "Delivered"; c = "ok"; }
-    else if (s.result === "delivering") t = "The Mac is typing it…";
-    else if (/^typed but not submitted/.test(s.result)) { t = "Typed but not submitted (press Enter in that chat on the Mac)"; c = "warn"; }
-    else { t = "Not delivered: " + s.result.replace(/^refused:\s*/, ""); c = "bad"; }
-    h += '<div><span class="' + c + '">' + esc(t) + "</span> · to " + esc(s.chanName || "the designer chat") + " · " + esc(fmtTime(s.at)) + " · " + s.chars + " characters</div>";
+  let changed = false;
+  for (const r of sends) {
+    const d = dl[r.id];
+    if (d && d.result && d.result !== r.result && !r.error) { r.result = d.result; changed = true; }
   }
-  $("sends").innerHTML = h;
+  if (changed) saveSends();
+  const vis = sends.filter((r, i) => !r.hidden && (i >= sends.length - 3 || !sendState(r).done));
+  let h = "";
+  for (const r of vis.slice(-8)) {
+    const st = sendState(r);
+    const n = (r.pics || []).length;
+    h += '<div class="sendrec"><span class="' + st.c + '">' + esc(st.t) + "</span> · to " + esc(r.chanName || "the designer chat") + " · " + esc(fmtTime(r.at)) +
+      " · " + (r.chars || 0) + " characters" + (n ? " · " + n + " picture" + (n === 1 ? "" : "s") : "");
+    if (!st.done && !st.busy) {
+      h += (r.text ? '<div class="sendtext">' + esc(r.text) + "</div>" : "") + picsHtml(r.id) +
+        '<div class="sendbtns"><button type="button" data-act="again" data-id="' + esc(r.id) + '">Send again</button>' +
+        '<button type="button" data-act="edit" data-id="' + esc(r.id) + '">Edit</button>' +
+        '<button type="button" data-act="hide" data-id="' + esc(r.id) + '">Hide</button></div>';
+    }
+    h += "</div>";
+  }
+  const box = $("sends");
+  if (box.innerHTML !== h) {
+    box.innerHTML = h;
+    for (const b of box.querySelectorAll("button[data-act]")) b.onclick = () => sendAction(b.dataset.act, b.dataset.id);
+  }
+}
+function sendAction(act, id) {
+  const r = sends.find(x => x.id === id);
+  if (!r) return;
+  const st = sendState(r);
+  const blobs = sentBlobs.get(id) || [];
+  const lostPics = (r.pics || []).length && !blobs.length;
+  if (act === "hide") { r.hidden = true; saveSends(); renderSends(); return; }
+  if (act === "again") {
+    if (st.risky && !confirm("Careful: " + st.risky + ". Sending it again could make it appear twice in the chat.\n\nSend it again anyway?")) return;
+    if (lostPics && !confirm("The pictures of this message are no longer on this page (they are kept only until the page is reloaded). Send the text only?")) return;
+    if (!r.text && !blobs.length) return;
+    r.hidden = true; saveSends();
+    doSend(r.text || "", blobs.map((b, i) => ({ blob: b, ext: b.type === "image/png" ? "png" : "jpg", name: "picture " + (i + 1) })), r.chan, r.chanName);
+    return;
+  }
+  if (act === "edit") {
+    if (st.risky && !confirm("Careful: " + st.risky + ". If you change and send it, the chat could get both versions.\n\nEdit it anyway?")) return;
+    const ta = $("text");
+    if ((ta.value.trim() || attach.length) && !confirm("Replace what is in the message box now?")) return;
+    clearAttach();
+    ta.value = r.text || "";
+    for (const b of blobs.slice(0, MAX_PICS)) addPrepared({ blob: b, ext: b.type === "image/png" ? "png" : "jpg", name: "picture" });
+    r.hidden = true; saveSends(); renderSends();
+    if (lostPics) { $("sendinfo").className = "sendinfo err"; $("sendinfo").textContent = "Its pictures are no longer on this page: attach them again."; }
+    ta.focus();
+  }
 }
 
-function b64utf8(s) {
-  const bytes = new TextEncoder().encode(s);
+function b64bytes(bytes) {
   let bin = "";
   for (let i = 0; i < bytes.length; i += 0x8000) bin += String.fromCharCode.apply(null, bytes.subarray(i, i + 0x8000));
   return btoa(bin);
 }
+function b64utf8(s) { return b64bytes(new TextEncoder().encode(s)); }
 function randHex(n) {
   const a = new Uint8Array(n); crypto.getRandomValues(a);
   return Array.from(a, b => b.toString(16).padStart(2, "0")).join("");
 }
+function stampNow(now) { return now.toISOString().replace(/[-:]/g, "").replace(/\.(\d{3})Z$/, "$1Z"); }
+
+// ---------- pictures: up to 4, made smaller in the browser before upload ----------
+const MAX_PICS = 4, MAX_SIDE = 2000, PIC_LIMIT = 1.5 * 1024 * 1024;
+const attach = [];   // {blob, ext, name, url} ready to send, or {pending, name}
+function clearAttach() { for (const a of attach) if (a.url) URL.revokeObjectURL(a.url); attach.length = 0; renderThumbs(); }
+function renderThumbs() {
+  const box = $("thumbs");
+  box.hidden = !attach.length;
+  box.innerHTML = attach.map((a, i) => '<div class="thumb">' + (a.url ? '<img alt="' + esc(a.name) + '" src="' + esc(a.url) + '">' : esc(a.pending ? "preparing…" : "")) +
+    '<button type="button" data-i="' + i + '" aria-label="Remove picture ' + (i + 1) + '">×</button></div>').join("");
+  for (const b of box.querySelectorAll("button")) b.onclick = () => { const a = attach.splice(+b.dataset.i, 1)[0]; if (a && a.url) URL.revokeObjectURL(a.url); renderThumbs(); };
+}
+function addPrepared(p) { attach.push({ blob: p.blob, ext: p.ext, name: p.name, url: URL.createObjectURL(p.blob) }); renderThumbs(); }
+function loadImg(url) {
+  return new Promise((res, rej) => { const im = new Image(); im.onload = () => res(im); im.onerror = () => rej(new Error("this picture's format cannot be read in this browser")); im.src = url; });
+}
+function canvasBlob(c, type, q) { return new Promise(res => c.toBlob(b => res(b), type, q)); }
+function hasAlpha(img) {
+  const c = document.createElement("canvas"); c.width = 64; c.height = 64;
+  const g = c.getContext("2d"); g.drawImage(img, 0, 0, 64, 64);
+  const d = g.getImageData(0, 0, 64, 64).data;
+  for (let i = 3; i < d.length; i += 4) if (d[i] < 250) return true;
+  return false;
+}
+// returns {blob, ext, w, h}: at most 2000 px on the long side, under about 1.5 MB
+async function prepImage(file) {
+  const url = URL.createObjectURL(file);
+  try {
+    const img = await loadImg(url);
+    const w0 = img.naturalWidth, h0 = img.naturalHeight;
+    if (!w0 || !h0) throw new Error("the picture is empty");
+    const png = file.type === "image/png" && hasAlpha(img);
+    let scale = Math.min(1, MAX_SIDE / Math.max(w0, h0));
+    for (let round = 0; round < 6; round++) {
+      const w = Math.max(1, Math.round(w0 * scale)), h = Math.max(1, Math.round(h0 * scale));
+      const c = document.createElement("canvas"); c.width = w; c.height = h;
+      const g = c.getContext("2d");
+      if (png) {
+        g.drawImage(img, 0, 0, w, h);
+        const b = await canvasBlob(c, "image/png");
+        if (b && b.size <= PIC_LIMIT) return { blob: b, ext: "png", w, h };
+        g.globalCompositeOperation = "destination-over";
+      }
+      g.fillStyle = "#fff"; g.fillRect(0, 0, w, h);
+      if (!png) g.drawImage(img, 0, 0, w, h);
+      for (const q of [0.85, 0.75, 0.62]) {
+        const b = await canvasBlob(c, "image/jpeg", q);
+        if (b && b.size <= PIC_LIMIT) return { blob: b, ext: "jpg", w, h };
+      }
+      scale *= 0.75;
+    }
+    throw new Error("could not make the picture small enough");
+  } finally { URL.revokeObjectURL(url); }
+}
+async function addFiles(files) {
+  const info = $("sendinfo");
+  for (const f of Array.from(files || [])) {
+    if (!/^image\//.test(f.type || "") && !/\.(jpe?g|png|webp|gif|heic|heif|bmp)$/i.test(f.name || "")) continue;
+    if (attach.length >= MAX_PICS) { info.className = "sendinfo err"; info.textContent = "At most " + MAX_PICS + " pictures per message."; break; }
+    const slot = { pending: true, name: f.name || "picture" };
+    attach.push(slot); renderThumbs();
+    try {
+      const p = await prepImage(f);
+      const i = attach.indexOf(slot);
+      if (i < 0) continue;   // removed while it was being prepared
+      attach[i] = { blob: p.blob, ext: p.ext, name: slot.name, url: URL.createObjectURL(p.blob), w: p.w, h: p.h };
+    } catch (e) {
+      const i = attach.indexOf(slot); if (i >= 0) attach.splice(i, 1);
+      info.className = "sendinfo err"; info.textContent = "Picture not added (" + (f.name || "pasted") + "): " + ((e && e.message) || "unreadable");
+    }
+    renderThumbs();
+  }
+}
+
+async function putFile(path, b64, what) {
+  const r = await fetch(API + "/contents/" + path, {
+    method: "PUT", cache: "no-store", referrerPolicy: "no-referrer",
+    headers: headers({ "Accept": "application/vnd.github+json", "Content-Type": "application/json" }),
+    body: JSON.stringify({ message: what, content: b64, branch: "main" }) });
+  if (r.status === 201 || r.status === 200) {
+    let sha = null; try { sha = (await r.json()).content.sha; } catch (e) {}
+    return { ok: true, sha };
+  }
+  return { ok: false, problem: apiProblem(r) };
+}
+async function deleteFile(path, sha) {
+  try {
+    await fetch(API + "/contents/" + path, { method: "DELETE", cache: "no-store", referrerPolicy: "no-referrer",
+      headers: headers({ "Accept": "application/vnd.github+json", "Content-Type": "application/json" }),
+      body: JSON.stringify({ message: "page: upload not used", sha: sha, branch: "main" }) });
+  } catch (e) {}
+}
 
 async function send() {
-  const ta = $("text"), btn = $("send"), info = $("sendinfo");
+  const ta = $("text"), info = $("sendinfo");
   const text = ta.value.trim();
-  if (!text || !token) return;
+  if (attach.some(a => a.pending)) { info.className = "sendinfo"; info.textContent = "Wait: a picture is still being prepared."; return; }
+  const pics = attach.slice();
+  if ((!text && !pics.length) || !token) return;
   if (text.length > 8000) { info.className = "sendinfo err"; info.textContent = "Longer than 8,000 characters."; return; }
-  btn.disabled = true; info.className = "sendinfo"; info.textContent = "Sending…";
+  const ch = chanById(curChan);
+  ta.value = "";
+  attach.length = 0; renderThumbs();
+  await doSend(text, pics, curChan, ch ? ch.name : "");
+  for (const a of pics) if (a.url) URL.revokeObjectURL(a.url);
+}
+// the message goes into `sends` first, so its text stays on the page whatever happens
+async function doSend(text, pics, chan, chanName) {
+  const btn = $("send"), info = $("sendinfo");
+  btn.disabled = true; info.className = "sendinfo"; info.textContent = "";
   const now = new Date();
   const id = "m" + randHex(12);
-  const stamp = now.toISOString().replace(/[-:]/g, "").replace(/\.(\d{3})Z$/, "$1Z");
-  const name = stamp + "-" + randHex(4) + ".json";
-  const chan = curChan, ch = chanById(chan);
-  const msg = { id: id, text: text, sent_at: now.toISOString() };
-  if (chan !== "claude") msg.channel = chan;
-  const body = JSON.stringify(msg);
-  const rec = { id: id, at: now.toISOString(), chars: text.length, result: null, chanName: ch ? ch.name : "" };
+  const rec = { id: id, at: now.toISOString(), text: text, chan: chan, chanName: chanName, chars: text.length, result: null,
+                pics: pics.map(p => ({ bytes: p.blob.size })), sending: "Sending…" };
+  sends.push(rec);
+  if (pics.length) sentBlobs.set(id, pics.map(p => p.blob));
+  saveSends(); renderSends();
+  const uploaded = [];
+  const fail = (t, fatal) => { rec.error = t; delete rec.sending; saveSends(); renderSends(); info.className = "sendinfo err"; info.textContent = "Not sent: " + t; if (fatal) showLogin(t); };
   try {
-    const r = await fetch(API + "/contents/inbox/" + name, {
-      method: "PUT", cache: "no-store", referrerPolicy: "no-referrer",
-      headers: headers({ "Accept": "application/vnd.github+json", "Content-Type": "application/json" }),
-      body: JSON.stringify({ message: "message from the page", content: b64utf8(body), branch: "main" }) });
-    if (r.status === 201 || r.status === 200) {
-      ta.value = ""; info.textContent = "";
-      sends.push(rec);
-    } else {
-      const p = apiProblem(r);
-      info.className = "sendinfo err"; info.textContent = "Not sent: " + p.text;
-      if (p.fatal) { showLogin(p.text); }
+    const images = [];
+    for (let i = 0; i < pics.length; i++) {
+      rec.sending = "Uploading picture " + (i + 1) + " of " + pics.length + " (" + Math.round(pics[i].blob.size / 1024) + " KB)…"; renderSends();
+      const bytes = new Uint8Array(await pics[i].blob.arrayBuffer());
+      let sha256 = null;
+      try { sha256 = Array.from(new Uint8Array(await crypto.subtle.digest("SHA-256", bytes)), b => b.toString(16).padStart(2, "0")).join(""); } catch (e) {}
+      const path = "uploads/" + stampNow(new Date()) + "-" + randHex(6) + "." + (pics[i].ext === "png" ? "png" : "jpg");
+      const r = await putFile(path, b64bytes(bytes), "picture from the page");
+      if (!r.ok) {
+        for (const u of uploaded) deleteFile(u.path, u.sha);
+        return fail("picture " + (i + 1) + " could not be uploaded: " + r.problem.text, r.problem.fatal);
+      }
+      uploaded.push({ path, sha: r.sha });
+      const im = { path: path, bytes: bytes.length };
+      if (sha256) im.sha256 = sha256;
+      images.push(im);
     }
-  } catch (e) { info.className = "sendinfo err"; info.textContent = "Not sent: no connection."; }
+    rec.sending = "Sending the message…"; renderSends();
+    const msg = { id: id, text: text, sent_at: new Date().toISOString() };
+    if (chan !== "claude") msg.channel = chan;
+    if (images.length) msg.images = images;
+    const name = stampNow(new Date()) + "-" + randHex(4) + ".json";
+    const r = await putFile("inbox/" + name, b64utf8(JSON.stringify(msg)), "message from the page");
+    if (!r.ok) {
+      for (const u of uploaded) deleteFile(u.path, u.sha);
+      return fail(r.problem.text, r.problem.fatal);
+    }
+    delete rec.sending; saveSends();
+  } catch (e) {
+    for (const u of uploaded) deleteFile(u.path, u.sha);
+    return fail("no connection.");
+  } finally {
+    setTimeout(() => { btn.disabled = false; }, 2000);
+  }
   renderSends();
-  setTimeout(() => { btn.disabled = false; }, 2000);
   etag = null; schedule(1500);
 }
 
@@ -865,14 +1383,32 @@ $("send").onclick = send;
 $("text").addEventListener("keydown", e => {
   if (e.key === "Enter" && (e.ctrlKey || e.metaKey)) { e.preventDefault(); send(); }
 });
+$("attach").onclick = () => $("file").click();
+$("file").onchange = () => { const f = Array.from($("file").files || []); $("file").value = ""; addFiles(f); };
+$("text").addEventListener("paste", e => {
+  const fs = Array.from((e.clipboardData && e.clipboardData.files) || []).filter(f => /^image\//.test(f.type));
+  if (fs.length) { e.preventDefault(); addFiles(fs); }
+});
+for (const ev of ["dragenter", "dragover"]) $("composer").addEventListener(ev, e => {
+  if (e.dataTransfer && Array.from(e.dataTransfer.types || []).includes("Files")) { e.preventDefault(); $("composer").classList.add("drag"); }
+});
+$("composer").addEventListener("dragleave", () => $("composer").classList.remove("drag"));
+$("composer").addEventListener("drop", e => {
+  $("composer").classList.remove("drag");
+  if (e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files.length) { e.preventDefault(); addFiles(e.dataTransfer.files); }
+});
+// a picture dropped anywhere else must not make the browser leave the page
+window.addEventListener("dragover", e => e.preventDefault());
+window.addEventListener("drop", e => { if (!$("composer").contains(e.target)) e.preventDefault(); });
 for (const b of document.querySelectorAll("nav button")) {
   b.onclick = () => {
     for (const x of document.querySelectorAll("nav button")) x.setAttribute("aria-selected", x === b ? "true" : "false");
-    for (const id of ["chat", "agents", "status", "previews"]) $(id).hidden = id !== b.dataset.tab;
+    for (const id of TABS) $(id).hidden = id !== b.dataset.tab;
     $("composer").hidden = b.dataset.tab !== "chat";
     syncChanBar();
     if (b.dataset.tab === "chat") window.scrollTo(0, document.body.scrollHeight);
     if (b.dataset.tab === "previews") onPreviewsTab();
+    if (b.dataset.tab === "play") onPlayTab();
   };
 }
 $("savetok").onclick = () => {
@@ -885,7 +1421,8 @@ $("forget").onclick = () => {
   setTok(null); token = null; etag = null; state = null; messages = [];
   $("msgs").innerHTML = ""; $("codexview").innerHTML = ""; $("workerlist").innerHTML = ""; codexSig = ""; lastD = null;
   $("agentlist").innerHTML = ""; $("statusbox").innerHTML = ""; renderClick(null); alertMsg("");
-  resetPreviews(); pvEtag = null;
+  resetPreviews(); pvEtag = null; closeGame(); gmList = null; gmEtag = null; $("gamebox").innerHTML = "";
+  renderHealth(null); clearAttach();
   showLogin("The token was removed from this device.");
 };
 // previews: the list and the pictures live on branch "media"; the token goes only to api.github.com, in a header
@@ -909,6 +1446,35 @@ const previewsApi = {
     return await r.blob();
   },
 };
+// games: the list, each manifest and each file live on branch "media"; read with the token, run without it
+let gmEtag = null;
+function gamePath(id, path) {
+  if (!GAME_ID_RE.test(id) || !GAME_PATH_RE.test(path) || path.includes("..")) throw new Error("bad game path");
+  return "games/" + id + "/" + path.split("/").map(encodeURIComponent).join("/");
+}
+const gamesApi = {
+  async index() {
+    const h = headers({ "Accept": "application/vnd.github.raw+json" });
+    if (gmEtag) h["If-None-Match"] = gmEtag;
+    const r = await fetch(API + "/contents/games.json?ref=media", { headers: h, cache: "no-store", referrerPolicy: "no-referrer" });
+    if (r.status === 304) return null;
+    if (r.status === 404) { gmEtag = null; return []; }
+    if (!r.ok) throw new Error(apiProblem(r).text);
+    const d = await r.json();
+    gmEtag = r.headers.get("ETag");
+    return d;
+  },
+  async manifest(id) {
+    const r = await fetch(API + "/contents/" + gamePath(id, "manifest.json") + "?ref=media", { headers: headers({ "Accept": "application/vnd.github.raw+json" }), cache: "no-store", referrerPolicy: "no-referrer" });
+    if (!r.ok) throw new Error(apiProblem(r).text);
+    return JSON.parse(new TextDecoder().decode(await r.arrayBuffer()));
+  },
+  async file(id, path) {
+    const r = await fetch(API + "/contents/" + gamePath(id, path) + "?ref=media", { headers: headers({ "Accept": "application/vnd.github.raw+json" }), cache: "no-store", referrerPolicy: "no-referrer" });
+    if (!r.ok) throw new Error(path + ": " + apiProblem(r).text);
+    return await r.arrayBuffer();
+  },
+};
 document.addEventListener("visibilitychange", () => {
   if (document.hidden) clearTimeout(timer);
   else if (token && !stopped) poll();
@@ -916,6 +1482,7 @@ document.addEventListener("visibilitychange", () => {
 setInterval(() => { if (!document.hidden) freshness(); }, 30000);
 
 token = getTok();
+renderSends();
 if (token) { showApp(); poll(); } else showLogin("");
 </script>
 </body>
