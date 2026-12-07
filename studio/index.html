@@ -1,0 +1,523 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-zi7EujSbNJU7L5a/cv0aXEWLSGHvmreEOjxaJdH8VR4='; style-src 'unsafe-inline'; connect-src https://api.github.com; img-src 'none'; font-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Studio</title>
+<style>
+:root {
+  --bg: #f6f5f2; --panel: #ffffff; --text: #1d1d1b; --muted: #6b6a66; --line: #e2e0da;
+  --owner: #e7efff; --owner-line: #c9d8f5; --accent: #2f5fd0; --ok: #1f7a44; --warn: #a15c00;
+  --bad: #b3261e; --code: #f0eee9;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #161615; --panel: #1f1f1d; --text: #ecebe6; --muted: #a09e97; --line: #34332f;
+    --owner: #1d2a44; --owner-line: #2d4170; --accent: #8fb0ff; --ok: #6fd39a; --warn: #f0b45a;
+    --bad: #ff8a80; --code: #2a2a27;
+  }
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+body { background: var(--bg); color: var(--text); font: 15px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", sans-serif; }
+header { position: sticky; top: 0; z-index: 5; background: var(--panel); border-bottom: 1px solid var(--line); }
+.bar { max-width: 960px; margin: 0 auto; padding: 8px 16px; display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.bar h1 { font-size: 16px; margin: 0; font-weight: 600; }
+.state { font-size: 13px; color: var(--muted); margin-left: auto; display: flex; flex-wrap: wrap; gap: 4px 10px; align-items: center; }
+.dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: var(--muted); margin-right: 4px; vertical-align: middle; }
+.dot.on { background: var(--warn); animation: pulse 1.2s infinite; }
+.dot.idle { background: var(--ok); }
+.dot.err { background: var(--bad); }
+@keyframes pulse { 50% { opacity: .3; } }
+nav { display: flex; gap: 4px; max-width: 960px; margin: 0 auto; padding: 0 16px; }
+nav button { background: none; border: 0; border-bottom: 2px solid transparent; color: var(--muted); padding: 6px 10px; font: inherit; cursor: pointer; }
+nav button[aria-selected="true"] { color: var(--text); border-bottom-color: var(--accent); }
+main { max-width: 960px; margin: 0 auto; padding: 12px 16px 16px; }
+section[hidden] { display: none; }
+main, .msg, .card, .md { min-width: 0; max-width: 100%; }
+body { overflow-x: hidden; }
+#chat { padding-bottom: 150px; }
+.msg { margin: 10px 0; padding: 10px 12px; border-radius: 10px; background: var(--panel); border: 1px solid var(--line); overflow-wrap: anywhere; }
+.msg.owner { background: var(--owner); border-color: var(--owner-line); margin-left: 12%; white-space: pre-wrap; }
+.msg.system { background: none; border: 0; text-align: center; color: var(--muted); font-size: 13px; }
+.meta { font-size: 12px; color: var(--muted); margin-bottom: 4px; white-space: normal; }
+.md h1, .md h2, .md h3, .md h4 { margin: 12px 0 6px; line-height: 1.3; }
+.md h1 { font-size: 19px; } .md h2 { font-size: 17px; } .md h3, .md h4 { font-size: 15px; }
+.md p { margin: 6px 0; }
+.md ul, .md ol { margin: 6px 0; padding-left: 22px; }
+.md code { background: var(--code); padding: 1px 4px; border-radius: 4px; font: 13px/1.4 ui-monospace, Menlo, monospace; }
+.md pre { background: var(--code); padding: 10px; border-radius: 6px; overflow-x: auto; }
+.md pre code { padding: 0; background: none; }
+.md blockquote { margin: 6px 0; padding-left: 10px; border-left: 3px solid var(--line); color: var(--muted); }
+.md hr { border: 0; border-top: 1px solid var(--line); }
+.md .tw { overflow-x: auto; }
+.md table { border-collapse: collapse; margin: 6px 0; font-size: 14px; }
+.md th, .md td { border: 1px solid var(--line); padding: 4px 8px; text-align: left; vertical-align: top; }
+a { color: var(--accent); }
+.composer { position: fixed; bottom: 0; left: 0; right: 0; background: var(--panel); border-top: 1px solid var(--line); z-index: 5; }
+.composer .in { max-width: 960px; margin: 0 auto; padding: 8px 16px; display: flex; gap: 8px; align-items: flex-end; }
+.composer textarea { flex: 1; min-height: 44px; max-height: 40vh; resize: vertical; padding: 8px; border-radius: 8px; border: 1px solid var(--line); background: var(--bg); color: var(--text); font: inherit; }
+.composer button { padding: 10px 16px; border-radius: 8px; border: 0; background: var(--accent); color: #fff; font: inherit; font-weight: 600; cursor: pointer; }
+@media (prefers-color-scheme: dark) { .composer button { color: #10131a; } }
+.composer button:disabled { opacity: .5; cursor: default; }
+.sendinfo { max-width: 960px; margin: 0 auto; padding: 0 16px 6px; font-size: 12px; color: var(--muted); min-height: 18px; }
+.sendinfo.err { color: var(--bad); }
+.card { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; margin: 10px 0; }
+.card h3 { margin: 0 0 4px; font-size: 15px; }
+.tag { display: inline-block; font-size: 12px; padding: 1px 8px; border-radius: 10px; border: 1px solid var(--line); color: var(--muted); }
+.tag.running { color: var(--warn); border-color: var(--warn); }
+.tag.completed { color: var(--ok); border-color: var(--ok); }
+.tag.failed, .tag.killed { color: var(--bad); border-color: var(--bad); }
+details summary { cursor: pointer; color: var(--accent); font-size: 13px; margin-top: 6px; }
+.small { font-size: 13px; color: var(--muted); }
+.row { padding: 6px 0; border-bottom: 1px solid var(--line); font-size: 14px; }
+.row:last-child { border-bottom: 0; }
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 10px; }
+.big { font-size: 20px; font-weight: 600; }
+.click { margin: 8px max(16px, calc((100% - 928px) / 2)) 8px; padding: 8px 12px; border: 1px solid var(--warn); border-radius: 8px; background: var(--panel); color: var(--text); }
+.click b { color: var(--warn); }
+.click pre { max-height: 30vh; overflow: auto; margin: 6px 0 0; white-space: pre-wrap; overflow-wrap: anywhere; font: 13px/1.4 ui-monospace, Menlo, monospace; color: var(--muted); }
+.more { display: block; margin: 8px auto; background: none; border: 1px solid var(--line); color: var(--muted); border-radius: 8px; padding: 4px 12px; font: inherit; font-size: 13px; cursor: pointer; }
+.skip { position: absolute; left: -9999px; }
+.skip:focus { left: 8px; top: 8px; z-index: 10; background: var(--panel); padding: 4px 8px; }
+.login { max-width: 520px; margin: 32px auto; }
+.login input { width: 100%; padding: 10px; border-radius: 8px; border: 1px solid var(--line); background: var(--bg); color: var(--text); font: 14px ui-monospace, Menlo, monospace; }
+.login button, .linkbtn { margin-top: 10px; padding: 10px 16px; border-radius: 8px; border: 0; background: var(--accent); color: #fff; font: inherit; font-weight: 600; cursor: pointer; }
+@media (prefers-color-scheme: dark) { .login button { color: #10131a; } }
+.linkbtn { background: none; color: var(--muted); border: 1px solid var(--line); padding: 2px 8px; margin: 0; font-size: 12px; font-weight: 400; }
+.alert { margin: 8px max(16px, calc((100% - 928px) / 2)) 8px; padding: 8px 12px; border-radius: 8px; border: 1px solid var(--bad); color: var(--bad); background: var(--panel); font-size: 14px; }
+.sends { max-width: 960px; margin: 0 auto; padding: 0 16px 6px; font-size: 12px; color: var(--muted); }
+.sends .ok { color: var(--ok); } .sends .bad { color: var(--bad); }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header>
+  <div class="bar">
+    <h1>Studio chat</h1>
+    <div class="state"><span id="work"><span class="dot"></span>starting…</span><span id="upd"></span><button class="linkbtn" id="forget" hidden>Forget token on this device</button></div>
+  </div>
+  <nav role="tablist" id="tabs" hidden>
+    <button role="tab" data-tab="chat" aria-selected="true">Chat</button>
+    <button role="tab" data-tab="agents" aria-selected="false">Agents <span id="agentcount"></span></button>
+    <button role="tab" data-tab="status" aria-selected="false">Status</button>
+  </nav>
+  <div id="alert" class="alert" hidden></div>
+  <div id="click" class="click" hidden></div>
+</header>
+<main id="main">
+  <section id="login" class="login" hidden>
+    <h2>GitHub access token</h2>
+    <p class="small">This page reads and writes one private GitHub repository. Paste a fine-grained token that can only reach that repository (Contents: read and write). It is kept in this browser only and sent only to api.github.com.</p>
+    <input id="tok" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="github_pat_…">
+    <button id="savetok">Save on this device</button>
+    <p class="small" id="loginmsg"></p>
+  </section>
+  <section id="chat" hidden><div id="msgs"></div></section>
+  <section id="agents" hidden><div id="agentlist" class="small">Loading…</div></section>
+  <section id="status" hidden><div id="statusbox" class="small">Loading…</div></section>
+</main>
+<div class="composer" id="composer" hidden>
+  <div class="in">
+    <textarea id="text" placeholder="Message the chat (Ctrl+Enter or ⌘+Enter to send)" maxlength="8000"></textarea>
+    <button id="send">Send</button>
+  </div>
+  <div class="sendinfo" id="sendinfo"></div>
+  <div class="sends" id="sends"></div>
+</div>
+<script>
+"use strict";
+const API = "https://api.github.com/repos/LucasH1225/studio-remote";
+const KEY = "studio-remote-token";
+const POLL_MS = 4000, LATE_MS = 3 * 60 * 1000;
+let token = null, etag = null, state = null, showAll = false, timer = null, failures = 0, stopped = false;
+let messages = [];
+const sends = [];   // {id, at, chars, result}
+const SHOW = 60;
+
+function esc(s) {
+  return String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+}
+function inline(s) {
+  // s is raw text; returns safe HTML
+  const codes = [];
+  s = s.replace(/`([^`\n]+)`/g, (m, c) => { codes.push(c); return "\u0000" + (codes.length - 1) + "\u0000"; });
+  s = esc(s);
+  s = s.replace(/\[([^\]\n]+)\]\(([^)\s]+)\)/g, (m, t, u) => {
+    const raw = u.replace(/&amp;/g, "&");
+    if (/^https?:\/\//i.test(raw)) return '<a href="' + esc(raw) + '" target="_blank" rel="noopener noreferrer">' + t + "</a>";
+    return t + ' <span class="small">(' + u + ")</span>";
+  });
+  s = s.replace(/(^|[\s(])(https?:\/\/[^\s<]+[^\s<.,;:)\]])/g, (m, p, u) =>
+    p + '<a href="' + u + '" target="_blank" rel="noopener noreferrer">' + u + "</a>");
+  s = s.replace(/\*\*([^*\n]+?)\*\*/g, "<strong>$1</strong>");
+  s = s.replace(/__([^_\n]+?)__/g, "<strong>$1</strong>");
+  s = s.replace(/(^|[^*\w])\*([^*\s][^*\n]*?)\*(?!\w)/g, "$1<em>$2</em>");
+  s = s.replace(/~~([^~\n]+)~~/g, "<del>$1</del>");
+  s = s.replace(/\u0000(\d+)\u0000/g, (m, i) => "<code>" + esc(codes[+i]) + "</code>");
+  return s;
+}
+function splitRow(l) {
+  l = l.trim().replace(/^\|/, "").replace(/\|$/, "");
+  return l.split(/(?<!\\)\|/).map(c => c.trim().replace(/\\\|/g, "|"));
+}
+function md(src) {
+  const L = src.replace(/\r/g, "").split("\n");
+  let out = [], i = 0;
+  const isTableSep = l => /^\s*\|?\s*:?-{2,}:?\s*(\|\s*:?-{2,}:?\s*)*\|?\s*$/.test(l);
+  while (i < L.length) {
+    const l = L[i];
+    let m;
+    if ((m = l.match(/^\s*(```|~~~)/))) {
+      const fence = m[1]; const buf = []; i++;
+      while (i < L.length && !L[i].trim().startsWith(fence)) buf.push(L[i++]);
+      i++;
+      out.push("<pre><code>" + esc(buf.join("\n")) + "</code></pre>");
+      continue;
+    }
+    if (!l.trim()) { i++; continue; }
+    if ((m = l.match(/^(#{1,6})\s+(.*)$/))) {
+      const n = Math.min(4, m[1].length);
+      out.push("<h" + n + ">" + inline(m[2]) + "</h" + n + ">"); i++; continue;
+    }
+    if (/^\s*([-*_])(\s*\1){2,}\s*$/.test(l)) { out.push("<hr>"); i++; continue; }
+    if (l.includes("|") && i + 1 < L.length && isTableSep(L[i + 1])) {
+      const head = splitRow(l); i += 2; const rows = [];
+      while (i < L.length && L[i].includes("|") && L[i].trim()) rows.push(splitRow(L[i++]));
+      let t = '<div class="tw"><table><thead><tr>' + head.map(c => "<th>" + inline(c) + "</th>").join("") + "</tr></thead><tbody>";
+      for (const r of rows) t += "<tr>" + r.map(c => "<td>" + inline(c) + "</td>").join("") + "</tr>";
+      out.push(t + "</tbody></table></div>");
+      continue;
+    }
+    if (/^\s*>/.test(l)) {
+      const buf = [];
+      while (i < L.length && /^\s*>/.test(L[i])) buf.push(L[i++].replace(/^\s*>\s?/, ""));
+      out.push("<blockquote>" + md(buf.join("\n")) + "</blockquote>");
+      continue;
+    }
+    if (/^\s*([-*+]|\d+[.)])\s+/.test(l)) {
+      const ordered = /^\s*\d+[.)]/.test(l);
+      const items = [];
+      while (i < L.length && L[i].trim()) {
+        const mm = L[i].match(/^(\s*)([-*+]|\d+[.)])\s+(.*)$/);
+        if (mm) items.push({ d: mm[1].length, t: mm[3] });
+        else if (items.length) items[items.length - 1].t += " " + L[i].trim();
+        else break;
+        i++;
+      }
+      out.push(listHtml(items, ordered));
+      continue;
+    }
+    const buf = [];
+    while (i < L.length && L[i].trim() && !/^\s*(```|~~~|#{1,6}\s|>)/.test(L[i]) &&
+           !/^\s*([-*+]|\d+[.)])\s+/.test(L[i]) &&
+           !(L[i].includes("|") && i + 1 < L.length && isTableSep(L[i + 1]))) buf.push(L[i++]);
+    if (!buf.length) { out.push("<p>" + inline(L[i++]) + "</p>"); continue; }
+    out.push("<p>" + buf.map(inline).join("<br>") + "</p>");
+  }
+  return out.join("");
+}
+function listHtml(items, ordered) {
+  const tag = ordered ? "ol" : "ul";
+  let h = "<" + tag + ">", base = items.length ? items[0].d : 0, k = 0;
+  while (k < items.length) {
+    const it = items[k]; let inner = inline(it.t); k++;
+    const sub = [];
+    while (k < items.length && items[k].d > base) sub.push(items[k++]);
+    if (sub.length) inner += listHtml(sub, false);
+    h += "<li>" + inner + "</li>";
+  }
+  return h + "</" + tag + ">";
+}
+function fmtTime(iso) {
+  if (!iso) return "";
+  const d = new Date(iso); if (isNaN(d)) return "";
+  const now = new Date();
+  const same = d.toDateString() === now.toDateString();
+  return (same ? "" : d.toLocaleDateString([], { month: "short", day: "numeric" }) + " ") +
+    d.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+}
+function fmtDur(ms) {
+  if (ms == null) return "";
+  const s = Math.round(ms / 1000);
+  if (s < 60) return s + " s";
+  const m = Math.floor(s / 60);
+  if (m < 60) return m + " min " + (s % 60) + " s";
+  return Math.floor(m / 60) + " h " + (m % 60) + " min";
+}
+function nearBottom() { return window.innerHeight + window.scrollY >= document.body.scrollHeight - 200; }
+
+function renderChat(stick) {
+  const box = document.getElementById("msgs");
+  const list = showAll ? messages : messages.slice(-SHOW);
+  let h = "";
+  if (!showAll && messages.length > SHOW) h += '<button class="more" id="more">Show ' + (messages.length - SHOW) + " older messages</button>";
+  for (const m of list) {
+    if (m.role === "system") { h += '<div class="msg system">' + esc(m.text) + "</div>"; continue; }
+    const who = m.role === "owner" ? "You" : "Claude";
+    h += '<div class="msg ' + m.role + '"><div class="meta">' + who + " · " + esc(fmtTime(m.ts)) + "</div>" +
+      (m.role === "owner" ? esc(m.text) : '<div class="md">' + md(m.text) + "</div>") + "</div>";
+  }
+  box.innerHTML = h || '<p class="small">No messages yet.</p>';
+  const more = document.getElementById("more");
+  if (more) more.onclick = () => { showAll = true; renderChat(false); };
+  if (stick) window.scrollTo(0, document.body.scrollHeight);
+}
+function renderAgents(agents) {
+  const run = agents.filter(a => a.status === "running").length;
+  document.getElementById("agentcount").textContent = run ? "(" + run + " running)" : "";
+  let h = "";
+  for (const a of agents) {
+    const st = a.status || "unknown";
+    let act = "";
+    if (st === "running" && a.output_age_s != null) act = " · output written " + fmtDur(a.output_age_s * 1000) + " ago";
+    h += '<div class="card"><h3>' + esc(a.description) + '</h3><div class="small"><span class="tag ' + esc(st) + '">' + esc(st) + "</span> " +
+      esc(a.type || "") + (a.model ? " · " + esc(a.model) : "") +
+      (a.started ? " · started " + esc(fmtTime(a.started)) : "") +
+      (a.duration_ms != null ? " · " + (st === "running" ? "for " : "took ") + esc(fmtDur(a.duration_ms)) : "") + esc(act) + "</div>";
+    if (a.report) {
+      const first = a.report.split("\n").filter(x => x.trim()).slice(0, 3).join("\n");
+      h += '<div class="md">' + md(first) + "</div>";
+      if (a.report.length > first.length + 5) h += '<details><summary>Full report</summary><div class="md">' + md(a.report) + "</div></details>";
+    }
+    h += "</div>";
+  }
+  document.getElementById("agentlist").innerHTML = h || "No agents in the recent part of the chat.";
+}
+function renderStatus(s) {
+  if (!s) return;
+  let h = '<div class="grid">';
+  h += '<div class="card"><div class="small">Free disk space</div><div class="big">' + (s.disk ? esc(s.disk.free_gb) + " GB" : "unknown") + "</div></div>";
+  const mc = s.machine || ["unknown", ""];
+  h += '<div class="card"><div class="small">Sealed machine</div><div class="big">' + esc(mc[0]) + '</div><div class="small">' + esc(mc[1]) + "</div></div>";
+  h += "</div>";
+  const n = s.notes || {};
+  for (const [k, label] of [["waitingForOwner", "Waiting for you"], ["plannedNext", "Planned next"]]) {
+    if (n[k] && n[k].length) {
+      h += '<div class="card"><h3>' + label + "</h3>" + n[k].map(x => '<div class="row">' + inline(x) + "</div>").join("") + "</div>";
+    }
+  }
+  if (n.updated) h += '<p class="small">Notes updated ' + esc(n.updated) + "</p>";
+  h += '<div class="card"><h3>Latest activity</h3>';
+  for (const r of (s.activity || [])) {
+    h += '<div class="row"><span class="small">' + esc(fmtTime(r.at)) + " · " + esc(r.who) + " · " + esc(r.state) + "</span><br>" + esc(r.what) +
+      (r.note ? '<div class="small">' + esc(r.note) + "</div>" : "") + "</div>";
+  }
+  h += "</div>";
+  document.getElementById("statusbox").innerHTML = h;
+}
+
+function renderClick(c) {
+  const box = document.getElementById("click");
+  if (!c) { box.hidden = true; box.innerHTML = ""; return; }
+  box.hidden = false;
+  box.innerHTML = "<b>Waiting for a click on the Mac</b> <span class=\"small\">since " + esc(fmtTime(c.since)) +
+    " · typed messages cannot answer this box</span>" + (c.text ? "<pre>" + esc(c.text) + "</pre>" : "");
+}
+
+function getTok() { try { return localStorage.getItem(KEY); } catch (e) { return null; } }
+function setTok(t) { try { if (t) localStorage.setItem(KEY, t); else localStorage.removeItem(KEY); } catch (e) {} }
+function $(id) { return document.getElementById(id); }
+function alertMsg(t) { const a = $("alert"); a.hidden = !t; a.textContent = t || ""; }
+function headers(extra) {
+  const h = { "Authorization": "Bearer " + token, "X-GitHub-Api-Version": "2022-11-28" };
+  return Object.assign(h, extra || {});
+}
+
+function showLogin(msg) {
+  stopped = true;
+  clearTimeout(timer);
+  $("login").hidden = false;
+  for (const id of ["chat", "agents", "status"]) $(id).hidden = true;
+  $("tabs").hidden = true; $("composer").hidden = true; $("forget").hidden = !token;
+  $("loginmsg").textContent = msg || "";
+  $("work").innerHTML = '<span class="dot"></span>no token';
+}
+function showApp() {
+  stopped = false;
+  $("login").hidden = true; $("tabs").hidden = false; $("forget").hidden = false;
+  const sel = document.querySelector('nav button[aria-selected="true"]').dataset.tab;
+  for (const id of ["chat", "agents", "status"]) $(id).hidden = id !== sel;
+  $("composer").hidden = sel !== "chat";
+}
+
+function rateMsg(r) {
+  const reset = +r.headers.get("x-ratelimit-reset");
+  const when = reset ? new Date(reset * 1000).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }) : "later";
+  return { text: "GitHub rate limit reached for this token; the page tries again at " + when + ".",
+           wait: reset ? Math.max(5000, reset * 1000 - Date.now() + 2000) : 60000 };
+}
+// returns null if fine, or {fatal, text, wait}
+function apiProblem(r) {
+  if (r.status === 401) return { fatal: true, text: "GitHub refused the token (401): it is wrong, expired or revoked. Paste a new one." };
+  if (r.status === 429 || (r.status === 403 && r.headers.get("x-ratelimit-remaining") === "0")) return Object.assign({ fatal: false }, rateMsg(r));
+  if (r.status === 403) return { fatal: true, text: "GitHub refused the request (403): the token lacks permission. It needs Contents: read and write on the studio-remote repository." };
+  if (r.status === 404) return { fatal: true, text: "Not found (404): the token cannot see the studio-remote repository, or the Mac has never published. Check the token's repository access." };
+  return { fatal: false, text: "GitHub answered " + r.status + "; trying again.", wait: 15000 };
+}
+
+function schedule(ms) {
+  clearTimeout(timer);
+  if (stopped || document.hidden) return;   // paused while the tab is hidden
+  timer = setTimeout(poll, ms);
+}
+
+async function poll() {
+  if (stopped || !token) return;
+  if (document.hidden) return;
+  let wait = POLL_MS;
+  try {
+    const h = headers({ "Accept": "application/vnd.github.raw+json" });
+    if (etag) h["If-None-Match"] = etag;
+    const r = await fetch(API + "/contents/state.json?ref=state", { headers: h, cache: "no-store", referrerPolicy: "no-referrer" });
+    if (r.status === 304) {
+      alertMsg("");
+    } else if (r.ok) {
+      etag = r.headers.get("ETag");
+      const d = await r.json();
+      alertMsg("");
+      render(d);
+    } else {
+      const p = apiProblem(r);
+      if (p.fatal) { etag = null; showLogin(p.text); alertMsg(p.text); return; }
+      alertMsg(p.text); wait = p.wait;
+    }
+    failures = 0;
+  } catch (e) {
+    failures++;
+    $("work").innerHTML = '<span class="dot err"></span>no connection';
+    wait = Math.min(POLL_MS * (1 + failures), 30000);
+  }
+  freshness();
+  schedule(wait);
+}
+
+function freshness() {
+  if (!state) return;
+  const pub = Date.parse(state.published_at);
+  const late = !isNaN(pub) && Date.now() - pub > LATE_MS;
+  if (late) {
+    $("work").innerHTML = '<span class="dot err"></span>Mac not reporting since ' + esc(fmtTime(state.published_at));
+  } else {
+    $("work").innerHTML = state.working ? '<span class="dot on"></span>working…' : '<span class="dot idle"></span>idle';
+  }
+  $("upd").textContent = "last activity " + fmtTime(state.last_event) + " · Mac " + fmtTime(state.published_at);
+}
+
+function render(d) {
+  const first = state == null;
+  state = d;
+  const stick = nearBottom() || first;
+  const sig = (m) => m.id + ":" + m.rev;
+  const changed = first || d.messages.length !== messages.length || (d.messages.length && sig(d.messages[d.messages.length - 1]) !== sig(messages[messages.length - 1]));
+  messages = d.messages || [];
+  if (changed) renderChat(stick);
+  const now = Date.now();
+  for (const a of (d.agents || [])) {
+    const st = Date.parse(a.started);
+    if (a.status === "running" && !isNaN(st)) a.duration_ms = now - st;
+    const oa = Date.parse(a.output_at);
+    a.output_age_s = (a.status === "running" && !isNaN(oa)) ? Math.max(0, Math.round((now - oa) / 1000)) : null;
+  }
+  renderAgents(d.agents || []);
+  renderStatus(d.status);
+  renderClick(d.needs_click);
+  renderSends();
+}
+
+function renderSends() {
+  const dl = (state && state.deliveries) || {};
+  let h = "";
+  for (const s of sends.slice(-3).reverse()) {
+    const r = dl[s.id];
+    let t, c = "";
+    if (!s.result && r) s.result = r.result;
+    if (s.error) { t = "Not sent: " + s.error; c = "bad"; }
+    else if (!s.result) t = "In the mailbox, waiting for the Mac…";
+    else if (s.result === "delivered") { t = "Delivered to the chat"; c = "ok"; }
+    else if (s.result === "delivering") t = "The Mac is typing it…";
+    else { t = "Not delivered: " + s.result.replace(/^refused:\s*/, ""); c = "bad"; }
+    h += '<div><span class="' + c + '">' + esc(t) + "</span> · " + esc(fmtTime(s.at)) + " · " + s.chars + " characters</div>";
+  }
+  $("sends").innerHTML = h;
+}
+
+function b64utf8(s) {
+  const bytes = new TextEncoder().encode(s);
+  let bin = "";
+  for (let i = 0; i < bytes.length; i += 0x8000) bin += String.fromCharCode.apply(null, bytes.subarray(i, i + 0x8000));
+  return btoa(bin);
+}
+function randHex(n) {
+  const a = new Uint8Array(n); crypto.getRandomValues(a);
+  return Array.from(a, b => b.toString(16).padStart(2, "0")).join("");
+}
+
+async function send() {
+  const ta = $("text"), btn = $("send"), info = $("sendinfo");
+  const text = ta.value.trim();
+  if (!text || !token) return;
+  if (text.length > 8000) { info.className = "sendinfo err"; info.textContent = "Longer than 8,000 characters."; return; }
+  btn.disabled = true; info.className = "sendinfo"; info.textContent = "Sending…";
+  const now = new Date();
+  const id = "m" + randHex(12);
+  const stamp = now.toISOString().replace(/[-:]/g, "").replace(/\.(\d{3})Z$/, "$1Z");
+  const name = stamp + "-" + randHex(4) + ".json";
+  const body = JSON.stringify({ id: id, text: text, sent_at: now.toISOString() });
+  const rec = { id: id, at: now.toISOString(), chars: text.length, result: null };
+  try {
+    const r = await fetch(API + "/contents/inbox/" + name, {
+      method: "PUT", cache: "no-store", referrerPolicy: "no-referrer",
+      headers: headers({ "Accept": "application/vnd.github+json", "Content-Type": "application/json" }),
+      body: JSON.stringify({ message: "message from the page", content: b64utf8(body), branch: "main" }) });
+    if (r.status === 201 || r.status === 200) {
+      ta.value = ""; info.textContent = "";
+      sends.push(rec);
+    } else {
+      const p = apiProblem(r);
+      info.className = "sendinfo err"; info.textContent = "Not sent: " + p.text;
+      if (p.fatal) { showLogin(p.text); }
+    }
+  } catch (e) { info.className = "sendinfo err"; info.textContent = "Not sent: no connection."; }
+  renderSends();
+  setTimeout(() => { btn.disabled = false; }, 2000);
+  etag = null; schedule(1500);
+}
+
+$("send").onclick = send;
+$("text").addEventListener("keydown", e => {
+  if (e.key === "Enter" && (e.ctrlKey || e.metaKey)) { e.preventDefault(); send(); }
+});
+for (const b of document.querySelectorAll("nav button")) {
+  b.onclick = () => {
+    for (const x of document.querySelectorAll("nav button")) x.setAttribute("aria-selected", x === b ? "true" : "false");
+    for (const id of ["chat", "agents", "status"]) $(id).hidden = id !== b.dataset.tab;
+    $("composer").hidden = b.dataset.tab !== "chat";
+    if (b.dataset.tab === "chat") window.scrollTo(0, document.body.scrollHeight);
+  };
+}
+$("savetok").onclick = () => {
+  const t = $("tok").value.trim();
+  if (!/^[A-Za-z0-9_]{20,255}$/.test(t)) { $("loginmsg").textContent = "That does not look like a GitHub token."; return; }
+  token = t; setTok(t); $("tok").value = ""; etag = null; alertMsg("");
+  showApp(); poll();
+};
+$("forget").onclick = () => {
+  setTok(null); token = null; etag = null; state = null; messages = [];
+  $("msgs").innerHTML = ""; $("agentlist").innerHTML = ""; $("statusbox").innerHTML = ""; renderClick(null); alertMsg("");
+  showLogin("The token was removed from this device.");
+};
+document.addEventListener("visibilitychange", () => {
+  if (document.hidden) clearTimeout(timer);
+  else if (token && !stopped) poll();
+});
+setInterval(() => { if (!document.hidden) freshness(); }, 30000);
+
+token = getTok();
+if (token) { showApp(); poll(); } else showLogin("");
+</script>
+</body>
+</html>
