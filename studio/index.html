@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-zi7EujSbNJU7L5a/cv0aXEWLSGHvmreEOjxaJdH8VR4='; style-src 'unsafe-inline'; connect-src https://api.github.com; img-src 'none'; font-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-cT4zfzLmCV4VtOxcajY1k/2DyC1Ta6YEC4tl8qn205g='; style-src 'unsafe-inline'; connect-src https://api.github.com; img-src 'none'; font-src 'none'; base-uri 'none'; form-action 'none'">
 <title>Studio</title>
 <style>
 :root {
@@ -65,7 +65,7 @@ a { color: var(--accent); }
 .composer button:disabled { opacity: .5; cursor: default; }
 .sendinfo { max-width: 960px; margin: 0 auto; padding: 0 16px 6px; font-size: 12px; color: var(--muted); min-height: 18px; }
 .sendinfo.err { color: var(--bad); }
-.card { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; margin: 10px 0; }
+.card { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; margin: 10px 0; overflow-wrap: anywhere; }
 .card h3 { margin: 0 0 4px; font-size: 15px; }
 .tag { display: inline-block; font-size: 12px; padding: 1px 8px; border-radius: 10px; border: 1px solid var(--line); color: var(--muted); }
 .tag.running { color: var(--warn); border-color: var(--warn); }
@@ -80,6 +80,18 @@ details summary { cursor: pointer; color: var(--accent); font-size: 13px; margin
 .click { margin: 8px max(16px, calc((100% - 928px) / 2)) 8px; padding: 8px 12px; border: 1px solid var(--warn); border-radius: 8px; background: var(--panel); color: var(--text); }
 .click b { color: var(--warn); }
 .click pre { max-height: 30vh; overflow: auto; margin: 6px 0 0; white-space: pre-wrap; overflow-wrap: anywhere; font: 13px/1.4 ui-monospace, Menlo, monospace; color: var(--muted); }
+.chanbar { display: flex; flex-wrap: wrap; gap: 6px; max-width: 960px; margin: 0 auto; padding: 6px 16px 8px; }
+.chanbar[hidden] { display: none; }
+.chanbtn { flex: 0 0 auto; min-height: 42px; display: flex; align-items: center; gap: 6px; padding: 6px 14px; border-radius: 21px; border: 1px solid var(--line); background: var(--bg); color: var(--text); font: inherit; font-size: 14px; cursor: pointer; max-width: 82vw; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; touch-action: manipulation; }
+.chanbtn[aria-pressed="true"] { border-color: var(--accent); background: var(--owner); font-weight: 600; }
+.chanbtn .dot { margin-right: 0; flex: 0 0 auto; }
+.chanst { color: var(--muted); font-size: 12px; font-weight: 400; }
+@media (max-width: 520px) { .chanst { display: none; } .chanbtn { max-width: calc(100vw - 32px); } }
+.dot.warn { background: var(--warn); }
+.msg.progress { background: none; border-style: dashed; color: var(--muted); font-size: 14px; }
+pre.screen { background: var(--code); padding: 10px; border-radius: 6px; margin: 6px 0; max-width: 100%; overflow-x: auto; white-space: pre-wrap; overflow-wrap: anywhere; font: 12px/1.35 ui-monospace, Menlo, monospace; }
+.viewnote { font-size: 12px; color: var(--muted); margin: 8px 0; }
+.grouph { font-size: 14px; color: var(--muted); margin: 14px 0 4px; font-weight: 600; }
 .more { display: block; margin: 8px auto; background: none; border: 1px solid var(--line); color: var(--muted); border-radius: 8px; padding: 4px 12px; font: inherit; font-size: 13px; cursor: pointer; }
 .skip { position: absolute; left: -9999px; }
 .skip:focus { left: 8px; top: 8px; z-index: 10; background: var(--panel); padding: 4px 8px; }
@@ -90,7 +102,7 @@ details summary { cursor: pointer; color: var(--accent); font-size: 13px; margin
 .linkbtn { background: none; color: var(--muted); border: 1px solid var(--line); padding: 2px 8px; margin: 0; font-size: 12px; font-weight: 400; }
 .alert { margin: 8px max(16px, calc((100% - 928px) / 2)) 8px; padding: 8px 12px; border-radius: 8px; border: 1px solid var(--bad); color: var(--bad); background: var(--panel); font-size: 14px; }
 .sends { max-width: 960px; margin: 0 auto; padding: 0 16px 6px; font-size: 12px; color: var(--muted); }
-.sends .ok { color: var(--ok); } .sends .bad { color: var(--bad); }
+.sends .ok { color: var(--ok); } .sends .bad { color: var(--bad); } .sends .warn { color: var(--warn); }
 </style>
 </head>
 <body>
@@ -105,6 +117,7 @@ details summary { cursor: pointer; color: var(--accent); font-size: 13px; margin
     <button role="tab" data-tab="agents" aria-selected="false">Agents <span id="agentcount"></span></button>
     <button role="tab" data-tab="status" aria-selected="false">Status</button>
   </nav>
+  <div id="chanbar" class="chanbar" role="group" aria-label="Chats" hidden></div>
   <div id="alert" class="alert" hidden></div>
   <div id="click" class="click" hidden></div>
 </header>
@@ -116,8 +129,8 @@ details summary { cursor: pointer; color: var(--accent); font-size: 13px; margin
     <button id="savetok">Save on this device</button>
     <p class="small" id="loginmsg"></p>
   </section>
-  <section id="chat" hidden><div id="msgs"></div></section>
-  <section id="agents" hidden><div id="agentlist" class="small">Loading…</div></section>
+  <section id="chat" hidden><div id="msgs"></div><div id="codexview" hidden></div></section>
+  <section id="agents" hidden><div id="workerlist"></div><div id="agentlist" class="small">Loading…</div></section>
   <section id="status" hidden><div id="statusbox" class="small">Loading…</div></section>
 </main>
 <div class="composer" id="composer" hidden>
@@ -135,7 +148,7 @@ const KEY = "studio-remote-token";
 const POLL_MS = 4000, LATE_MS = 3 * 60 * 1000;
 let token = null, etag = null, state = null, showAll = false, timer = null, failures = 0, stopped = false;
 let messages = [];
-const sends = [];   // {id, at, chars, result}
+const sends = [];   // {id, at, chars, result, chan}
 const SHOW = 60;
 
 function esc(s) {
@@ -266,10 +279,11 @@ function renderChat(stick) {
   if (more) more.onclick = () => { showAll = true; renderChat(false); };
   if (stick) window.scrollTo(0, document.body.scrollHeight);
 }
+let workersRunning = 0;
 function renderAgents(agents) {
-  const run = agents.filter(a => a.status === "running").length;
+  const run = agents.filter(a => a.status === "running").length + workersRunning;
   document.getElementById("agentcount").textContent = run ? "(" + run + " running)" : "";
-  let h = "";
+  let h = workersRunning || document.getElementById("workerlist").innerHTML ? '<h2 class="grouph">Sub-agents of the designer chat</h2>' : "";
   for (const a of agents) {
     const st = a.status || "unknown";
     let act = "";
@@ -285,7 +299,7 @@ function renderAgents(agents) {
     }
     h += "</div>";
   }
-  document.getElementById("agentlist").innerHTML = h || "No agents in the recent part of the chat.";
+  document.getElementById("agentlist").innerHTML = h || "No sub-agents in the recent part of the chat.";
 }
 function renderStatus(s) {
   if (!s) return;
@@ -314,8 +328,123 @@ function renderClick(c) {
   const box = document.getElementById("click");
   if (!c) { box.hidden = true; box.innerHTML = ""; return; }
   box.hidden = false;
-  box.innerHTML = "<b>Waiting for a click on the Mac</b> <span class=\"small\">since " + esc(fmtTime(c.since)) +
+  const what = c.kind === "codex-approval" ? "Waiting for an approval on the Mac" : "Waiting for a click on the Mac";
+  box.innerHTML = "<b>" + what + "</b> <span class=\"small\">since " + esc(fmtTime(c.since)) +
     " · typed messages cannot answer this box</span>" + (c.text ? "<pre>" + esc(c.text) + "</pre>" : "");
+}
+
+// ---------- chats (channels): the Claude designer chat first, then Codex chats ----------
+const CHAN_KEY = "studio-remote-channel";
+let curChan = "claude", chanList = [], lastD = null, codexSig = "";
+try { curChan = localStorage.getItem(CHAN_KEY) || "claude"; } catch (e) {}
+function chanById(id) { return chanList.find(c => c.id === id) || null; }
+function dotFor(st) {
+  if (st === "working") return "on";
+  if (st === "idle") return "idle";
+  if (st === "waiting for approval" || st === "waiting for a click") return "warn";
+  return "err";
+}
+function syncChanBar() {
+  const bar = document.getElementById("chanbar");
+  const nav = document.querySelector("nav");
+  const tab = document.querySelector('nav button[aria-selected="true"]');
+  bar.hidden = !(bar.dataset.multi && !nav.hidden && (!tab || tab.dataset.tab === "chat"));
+}
+function renderChanBar(chs) {
+  chanList = chs || [];
+  if (!chanList.some(c => c.id === curChan)) curChan = "claude";
+  const bar = document.getElementById("chanbar");
+  bar.dataset.multi = chanList.length > 1 ? "1" : "";
+  let h = "";
+  if (chanList.length > 1) for (const c of chanList) {
+    const st = c.status || "unknown";
+    h += '<button type="button" class="chanbtn" data-chan="' + esc(c.id) + '" aria-pressed="' + (c.id === curChan) + '">' +
+      '<span class="dot ' + dotFor(st) + '"></span>' + esc(c.name) + ' <span class="chanst">' + esc(st) + "</span></button>";
+  }
+  if (bar.innerHTML !== h) {
+    bar.innerHTML = h;
+    for (const b of bar.querySelectorAll(".chanbtn")) b.onclick = () => selectChan(b.dataset.chan);
+  }
+  syncChanBar();
+}
+function selectChan(id) {
+  curChan = id;
+  try { localStorage.setItem(CHAN_KEY, id); } catch (e) {}
+  codexSig = "";
+  renderChanBar(chanList);
+  renderChanView(true);
+  if (lastD) renderClick(clickFor(lastD));
+  if (typeof refreshHeader === "function") refreshHeader();
+  if (id === "claude") window.scrollTo(0, document.body.scrollHeight);
+}
+function clickFor(d) {
+  const c = chanById(curChan);
+  if (!c || c.kind !== "codex") return d.needs_click;
+  return c.needs_click || null;
+}
+function workHtml(d) {
+  const c = chanById(curChan);
+  if (c && c.kind === "codex") return '<span class="dot ' + dotFor(c.status) + '"></span>' + esc(c.status || "unknown");
+  return d.working ? '<span class="dot on"></span>working…' : '<span class="dot idle"></span>idle';
+}
+function renderChanView(stick) {
+  const c = chanById(curChan);
+  const codex = !!(c && c.kind === "codex");
+  document.getElementById("msgs").hidden = codex;
+  const v = document.getElementById("codexview");
+  v.hidden = !codex;
+  document.getElementById("text").placeholder = "Message " + (c ? c.name : "the chat") + " (Ctrl+Enter or ⌘+Enter to send)";
+  if (!codex) { codexSig = ""; return; }
+  const ms = c.messages || [];
+  const last = ms.length ? ms[ms.length - 1] : null;
+  const sig = JSON.stringify([c.id, c.status, c.source, c.problem || "", ms.length, last ? last.id + ":" + last.text.length : "", c.screen || ""]);
+  if (sig === codexSig) return;
+  codexSig = sig;
+  let h = "";
+  if (c.problem) h += '<p class="viewnote">Not reachable: ' + esc(c.problem) + "</p>";
+  if (c.source === "screen") {
+    h += '<p class="viewnote">Screen view: this Codex chat has no session file yet (Codex writes one after the first message), so this is the text visible in its terminal, last ' +
+      "300 lines at most.</p><pre class=\"screen\">" + esc(c.screen || "") + "</pre>";
+  } else if (c.source === "file") {
+    h += '<p class="viewnote">From the Codex session file · last ' + ms.length + " messages · dashed boxes are progress notes</p>";
+    for (const m of ms) {
+      if (m.role === "system") { h += '<div class="msg system">' + esc(m.text) + "</div>"; continue; }
+      const who = m.role === "owner" ? "You" : (m.role === "progress" ? "Codex · progress" : "Codex");
+      h += '<div class="msg ' + (m.role === "owner" ? "owner" : m.role === "progress" ? "progress" : "assistant") + '"><div class="meta">' +
+        esc(who) + " · " + esc(fmtTime(m.ts)) + "</div>" + (m.role === "owner" ? esc(m.text) : '<div class="md">' + md(m.text) + "</div>") + "</div>";
+    }
+    if (!ms.length) h += '<p class="small">No messages yet.</p>';
+  }
+  if (c.status === "working") h += '<div class="msg system">working…</div>';
+  v.innerHTML = h;
+  if (stick) window.scrollTo(0, document.body.scrollHeight);
+}
+function renderWorkers(ws) {
+  ws = ws || [];
+  workersRunning = ws.filter(w => w.status === "running").length;
+  const box = document.getElementById("workerlist");
+  if (!ws.length) { box.innerHTML = ""; return; }
+  const open = new Set(Array.from(box.querySelectorAll("details[open]"), x => x.dataset.k));
+  let h = '<h2 class="grouph">Codex workers</h2>';
+  ws.forEach((w, i) => {
+    const st = w.status || "unknown";
+    const cls = st === "running" ? "running" : st === "finished" ? "completed" : "failed";
+    let dur = w.duration_ms;
+    if (dur == null && w.started) { const t = Date.parse(w.started); if (!isNaN(t)) dur = Date.now() - t; }
+    h += '<div class="card"><h3>' + esc(w.name) + '</h3><div class="small"><span class="tag ' + cls + '">' + esc(st) + "</span>" +
+      (w.model ? " · " + esc(w.model) : "") + (w.started ? " · started " + esc(fmtTime(w.started)) : "") +
+      (dur != null ? " · " + (st === "running" ? "for " : "took ") + esc(fmtDur(dur)) : "") + "</div>";
+    if (w.note) h += '<div class="small">' + esc(w.note) + "</div>";
+    if (w.final) {
+      const first = w.final.split("\n").filter(x => x.trim()).slice(0, 3).join("\n");
+      h += '<div class="md">' + md(first) + "</div>";
+      if (w.final.length > first.length + 5) h += '<details data-k="f' + i + '"' + (open.has("f" + i) ? " open" : "") + '><summary>Full final message</summary><div class="md">' + md(w.final) + "</div></details>";
+    }
+    if (w.recent) h += '<details data-k="r' + i + '"' + (open.has("r" + i) || (st === "running" && !open.size) ? " open" : "") + "><summary>Recent activity" +
+      (w.log_at ? " (log written " + esc(fmtTime(w.log_at)) + ")" : "") + '</summary><pre class="screen">' + esc(w.recent) + "</pre></details>";
+    h += "</div>";
+  });
+  box.innerHTML = h;
 }
 
 function getTok() { try { return localStorage.getItem(KEY); } catch (e) { return null; } }
@@ -333,6 +462,7 @@ function showLogin(msg) {
   $("login").hidden = false;
   for (const id of ["chat", "agents", "status"]) $(id).hidden = true;
   $("tabs").hidden = true; $("composer").hidden = true; $("forget").hidden = !token;
+  syncChanBar();
   $("loginmsg").textContent = msg || "";
   $("work").innerHTML = '<span class="dot"></span>no token';
 }
@@ -342,6 +472,7 @@ function showApp() {
   const sel = document.querySelector('nav button[aria-selected="true"]').dataset.tab;
   for (const id of ["chat", "agents", "status"]) $(id).hidden = id !== sel;
   $("composer").hidden = sel !== "chat";
+  syncChanBar();
 }
 
 function rateMsg(r) {
@@ -402,10 +533,12 @@ function freshness() {
   if (late) {
     $("work").innerHTML = '<span class="dot err"></span>Mac not reporting since ' + esc(fmtTime(state.published_at));
   } else {
-    $("work").innerHTML = state.working ? '<span class="dot on"></span>working…' : '<span class="dot idle"></span>idle';
+    $("work").innerHTML = workHtml(state);
   }
-  $("upd").textContent = "last activity " + fmtTime(state.last_event) + " · Mac " + fmtTime(state.published_at);
+  const c = chanById(curChan);
+  $("upd").textContent = "last activity " + fmtTime(c && c.kind === "codex" ? c.last_event : state.last_event) + " · Mac " + fmtTime(state.published_at);
 }
+function refreshHeader() { freshness(); }
 
 function render(d) {
   const first = state == null;
@@ -414,7 +547,16 @@ function render(d) {
   const sig = (m) => m.id + ":" + m.rev;
   const changed = first || d.messages.length !== messages.length || (d.messages.length && sig(d.messages[d.messages.length - 1]) !== sig(messages[messages.length - 1]));
   messages = d.messages || [];
+  lastD = d;
   if (changed) renderChat(stick);
+  renderChanBar(d.channels || []);
+  renderChanView(stick);
+  const nw = Date.now();
+  for (const w of (d.workers || [])) {
+    const st = Date.parse(w.started);
+    if (w.status === "running" && !isNaN(st)) w.duration_ms = nw - st;
+  }
+  renderWorkers(d.workers || []);
   const now = Date.now();
   for (const a of (d.agents || [])) {
     const st = Date.parse(a.started);
@@ -424,7 +566,7 @@ function render(d) {
   }
   renderAgents(d.agents || []);
   renderStatus(d.status);
-  renderClick(d.needs_click);
+  renderClick(clickFor(d));
   renderSends();
 }
 
@@ -437,10 +579,11 @@ function renderSends() {
     if (!s.result && r) s.result = r.result;
     if (s.error) { t = "Not sent: " + s.error; c = "bad"; }
     else if (!s.result) t = "In the mailbox, waiting for the Mac…";
-    else if (s.result === "delivered") { t = "Delivered to the chat"; c = "ok"; }
+    else if (s.result === "delivered") { t = "Delivered"; c = "ok"; }
     else if (s.result === "delivering") t = "The Mac is typing it…";
+    else if (/^typed but not submitted/.test(s.result)) { t = "Typed but not submitted (press Enter in that chat on the Mac)"; c = "warn"; }
     else { t = "Not delivered: " + s.result.replace(/^refused:\s*/, ""); c = "bad"; }
-    h += '<div><span class="' + c + '">' + esc(t) + "</span> · " + esc(fmtTime(s.at)) + " · " + s.chars + " characters</div>";
+    h += '<div><span class="' + c + '">' + esc(t) + "</span> · to " + esc(s.chanName || "the designer chat") + " · " + esc(fmtTime(s.at)) + " · " + s.chars + " characters</div>";
   }
   $("sends").innerHTML = h;
 }
@@ -466,8 +609,11 @@ async function send() {
   const id = "m" + randHex(12);
   const stamp = now.toISOString().replace(/[-:]/g, "").replace(/\.(\d{3})Z$/, "$1Z");
   const name = stamp + "-" + randHex(4) + ".json";
-  const body = JSON.stringify({ id: id, text: text, sent_at: now.toISOString() });
-  const rec = { id: id, at: now.toISOString(), chars: text.length, result: null };
+  const chan = curChan, ch = chanById(chan);
+  const msg = { id: id, text: text, sent_at: now.toISOString() };
+  if (chan !== "claude") msg.channel = chan;
+  const body = JSON.stringify(msg);
+  const rec = { id: id, at: now.toISOString(), chars: text.length, result: null, chanName: ch ? ch.name : "" };
   try {
     const r = await fetch(API + "/contents/inbox/" + name, {
       method: "PUT", cache: "no-store", referrerPolicy: "no-referrer",
@@ -496,6 +642,7 @@ for (const b of document.querySelectorAll("nav button")) {
     for (const x of document.querySelectorAll("nav button")) x.setAttribute("aria-selected", x === b ? "true" : "false");
     for (const id of ["chat", "agents", "status"]) $(id).hidden = id !== b.dataset.tab;
     $("composer").hidden = b.dataset.tab !== "chat";
+    syncChanBar();
     if (b.dataset.tab === "chat") window.scrollTo(0, document.body.scrollHeight);
   };
 }
@@ -507,7 +654,8 @@ $("savetok").onclick = () => {
 };
 $("forget").onclick = () => {
   setTok(null); token = null; etag = null; state = null; messages = [];
-  $("msgs").innerHTML = ""; $("agentlist").innerHTML = ""; $("statusbox").innerHTML = ""; renderClick(null); alertMsg("");
+  $("msgs").innerHTML = ""; $("codexview").innerHTML = ""; $("workerlist").innerHTML = ""; codexSig = ""; lastD = null;
+  $("agentlist").innerHTML = ""; $("statusbox").innerHTML = ""; renderClick(null); alertMsg("");
   showLogin("The token was removed from this device.");
 };
 document.addEventListener("visibilitychange", () => {
