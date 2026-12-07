@@ -24,7 +24,7 @@ EXPECTED = {'/', '/projects/', '/blog/', '/cv/', '/404.html', '/personal-ai-assi
 COMPATIBILITY = {'/blog/2025/A2life/', '/blog/2025/test/'}
 EXPECTED |= COMPATIBILITY
 # Private static pages: copied as-is, noindex, not in the sitemap, not checked as site pages.
-PRIVATE = {'/studio/'}
+PRIVATE = {'/studio/', '/capture/'}
 EXPECTED |= PRIVATE
 
 

@@ -37,6 +37,10 @@ defaults:
       path: "studio"
     values:
       sitemap: false
+  - scope:
+      path: "capture"
+    values:
+      sitemap: false
 plugins:
   - jekyll-feed
   - jekyll-sitemap
