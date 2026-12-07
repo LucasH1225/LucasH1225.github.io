@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-cT4zfzLmCV4VtOxcajY1k/2DyC1Ta6YEC4tl8qn205g='; style-src 'unsafe-inline'; connect-src https://api.github.com; img-src 'none'; font-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-9Jlu7TJdgYTy4OHe4Jb2EscEsprk5qXj/0p4l6eAm8w='; style-src 'unsafe-inline'; connect-src https://api.github.com; img-src blob:; font-src 'none'; base-uri 'none'; form-action 'none'">
 <title>Studio</title>
 <style>
 :root {
@@ -93,6 +93,32 @@ pre.screen { background: var(--code); padding: 10px; border-radius: 6px; margin:
 .viewnote { font-size: 12px; color: var(--muted); margin: 8px 0; }
 .grouph { font-size: 14px; color: var(--muted); margin: 14px 0 4px; font-weight: 600; }
 .more { display: block; margin: 8px auto; background: none; border: 1px solid var(--line); color: var(--muted); border-radius: 8px; padding: 4px 12px; font: inherit; font-size: 13px; cursor: pointer; }
+nav { overflow-x: auto; scrollbar-width: none; }
+nav button { white-space: nowrap; flex: 0 0 auto; }
+@media (max-width: 520px) { nav { gap: 0; padding: 0 8px; } nav button { padding: 6px 7px; } }
+.pvbadge { display: inline-block; min-width: 18px; padding: 0 5px; border-radius: 9px; background: var(--bad); color: #fff; font-size: 11px; font-weight: 700; line-height: 18px; text-align: center; }
+.pvbadge[hidden] { display: none; }
+@media (prefers-color-scheme: dark) { .pvbadge { color: #10131a; } }
+.pvset { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; margin: 10px 0; padding: 0 12px; overflow-wrap: anywhere; }
+.pvset > summary { list-style: none; padding: 10px 0; color: var(--text); font-size: 15px; margin: 0; }
+.pvset > summary::-webkit-details-marker { display: none; }
+.pvset > summary::before { content: "▸ "; color: var(--muted); }
+.pvset[open] > summary::before { content: "▾ "; }
+.pvset > summary b { font-weight: 600; }
+.pvq { border-left: 3px solid var(--warn); padding: 4px 10px; margin: 8px 0; background: var(--bg); border-radius: 0 6px 6px 0; }
+.pvitem { margin: 12px 0 16px; }
+.pvframe { width: 100%; background: var(--code); border: 1px solid var(--line); border-radius: 6px; display: flex; align-items: center; justify-content: center; overflow: hidden; padding: 0; cursor: zoom-in; color: var(--muted); font: inherit; font-size: 13px; touch-action: manipulation; }
+.pvframe img { display: block; width: 100%; height: 100%; object-fit: contain; }
+.pvitem figcaption { font-size: 14px; margin-top: 4px; }
+.pvviewer { position: fixed; inset: 0; z-index: 50; background: rgba(0, 0, 0, .92); display: flex; flex-direction: column; }
+.pvviewer[hidden] { display: none; }
+.pvvbar { display: flex; align-items: center; gap: 8px; padding: 8px 12px; color: #eee; font-size: 13px; }
+.pvvbar span { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.pvvbar button { flex: 0 0 auto; min-height: 40px; padding: 6px 14px; border-radius: 8px; border: 1px solid #666; background: #222; color: #fff; font: inherit; cursor: pointer; }
+.pvvscroll { flex: 1; overflow: auto; -webkit-overflow-scrolling: touch; touch-action: pan-x pan-y pinch-zoom; }
+.pvvscroll img { display: block; margin: auto; }
+.pvvscroll.fit { display: flex; align-items: center; justify-content: center; }
+.pvvscroll.fit img { max-width: 100%; max-height: 100%; object-fit: contain; }
 .skip { position: absolute; left: -9999px; }
 .skip:focus { left: 8px; top: 8px; z-index: 10; background: var(--panel); padding: 4px 8px; }
 .login { max-width: 520px; margin: 32px auto; }
@@ -116,6 +142,7 @@ pre.screen { background: var(--code); padding: 10px; border-radius: 6px; margin:
     <button role="tab" data-tab="chat" aria-selected="true">Chat</button>
     <button role="tab" data-tab="agents" aria-selected="false">Agents <span id="agentcount"></span></button>
     <button role="tab" data-tab="status" aria-selected="false">Status</button>
+    <button role="tab" data-tab="previews" aria-selected="false">Previews <span id="pvbadge" class="pvbadge" hidden></span></button>
   </nav>
   <div id="chanbar" class="chanbar" role="group" aria-label="Chats" hidden></div>
   <div id="alert" class="alert" hidden></div>
@@ -132,6 +159,7 @@ pre.screen { background: var(--code); padding: 10px; border-radius: 6px; margin:
   <section id="chat" hidden><div id="msgs"></div><div id="codexview" hidden></div></section>
   <section id="agents" hidden><div id="workerlist"></div><div id="agentlist" class="small">Loading…</div></section>
   <section id="status" hidden><div id="statusbox" class="small">Loading…</div></section>
+  <section id="previews" hidden><div id="pvbox"></div></section>
 </main>
 <div class="composer" id="composer" hidden>
   <div class="in">
@@ -447,6 +475,205 @@ function renderWorkers(ws) {
   box.innerHTML = h;
 }
 
+// ---------- previews: picture sets; each page supplies previewsApi {index(), blob(path)} ----------
+const PV_SEEN_KEY = "studio-remote-previews-seen";
+let pvSets = null, pvSummary = null, pvLoading = false, pvWantKey = null, pvLoadedKey = null, pvSig = "", pvError = "";
+const pvBlobs = new Map();      // path -> Blob, kept for this session
+const pvUrls = new Map();       // frame element -> object URL shown in it
+const pvClosed = new Set();     // set ids the viewer collapsed
+const pvOpenIds = new Set();    // set ids the viewer opened (beyond the newest)
+let pvObserver = null, pvViewerUrl = null;
+function pvSeen() { try { return localStorage.getItem(PV_SEEN_KEY) || ""; } catch (e) { return ""; } }
+function pvSetSeen(v) { try { localStorage.setItem(PV_SEEN_KEY, v); } catch (e) {} }
+function pvTabOpen() { const t = document.querySelector('nav button[aria-selected="true"]'); return !!t && t.dataset.tab === "previews"; }
+function pvNewest(sets) { return (sets || []).reduce((m, s) => ((s.added_at || "") > m ? s.added_at : m), ""); }
+function pvValid(s) {
+  return s && typeof s === "object" && typeof s.id === "string" && Array.isArray(s.items) &&
+    s.items.every(i => i && typeof i.path === "string" && /^previews\/[a-z0-9][a-z0-9-]{0,63}\/\d{1,3}-[0-9a-f]{12}\.(png|jpg)$/.test(i.path));
+}
+function pvKey(sum) { return sum ? (sum.updated_at || "") + "|" + (sum.count || 0) : "none"; }
+
+// called with state.previews on every state update (old states have none)
+function renderPreviewBadge(sum) {
+  pvSummary = sum && typeof sum === "object" ? sum : null;
+  pvWantKey = pvKey(pvSummary);
+  const b = document.getElementById("pvbadge");
+  const seen = pvSeen();
+  const fresh = !!(pvSummary && pvSummary.count && pvSummary.updated_at && pvSummary.updated_at > seen && !pvTabOpen());
+  let n = 0;
+  if (fresh && pvSets && pvLoadedKey === pvWantKey) n = pvSets.filter(s => (s.added_at || "") > seen).length;
+  b.hidden = !n; b.textContent = n ? String(n) : "";
+  b.setAttribute("aria-label", n ? n + " new" : "");
+  if (pvWantKey !== pvLoadedKey && (fresh || pvTabOpen())) loadPreviews();
+}
+function onPreviewsTab() {
+  window.scrollTo(0, 0);   // the chat leaves the page scrolled to its bottom
+  if (pvSets) markPreviewsSeen();
+  if (pvSets == null || pvWantKey !== pvLoadedKey || pvError) loadPreviews(); else pvRelayout();
+  renderPreviewBadge(pvSummary);
+}
+function markPreviewsSeen() {
+  const nw = pvNewest(pvSets);
+  if (nw && nw > pvSeen()) pvSetSeen(nw);
+}
+async function loadPreviews() {
+  if (pvLoading) return;
+  pvLoading = true;
+  const key = pvWantKey;
+  const box = document.getElementById("pvbox");
+  if (pvSets == null) box.innerHTML = '<p class="small">Loading…</p>';
+  try {
+    const sets = await previewsApi.index();   // array, or null when unchanged
+    if (sets) pvSets = (Array.isArray(sets) ? sets : []).filter(pvValid);
+    pvLoadedKey = key; pvError = "";
+  } catch (e) {
+    pvError = (e && e.message) || "no connection";
+    pvLoadedKey = key;   // do not retry on every poll; reopening the tab retries
+  }
+  pvLoading = false;
+  renderPreviews();
+  if (pvTabOpen() && pvSets) markPreviewsSeen();
+  renderPreviewBadge(pvSummary);
+}
+function pvDropUrl(frame) {
+  const u = pvUrls.get(frame);
+  if (u) { URL.revokeObjectURL(u); pvUrls.delete(frame); }
+  frame.textContent = "Picture";
+  frame.dataset.state = "";
+}
+function renderPreviews() {
+  const box = document.getElementById("pvbox");
+  if (pvSets == null) {
+    box.innerHTML = '<p class="small">' + (pvError ? "Could not load the previews: " + esc(pvError) : "Loading…") + "</p>";
+    return;
+  }
+  const sig = JSON.stringify(pvSets);
+  const note = document.getElementById("pverr");
+  if (sig === pvSig) { if (note) note.textContent = pvError ? "Could not refresh: " + pvError : ""; return; }
+  pvSig = sig;
+  for (const f of Array.from(pvUrls.keys())) pvDropUrl(f);
+  if (pvObserver) pvObserver.disconnect();
+  let h = '<p class="small" id="pverr">' + (pvError ? "Could not refresh: " + esc(pvError) : "") + "</p>";
+  if (!pvSets.length) h += '<p class="small">No pictures to look at yet.</p>';
+  pvSets.forEach((s, si) => {
+    const open = si === 0 ? !pvClosed.has(s.id) : pvOpenIds.has(s.id);
+    h += '<details class="pvset" data-id="' + esc(s.id) + '"' + (open ? " open" : "") + "><summary><b>" + esc(s.title || s.id) + '</b><br><span class="small">' +
+      s.items.length + " picture" + (s.items.length === 1 ? "" : "s") + (s.added_at ? " · added " + esc(fmtTime(s.added_at)) : "") + "</span></summary>";
+    if (s.intro) h += "<p>" + esc(s.intro) + "</p>";
+    if (s.question) h += '<p class="pvq"><b>Question:</b> ' + esc(s.question) + "</p>";
+    s.items.forEach((it, k) => {
+      const w = +it.width > 0 ? +it.width : 16, hh = +it.height > 0 ? +it.height : 9;
+      h += '<figure class="pvitem"><button type="button" class="pvframe" style="aspect-ratio: ' + w + " / " + hh + '" data-path="' + esc(it.path) +
+        '" data-cap="' + esc(it.caption || "") + '" aria-label="Enlarge picture ' + (k + 1) + '">Picture</button><figcaption><b>' + (k + 1) + ".</b> " + esc(it.caption || "") +
+        (it.bytes ? ' <span class="small">(' + Math.round(it.bytes / 1024) + " KB)</span>" : "") + "</figcaption></figure>";
+    });
+    h += "</details>";
+  });
+  box.innerHTML = h;
+  if (!pvObserver && "IntersectionObserver" in window) {
+    pvObserver = new IntersectionObserver(es => {
+      for (const e of es) if (e.isIntersecting) { pvObserver.unobserve(e.target); pvLoadImage(e.target); }
+    }, { rootMargin: "300px 0px" });
+  }
+  for (const d of box.querySelectorAll("details.pvset")) {
+    d.addEventListener("toggle", () => {
+      const first = d === box.querySelector("details.pvset");
+      if (d.open) { pvClosed.delete(d.dataset.id); pvOpenIds.add(d.dataset.id); }
+      else { if (first) pvClosed.add(d.dataset.id); pvOpenIds.delete(d.dataset.id); }
+      for (const f of d.querySelectorAll(".pvframe")) {
+        if (d.open) pvWatch(f);
+        else { if (pvObserver) pvObserver.unobserve(f); pvDropUrl(f); }
+      }
+    });
+  }
+  for (const f of box.querySelectorAll(".pvframe")) f.onclick = () => openViewer(f.dataset.path, f.dataset.cap);
+  pvRelayout();
+}
+function pvWatch(f) {
+  if (f.dataset.state) return;
+  if (pvObserver) pvObserver.observe(f); else pvLoadImage(f);
+}
+// observe the frames of open sets; done when the tab becomes visible (hidden sections never intersect)
+function pvRelayout() {
+  for (const d of document.querySelectorAll("#pvbox details.pvset[open]")) for (const f of d.querySelectorAll(".pvframe")) pvWatch(f);
+}
+async function pvGetBlob(path) {
+  let b = pvBlobs.get(path);
+  if (!b) {   // GitHub labels raw files with its own media type: give the blob the image's type
+    const raw = await previewsApi.blob(path);
+    b = new Blob([raw], { type: /\.png$/.test(path) ? "image/png" : "image/jpeg" });
+    pvBlobs.set(path, b);
+  }
+  return b;
+}
+async function pvLoadImage(f) {
+  if (f.dataset.state) return;
+  f.dataset.state = "loading"; f.textContent = "Loading picture…";
+  try {
+    const b = await pvGetBlob(f.dataset.path);
+    const d = f.closest("details");
+    if (!f.isConnected || !d || !d.open || f.dataset.state !== "loading") { if (f.dataset.state === "loading") f.dataset.state = ""; return; }
+    const u = URL.createObjectURL(b);
+    pvUrls.set(f, u);
+    const img = new Image();
+    img.alt = f.dataset.cap; img.decoding = "async"; img.src = u;
+    f.textContent = ""; f.appendChild(img);
+    f.dataset.state = "loaded";
+  } catch (e) {
+    f.dataset.state = ""; f.textContent = "Could not load this picture: " + ((e && e.message) || "no connection") + " (scroll away and back to retry)";
+    if (pvObserver) setTimeout(() => { const d = f.closest("details"); if (f.isConnected && d && d.open) pvObserver.observe(f); }, 5000);
+  }
+}
+function pvViewerEl() {
+  let v = document.getElementById("pvviewer");
+  if (v) return v;
+  v = document.createElement("div");
+  v.id = "pvviewer"; v.className = "pvviewer"; v.hidden = true;
+  v.setAttribute("role", "dialog"); v.setAttribute("aria-modal", "true"); v.setAttribute("aria-label", "Picture");
+  v.innerHTML = '<div class="pvvbar"><span id="pvvcap"></span><button type="button" id="pvvsize">Actual size</button><button type="button" id="pvvclose">Close</button></div>' +
+    '<div class="pvvscroll fit" id="pvvscroll"><img id="pvvimg" alt=""></div>';
+  document.body.appendChild(v);
+  const sc = v.querySelector("#pvvscroll"), btn = v.querySelector("#pvvsize");
+  const toggle = () => { const fit = sc.classList.toggle("fit"); btn.textContent = fit ? "Actual size" : "Fit to screen"; };
+  btn.onclick = toggle;
+  v.querySelector("#pvvimg").onclick = toggle;
+  v.querySelector("#pvvclose").onclick = closeViewer;
+  document.addEventListener("keydown", e => { if (e.key === "Escape" && !v.hidden) closeViewer(); });
+  return v;
+}
+async function openViewer(path, cap) {
+  const v = pvViewerEl();
+  const img = v.querySelector("#pvvimg"), sc = v.querySelector("#pvvscroll");
+  v.querySelector("#pvvcap").textContent = cap || "";
+  sc.classList.add("fit"); v.querySelector("#pvvsize").textContent = "Actual size";
+  img.removeAttribute("src"); img.alt = cap || "";
+  v.hidden = false;
+  document.documentElement.style.overflow = "hidden";
+  v.querySelector("#pvvclose").focus();
+  try {
+    const b = await pvGetBlob(path);
+    if (v.hidden) return;
+    if (pvViewerUrl) URL.revokeObjectURL(pvViewerUrl);
+    pvViewerUrl = URL.createObjectURL(b);
+    img.src = pvViewerUrl;
+  } catch (e) { v.querySelector("#pvvcap").textContent = "Could not load this picture: " + ((e && e.message) || "no connection"); }
+}
+function closeViewer() {
+  const v = document.getElementById("pvviewer");
+  if (!v || v.hidden) return;
+  v.hidden = true;
+  document.documentElement.style.overflow = "";
+  v.querySelector("#pvvimg").removeAttribute("src");
+  if (pvViewerUrl) { URL.revokeObjectURL(pvViewerUrl); pvViewerUrl = null; }
+}
+function resetPreviews() {
+  closeViewer();
+  for (const f of Array.from(pvUrls.keys())) pvDropUrl(f);
+  pvBlobs.clear(); pvSets = null; pvSig = ""; pvLoadedKey = null; pvError = "";
+  document.getElementById("pvbox").innerHTML = "";
+  document.getElementById("pvbadge").hidden = true;
+}
+
 function getTok() { try { return localStorage.getItem(KEY); } catch (e) { return null; } }
 function setTok(t) { try { if (t) localStorage.setItem(KEY, t); else localStorage.removeItem(KEY); } catch (e) {} }
 function $(id) { return document.getElementById(id); }
@@ -460,7 +687,7 @@ function showLogin(msg) {
   stopped = true;
   clearTimeout(timer);
   $("login").hidden = false;
-  for (const id of ["chat", "agents", "status"]) $(id).hidden = true;
+  for (const id of ["chat", "agents", "status", "previews"]) $(id).hidden = true;
   $("tabs").hidden = true; $("composer").hidden = true; $("forget").hidden = !token;
   syncChanBar();
   $("loginmsg").textContent = msg || "";
@@ -470,7 +697,7 @@ function showApp() {
   stopped = false;
   $("login").hidden = true; $("tabs").hidden = false; $("forget").hidden = false;
   const sel = document.querySelector('nav button[aria-selected="true"]').dataset.tab;
-  for (const id of ["chat", "agents", "status"]) $(id).hidden = id !== sel;
+  for (const id of ["chat", "agents", "status", "previews"]) $(id).hidden = id !== sel;
   $("composer").hidden = sel !== "chat";
   syncChanBar();
 }
@@ -557,6 +784,7 @@ function render(d) {
     if (w.status === "running" && !isNaN(st)) w.duration_ms = nw - st;
   }
   renderWorkers(d.workers || []);
+  renderPreviewBadge(d.previews);
   const now = Date.now();
   for (const a of (d.agents || [])) {
     const st = Date.parse(a.started);
@@ -640,10 +868,11 @@ $("text").addEventListener("keydown", e => {
 for (const b of document.querySelectorAll("nav button")) {
   b.onclick = () => {
     for (const x of document.querySelectorAll("nav button")) x.setAttribute("aria-selected", x === b ? "true" : "false");
-    for (const id of ["chat", "agents", "status"]) $(id).hidden = id !== b.dataset.tab;
+    for (const id of ["chat", "agents", "status", "previews"]) $(id).hidden = id !== b.dataset.tab;
     $("composer").hidden = b.dataset.tab !== "chat";
     syncChanBar();
     if (b.dataset.tab === "chat") window.scrollTo(0, document.body.scrollHeight);
+    if (b.dataset.tab === "previews") onPreviewsTab();
   };
 }
 $("savetok").onclick = () => {
@@ -656,7 +885,29 @@ $("forget").onclick = () => {
   setTok(null); token = null; etag = null; state = null; messages = [];
   $("msgs").innerHTML = ""; $("codexview").innerHTML = ""; $("workerlist").innerHTML = ""; codexSig = ""; lastD = null;
   $("agentlist").innerHTML = ""; $("statusbox").innerHTML = ""; renderClick(null); alertMsg("");
+  resetPreviews(); pvEtag = null;
   showLogin("The token was removed from this device.");
+};
+// previews: the list and the pictures live on branch "media"; the token goes only to api.github.com, in a header
+let pvEtag = null;
+const previewsApi = {
+  async index() {
+    const h = headers({ "Accept": "application/vnd.github.raw+json" });
+    if (pvEtag) h["If-None-Match"] = pvEtag;
+    const r = await fetch(API + "/contents/previews.json?ref=media", { headers: h, cache: "no-store", referrerPolicy: "no-referrer" });
+    if (r.status === 304) return null;
+    if (r.status === 404) { pvEtag = null; return []; }   // nothing published yet
+    if (!r.ok) throw new Error(apiProblem(r).text);
+    const d = await r.json();
+    pvEtag = r.headers.get("ETag");
+    return d;
+  },
+  async blob(path) {
+    if (!/^previews\/[a-z0-9-]+\/\d{1,3}-[0-9a-f]{12}\.(png|jpg)$/.test(path)) throw new Error("bad picture path");
+    const r = await fetch(API + "/contents/" + path + "?ref=media", { headers: headers({ "Accept": "application/vnd.github.raw+json" }), referrerPolicy: "no-referrer" });
+    if (!r.ok) throw new Error(apiProblem(r).text);
+    return await r.blob();
+  },
 };
 document.addEventListener("visibilitychange", () => {
   if (document.hidden) clearTimeout(timer);
