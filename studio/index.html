@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-dVV06SGeB0Zg1dXdEdSmZqDn4gj9qozifmtN1uNtcw4=' 'sha256-Nb3jlwUU0NyvdUIXaFYlKL7tZ3qdFIbEnfL9CDA2g7E=' 'strict-dynamic'; style-src 'unsafe-inline'; connect-src https://api.github.com; img-src blob:; font-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-tJFIqZZ+ihGsasvWJvdNJSn6rw9BF2ZKszHdqqI34SM=' 'sha256-Nb3jlwUU0NyvdUIXaFYlKL7tZ3qdFIbEnfL9CDA2g7E=' 'strict-dynamic'; style-src 'unsafe-inline'; connect-src https://api.github.com; img-src blob:; font-src 'none'; base-uri 'none'; form-action 'none'">
 <title>Studio</title>
 <style>
 :root {
@@ -86,7 +86,7 @@ details summary { cursor: pointer; color: var(--accent); font-size: 13px; margin
 .chanbtn[aria-pressed="true"] { border-color: var(--accent); background: var(--owner); font-weight: 600; }
 .chanbtn .dot { margin-right: 0; flex: 0 0 auto; }
 .chanst { color: var(--muted); font-size: 12px; font-weight: 400; }
-@media (max-width: 520px) { .chanst { display: none; } .chanbtn { max-width: calc(100vw - 32px); } }
+@media (max-width: 520px) { .chanst { display: none; } .chanbar { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; gap: 5px; padding: 4px 8px 6px; -webkit-overflow-scrolling: touch; } .chanbar::-webkit-scrollbar { display: none; } .chanbtn { min-height: 34px; padding: 3px 11px; font-size: 13px; white-space: nowrap; max-width: 60vw; } header .bar h1 { font-size: 15px; } }
 .dot.warn { background: var(--warn); }
 .msg.progress { background: none; border-style: dashed; color: var(--muted); font-size: 14px; }
 pre.screen { background: var(--code); padding: 10px; border-radius: 6px; margin: 6px 0; max-width: 100%; overflow-x: auto; white-space: pre-wrap; overflow-wrap: anywhere; font: 12px/1.35 ui-monospace, Menlo, monospace; }
@@ -459,6 +459,8 @@ function renderChanBar(chs) {
     for (const b of bar.querySelectorAll(".chanbtn")) b.onclick = () => selectChan(b.dataset.chan);
   }
   syncChanBar();
+  const on = bar.querySelector('.chanbtn[aria-pressed="true"]');
+  if (on && on.scrollIntoView && bar.scrollWidth > bar.clientWidth) on.scrollIntoView({ block: "nearest", inline: "nearest" });
 }
 function selectChan(id) {
   curChan = id;
