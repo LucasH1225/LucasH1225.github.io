@@ -24,7 +24,9 @@ EXPECTED = {'/', '/projects/', '/blog/', '/cv/', '/404.html', '/personal-ai-assi
 COMPATIBILITY = {'/blog/2025/A2life/', '/blog/2025/test/'}
 EXPECTED |= COMPATIBILITY
 # Private static pages: copied as-is, noindex, not in the sitemap, not checked as site pages.
-PRIVATE = {'/studio/', '/capture/'}
+PRIVATE = {'/studio/', '/capture/', '/studio/pipeline/'}
+# The demo page under /studio/pipeline/ ships its own stylesheet, script and icon beside it.
+PRIVATE_FILE_DIRS = {('studio', 'pipeline')}
 EXPECTED |= PRIVATE
 
 
@@ -128,7 +130,7 @@ def check(site):
         errors.append('Incorrect CNAME')
     for path in site.rglob('*'):
         relative = path.relative_to(site)
-        if path.is_file() and relative.parts[0] != 'assets' and path.suffix != '.html' and str(relative) not in {'CNAME', 'robots.txt', 'feed.xml', 'sitemap.xml'}:
+        if path.is_file() and relative.parts[0] != 'assets' and relative.parts[:2] not in PRIVATE_FILE_DIRS and path.suffix != '.html' and str(relative) not in {'CNAME', 'robots.txt', 'feed.xml', 'sitemap.xml'}:
             errors.append(f'Unintended public file: {relative}')
         if path.is_file() and relative.parts[0] == 'assets' and relative.parts[1] != 'personal':
             errors.append(f'Unused theme asset: {relative}')

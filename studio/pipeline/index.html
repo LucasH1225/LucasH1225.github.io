@@ -1,0 +1,70 @@
+<!doctype html>
+<!-- Demo copy of the creator's page (commit 550c4035), stand-in backend only. The creator's page: Play, Say and What is happening, on one page; the stand-in backend unless the launcher marks the page live. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="robots" content="noindex,nofollow">
+<title>Your game</title>
+<link rel="icon" href="icon.png">
+<link rel="stylesheet" href="page.css">
+<link rel="stylesheet" href="demo.css">
+<script type="module" src="app.js"></script>
+</head>
+<body>
+<p class="demo-line">Demo: stand-in data. Nothing here calls a model or costs money.</p>
+<!-- Shown only if the page's script never starts (it removes this line); after a short delay, so it never flashes. -->
+<p id="no-start" class="no-start" role="alert">The page could not start. Close this tab and open your game again from the launcher.</p>
+<header class="top">
+  <button id="title" class="title" type="button" aria-expanded="false" aria-controls="about">Your game</button>
+  <nav class="places" aria-label="Places">
+    <a href="#play">Play</a>
+    <a href="#say">Say</a>
+    <a href="#happening">What is happening</a>
+  </nav>
+</header>
+
+<section id="about" class="about" hidden>
+  <h2>About this game</h2>
+  <div id="about-lines"></div>
+</section>
+
+<button id="strip" class="strip" type="button" hidden>
+  <strong>This needs you</strong>
+  <span id="strip-text"></span>
+  <span id="strip-about" class="strip-about" hidden></span>
+</button>
+
+<p id="notice" class="notice" role="status" hidden></p>
+
+<main id="layout" class="layout play-collapsed">
+  <section id="play" class="place play">
+    <h2>Play</h2>
+    <p id="play-label" class="play-label"></p>
+    <div id="play-controls" class="play-controls"></div>
+    <details id="play-more" class="more" hidden><summary>More</summary><div id="play-more-lines"></div></details>
+    <div id="play-panel" class="play-panel" hidden></div>
+    <div id="play-frame" class="frame" hidden></div>
+  </section>
+
+  <section id="say" class="place say">
+    <h2>Say</h2>
+    <label id="say-label" class="say-label" for="say-box"></label>
+    <textarea id="say-box" rows="3"></textarea>
+    <div class="buttons">
+      <button id="say-send" class="main" type="button" aria-describedby="say-why">Send</button>
+      <button id="say-cancel" type="button" hidden>Cancel</button>
+    </div>
+    <p id="say-why" class="say-why" hidden></p>
+    <p id="say-note" class="say-note" hidden></p>
+  </section>
+
+  <section id="happening" class="place happening">
+    <h2>What is happening</h2>
+    <div id="cards" aria-live="polite"></div>
+  </section>
+</main>
+</body>
+</html>

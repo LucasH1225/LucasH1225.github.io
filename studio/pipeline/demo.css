@@ -1,0 +1,12 @@
+/* Demo only: a fixed line at the top saying this is stand-in data; the page starts below it. */
+:root { --demo-line: 30px; }
+html { scroll-padding-top: var(--demo-line); }
+body { padding-top: var(--demo-line); }
+.demo-line {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 10;
+  height: var(--demo-line); margin: 0; padding: 0 16px;
+  display: flex; align-items: center; overflow: hidden;
+  font-size: 0.85rem; line-height: 1.2;
+  background: var(--needs); color: var(--text); border-bottom: 1px solid var(--needs-line);
+}
+@media (max-width: 520px) { :root { --demo-line: 44px; } }
