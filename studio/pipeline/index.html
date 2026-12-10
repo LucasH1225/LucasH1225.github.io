@@ -1,70 +1,881 @@
 <!doctype html>
-<!-- Demo copy of the creator's page (commit 550c4035), stand-in backend only. The creator's page: Play, Say and What is happening, on one page; the stand-in backend unless the launcher marks the page live. -->
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="color-scheme" content="light dark">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="color-scheme" content="dark">
 <meta name="robots" content="noindex,nofollow">
-<title>Your game</title>
-<link rel="icon" href="icon.png">
-<link rel="stylesheet" href="page.css">
-<link rel="stylesheet" href="demo.css">
-<script type="module" src="app.js"></script>
+<title>Night Market Cards · Unfold</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+:root{
+  --bg:#111211; --surface:#1a1b1a; --surface2:#222321; --surface3:#2a2b29;
+  --line:#2c2d2b; --line2:#3a3b38;
+  --text:#ebebe8; --muted:#a6a7a1; --faint:#7d7e78;
+  --accent:#4cc19f; --accent-hi:#6dd3b4; --accent-ink:#06211a; --accent-weak:#16352d; --accent-line:#245446;
+  --warn:#e2a74b; --warn-bg:#2e230e; --warn-line:#5c4418;
+  --back:#ee907a; --back-bg:#3a1f19;
+  --ok:#5fcf95;
+  --shadow:0 1px 2px rgba(0,0,0,.3),0 8px 28px rgba(0,0,0,.38);
+  --sans:"Instrument Sans",ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  --hdr:56px; --col:440px; --r:12px;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html,body{margin:0;height:100%}
+body{background:var(--bg);color:var(--text);font:15px/1.5 var(--sans);-webkit-font-smoothing:antialiased;overflow-wrap:anywhere}
+button,textarea,input{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--accent-hi);outline-offset:2px;border-radius:6px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+svg{flex:none}
+
+/* ---------- buttons ---------- */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:36px;padding:7px 14px;border-radius:9px;border:1px solid var(--line2);background:var(--surface2);color:var(--text);font-weight:600;font-size:.875rem;white-space:nowrap;transition:background .15s,border-color .15s,color .15s,transform .08s}
+.btn:hover{background:var(--surface3);border-color:#4a4b47}
+.btn:active{transform:translateY(1px)}
+.btn.pri{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.btn.pri:hover{background:var(--accent-hi);border-color:var(--accent-hi)}
+.btn.ghost{background:transparent;border-color:transparent;color:var(--muted)}
+.btn.ghost:hover{background:var(--surface2);color:var(--text)}
+.btn.sm{min-height:30px;padding:4px 10px;font-size:.8125rem;border-radius:8px}
+.btn:disabled{background:transparent;color:var(--faint);border:1px dashed var(--line2);cursor:not-allowed;transform:none}
+.btn .mono{font-family:var(--mono);font-weight:500;font-size:.8125rem}
+.reason{margin:6px 0 0;font-size:.8125rem;color:var(--muted)}
+
+/* ---------- header ---------- */
+.top{height:var(--hdr);display:flex;align-items:center;gap:14px;padding:0 16px 0 18px;background:var(--surface);border-bottom:1px solid var(--line);position:relative;z-index:5}
+.brand{display:flex;align-items:center;gap:8px;font-weight:700;font-size:1.05rem;letter-spacing:-.01em}
+.brand i{width:18px;height:18px;border-radius:5px;background:var(--accent);display:block;position:relative}
+.brand i::after{content:"";position:absolute;inset:5px 4px;border-left:2px solid var(--accent-ink);border-right:2px solid var(--accent-ink)}
+.proj{display:flex;align-items:center;gap:8px;min-width:0;border:0;background:none;padding:6px 10px;margin-left:2px;border-left:1px solid var(--line);border-radius:0 8px 8px 0;color:var(--text);font-weight:600;font-size:.95rem}
+.proj:hover{background:var(--surface2)}
+.proj span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.proj svg{color:var(--faint)}
+.stagechip{font-size:.75rem;font-weight:500;color:var(--muted);border:1px solid var(--line2);border-radius:999px;padding:2px 9px;white-space:nowrap}
+.tright{margin-left:auto;display:flex;align-items:center;gap:8px}
+.money{display:flex;align-items:center;border:1px solid var(--line);border-radius:9px;background:var(--bg);overflow:hidden}
+.money .cell{display:flex;align-items:baseline;gap:6px;padding:6px 11px;font-size:.78rem;color:var(--muted);white-space:nowrap;border-left:1px solid var(--line)}
+.money .cell:first-child{border-left:0;background:var(--accent-weak)}
+.money .cell:first-child b{color:var(--accent)}
+.money b{font-family:var(--mono);font-weight:500;font-size:.82rem;color:var(--text);transition:color .4s}
+.money .cell.held b{color:var(--warn)}
+.money .unit{color:var(--faint);padding-left:0;border-left:0}
+.money b.flash{color:var(--accent-hi)}
+
+/* ---------- layout ---------- */
+.work{display:grid;grid-template-columns:minmax(0,1fr) var(--col);height:calc(100vh - var(--hdr));min-height:560px}
+.stagecol{display:flex;flex-direction:column;min-width:0;min-height:0;padding:16px 20px 14px}
+.side{display:flex;flex-direction:column;min-height:0;border-left:1px solid var(--line);background:var(--surface)}
+
+/* ---------- stage ---------- */
+.stbar{display:flex;align-items:center;gap:12px;min-height:40px;margin-bottom:12px;flex-wrap:wrap}
+.sthead{display:flex;align-items:baseline;gap:10px;min-width:0;margin-right:auto}
+.sthead h1{margin:0;font-size:1.35rem;letter-spacing:-.02em;font-weight:700;white-space:nowrap}
+.sthead .sub{font-size:.85rem;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.stactions{display:flex;gap:8px;flex-wrap:wrap}
+.stage{position:relative;flex:1;min-height:260px;border-radius:14px;background:var(--surface);border:1px solid var(--line);overflow:hidden;box-shadow:var(--shadow)}
+.ph{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;text-align:center;padding:24px;
+  background:
+    radial-gradient(1200px 500px at 50% 120%,rgba(76,193,159,.07),transparent 60%),
+    repeating-linear-gradient(0deg,transparent 0 31px,rgba(255,255,255,.025) 31px 32px),
+    repeating-linear-gradient(90deg,transparent 0 31px,rgba(255,255,255,.025) 31px 32px);
+  transition:opacity .25s}
+.ph .frameicon{width:56px;height:56px;border-radius:14px;border:1.5px dashed var(--line2);display:grid;place-items:center;color:var(--faint)}
+.ph .vbig{font-size:2rem;font-weight:700;letter-spacing:-.03em;line-height:1.1}
+.ph .what{font-size:.875rem;color:var(--muted);max-width:340px}
+.ph .tag{font-family:var(--mono);font-size:.72rem;color:var(--faint);letter-spacing:.04em;text-transform:uppercase}
+.corner{position:absolute;top:12px;left:12px;display:flex;gap:6px;z-index:2}
+.badge{display:inline-flex;align-items:center;gap:6px;font-size:.75rem;font-weight:600;padding:3px 9px;border-radius:999px;background:rgba(17,18,17,.75);border:1px solid var(--line2);color:var(--muted);backdrop-filter:blur(4px)}
+.badge .dot{width:6px;height:6px;border-radius:50%;background:var(--accent)}
+.badge.view{color:var(--warn);border-color:var(--warn-line)}
+.badge.view .dot{background:var(--warn)}
+/* loading: thin zebra line + shimmer */
+.loading .ph{opacity:0}
+.loader{position:absolute;inset:0;display:none;flex-direction:column;align-items:center;justify-content:center;gap:12px;color:var(--muted);font-size:.9rem;z-index:3}
+.loading .loader{display:flex}
+.zebra{position:absolute;left:0;right:0;top:0;height:3px;background:repeating-linear-gradient(-45deg,var(--accent) 0 10px,transparent 10px 20px);background-size:28px 100%;opacity:.8;animation:zebra .6s linear infinite}
+@keyframes zebra{to{background-position:28px 0}}
+.sheet{position:absolute;left:12px;right:12px;bottom:12px;z-index:4;background:rgba(26,27,26,.96);border:1px solid var(--line2);border-radius:12px;padding:14px 16px;box-shadow:var(--shadow);animation:rise .22s ease-out}
+.sheet h3{margin:0 0 2px;font-size:1rem}
+.sheet .ln{margin:4px 0;font-size:.875rem;color:var(--muted)}
+.sheet .ln b{color:var(--text);font-weight:600}
+.sheet .row{margin-top:10px}
+
+/* versions rail */
+.rail{margin-top:12px;display:flex;align-items:stretch;gap:0;overflow-x:auto;padding:2px 2px 4px;scrollbar-width:thin}
+.railhead{display:flex;align-items:center;justify-content:space-between;margin-top:14px;font-size:.72rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--faint)}
+.ver{position:relative;flex:1 0 150px;max-width:280px;text-align:left;border:1px solid transparent;background:transparent;border-radius:10px;padding:26px 12px 9px 12px;color:var(--text);min-width:0;transition:background .15s,border-color .15s}
+.ver::before{content:"";position:absolute;left:0;right:0;top:14px;height:1px;background:var(--line2);z-index:0}
+.ver:first-child::before{left:16px}
+.ver:last-child::before{right:auto;width:16px}
+.ver .vd{position:absolute;left:12px;top:10px;width:9px;height:9px;border-radius:50%;background:var(--bg);border:1.5px solid var(--line2);z-index:1}
+.ver.playing .vd{background:var(--accent);border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-weak)}
+.ver.fresh .vd{border-color:var(--accent)}
+.ver:hover{background:var(--surface)}
+.ver.viewing{background:var(--surface);border-color:var(--line2)}
+.ver .vn{display:block;font-weight:600;font-size:.875rem;position:relative;z-index:1;background:linear-gradient(var(--bg),var(--bg)) left/0 no-repeat}
+.ver .vs{display:block;font-size:.75rem;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ver .vs.acc{color:var(--accent)}
+.ver.enter{animation:rise .35s ease-out}
+
+/* ---------- side: thread ---------- */
+.sidehead{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:14px 18px 10px;border-bottom:1px solid var(--line)}
+.sidehead h2{margin:0;font-size:.95rem;font-weight:600}
+.sidehead .count{font-size:.78rem;color:var(--muted)}
+.thread{flex:1;min-height:0;overflow-y:auto;padding:6px 18px 18px;scroll-behavior:smooth;scrollbar-width:thin}
+.daysep{display:flex;align-items:center;gap:10px;margin:16px 0 4px;font-size:.72rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--faint)}
+.daysep::after{content:"";flex:1;height:1px;background:var(--line)}
+.turn{padding:14px 0 6px;border-radius:12px}
+.turn.enter{animation:rise .28s ease-out}
+.flash{animation:flash 1.6s ease-out}
+@keyframes rise{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@keyframes flash{0%,40%{box-shadow:0 0 0 2px var(--warn);background:var(--warn-bg)}100%{box-shadow:0 0 0 2px transparent;background:transparent}}
+.you{display:flex;flex-direction:column;align-items:flex-end;gap:5px}
+.meta{display:flex;align-items:center;gap:8px;font-size:.75rem;color:var(--faint);flex-wrap:wrap;justify-content:flex-end}
+.meta .about{color:var(--muted)}
+.bubble{background:var(--accent-weak);border:1px solid var(--accent-line);border-radius:14px 14px 4px 14px;padding:8px 13px;max-width:92%;font-size:.9rem;white-space:pre-line}
+.st{display:inline-flex;align-items:center;gap:5px;font-size:.72rem;font-weight:600;padding:2px 8px;border-radius:999px;background:var(--surface2);color:var(--muted);border:1px solid var(--line2);white-space:nowrap}
+.st i{width:6px;height:6px;border-radius:50%;background:currentColor;display:block}
+.st.wait{color:var(--warn);background:var(--warn-bg);border-color:var(--warn-line)}
+.st.made{color:var(--warn);background:transparent;border-color:var(--warn-line)}
+.st.made i{animation:pulse 1.2s ease-in-out infinite}
+.st.ready{color:var(--accent);background:var(--accent-weak);border-color:var(--accent-line)}
+.st.stop{color:var(--back);background:var(--back-bg);border-color:#5a2f25}
+@keyframes pulse{50%{opacity:.3}}
+.reply{display:flex;gap:10px;margin-top:10px}
+.av{width:22px;height:22px;border-radius:6px;background:var(--surface3);display:grid;place-items:center;flex:none;margin-top:1px}
+.av i{width:12px;height:12px;border-radius:3px;background:var(--accent);position:relative;display:block}
+.av i::after{content:"";position:absolute;inset:3px 2.5px;border-left:1.5px solid var(--accent-ink);border-right:1.5px solid var(--accent-ink)}
+.rbody{flex:1;min-width:0;font-size:.875rem}
+.who{font-size:.72rem;color:var(--faint);margin-bottom:2px}
+.said{margin:2px 0 6px;color:var(--text)}
+.said .k{color:var(--muted)}
+.pg{margin:5px 0;color:var(--muted);font-size:.8125rem}
+.mine{margin:4px 0 6px;padding:5px 10px;border-left:2px solid var(--accent-line);color:var(--text);font-style:italic;font-size:.85rem}
+.row{display:flex;flex-wrap:wrap;gap:7px;margin:8px 0 4px}
+.skel{height:9px;border-radius:5px;background:linear-gradient(90deg,var(--surface2),var(--surface3),var(--surface2));background-size:200% 100%;animation:shimmer 1.3s linear infinite;margin:7px 0}
+@keyframes shimmer{to{background-position:-200% 0}}
+.reading{font-size:.8125rem;color:var(--muted);display:flex;align-items:center;gap:8px}
+
+/* cards inside a reply */
+.card{margin-top:8px;border:1px solid var(--line2);border-radius:12px;background:var(--bg);padding:12px 14px}
+.card.ask{border-color:var(--warn-line);box-shadow:inset 3px 0 0 var(--warn)}
+.card.ver-card{border-color:var(--accent-line)}
+.card.stopc{border-color:#5a2f25;box-shadow:inset 3px 0 0 var(--back)}
+.card h4{margin:0 0 6px;font-size:.875rem;font-weight:600;display:flex;align-items:center;gap:7px}
+.vchange{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin:2px 0 8px;font-size:.875rem}
+.vchange .lbl{color:var(--muted);width:100%;font-size:.78rem}
+.vchange .old{color:var(--muted);text-decoration:line-through;text-decoration-color:var(--faint)}
+.vchange .new{font-weight:600}
+.facts{display:grid;grid-template-columns:1fr 1fr;gap:0;border:1px solid var(--line);border-radius:10px;margin:8px 0 10px;overflow:hidden}
+.facts div{padding:8px 11px}
+.facts div+div{border-left:1px solid var(--line)}
+.facts .fl{display:block;font-size:.7rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--faint)}
+.facts .fv{display:block;font-size:.875rem;font-weight:600;margin-top:1px}
+.facts .fv .mono{font-family:var(--mono);font-weight:500}
+.cap{font-size:.75rem;color:var(--faint);margin:6px 0 0}
+.list{margin:6px 0;padding:0;list-style:none;font-size:.8125rem}
+.list li{display:flex;gap:8px;padding:2px 0}
+.list .lk{color:var(--faint);flex:none;min-width:88px}
+.prog{position:relative;height:3px;border-radius:2px;background:var(--surface3);overflow:hidden;margin:10px 0 6px}
+.prog::after{content:"";position:absolute;top:0;bottom:0;width:38%;border-radius:2px;background:var(--warn);animation:indet 1.6s ease-in-out infinite}
+@keyframes indet{0%{left:-38%}100%{left:100%}}
+.workline{display:flex;justify-content:space-between;gap:8px;font-size:.78rem;color:var(--muted)}
+.workline .mono{font-family:var(--mono)}
+details.more{margin-top:6px}
+details.more summary{list-style:none;cursor:pointer;display:inline-flex;align-items:center;gap:5px;font-size:.78rem;color:var(--muted);padding:3px 0;border-radius:5px}
+details.more summary::-webkit-details-marker{display:none}
+details.more summary svg{transition:transform .15s}
+details.more[open] summary svg{transform:rotate(90deg)}
+details.more summary:hover{color:var(--text)}
+details.more .inner{padding:4px 0 2px 14px;border-left:1px solid var(--line);margin:4px 0 0 4px;font-size:.78rem;color:var(--muted)}
+details.more .inner p{margin:3px 0}
+details.more .inner .mono{font-family:var(--mono);font-size:.72rem;color:var(--faint)}
+.decide{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin:4px 0 6px}
+.decide .go{grid-column:1/-1;min-height:40px}
+.decide .btn:only-child{grid-column:1/-1}
+.minibox{display:grid;gap:7px;margin-top:8px}
+.minibox textarea{width:100%;min-height:56px;resize:vertical;border-radius:9px;border:1px solid var(--line2);background:var(--surface);padding:8px 10px;font-size:.85rem}
+.minibox textarea:focus{outline:none;border-color:var(--accent)}
+.empty{margin:auto;text-align:center;color:var(--muted);font-size:.9rem;padding:40px 20px}
+
+/* ---------- dock: needs you + composer ---------- */
+.dock{border-top:1px solid var(--line);padding:12px 14px 14px;background:var(--surface)}
+.needs{display:flex;align-items:flex-start;gap:10px;width:100%;text-align:left;border:1px solid var(--warn-line);background:var(--warn-bg);border-radius:11px;padding:10px 12px;margin-bottom:10px;color:var(--text);animation:rise .25s ease-out}
+.needs:hover{border-color:var(--warn)}
+.needs .ic{color:var(--warn);margin-top:1px}
+.needs .nt{flex:1;min-width:0}
+.needs strong{display:block;font-size:.72rem;letter-spacing:.07em;text-transform:uppercase;color:var(--warn)}
+.needs .ns{display:block;font-size:.85rem;margin-top:1px}
+.needs .nq{display:block;font-size:.8rem;color:var(--muted);font-style:italic;margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.needs .go{font-size:.78rem;font-weight:600;color:var(--warn);white-space:nowrap;align-self:center;display:flex;align-items:center;gap:3px}
+.composer{border:1px solid var(--line2);border-radius:13px;background:var(--bg);transition:border-color .15s,box-shadow .15s}
+.composer:focus-within{border-color:var(--accent);box-shadow:0 0 0 3px rgba(76,193,159,.14)}
+.composer.correcting{border-color:var(--warn-line)}
+.composer.correcting:focus-within{border-color:var(--warn);box-shadow:0 0 0 3px rgba(226,167,75,.14)}
+.chead{display:flex;align-items:center;gap:8px;padding:9px 12px 0;font-size:.78rem;color:var(--muted);min-width:0}
+.chead .vpill{display:inline-flex;align-items:center;gap:5px;color:var(--text);font-weight:600}
+.chead .vpill i{width:6px;height:6px;border-radius:50%;background:var(--accent);display:block}
+.correcting .chead .vpill i{background:var(--warn)}
+.chead .cq{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-style:italic}
+.composer textarea{display:block;width:100%;border:0;background:transparent;resize:none;padding:6px 12px 4px;min-height:58px;max-height:180px;font-size:.9rem;line-height:1.45}
+.composer textarea:focus{outline:none}
+.composer textarea::placeholder{color:var(--faint)}
+.cfoot{display:flex;align-items:center;gap:8px;padding:4px 8px 8px 12px}
+.cfoot .hint{font-size:.72rem;color:var(--faint);margin-right:auto}
+.cfoot kbd{font-family:var(--mono);font-size:.68rem;border:1px solid var(--line2);border-radius:4px;padding:0 4px;color:var(--muted)}
+.send{width:34px;height:34px;border-radius:9px;border:0;background:var(--accent);color:var(--accent-ink);display:grid;place-items:center;transition:background .15s,opacity .15s}
+.send:hover{background:var(--accent-hi)}
+.send:disabled{background:var(--surface3);color:var(--faint);cursor:not-allowed}
+.sayreason{margin:7px 2px 0;font-size:.78rem;color:var(--muted)}
+
+/* ---------- about drawer ---------- */
+.scrim{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:20;animation:fade .2s}
+@keyframes fade{from{opacity:0}}
+.drawer{position:fixed;top:0;bottom:0;left:0;width:min(440px,100vw);z-index:21;background:var(--surface);border-right:1px solid var(--line2);box-shadow:var(--shadow);display:flex;flex-direction:column;animation:slide .24s ease-out}
+@keyframes slide{from{transform:translateX(-24px);opacity:0}}
+.drawer header{display:flex;align-items:center;justify-content:space-between;padding:16px 18px;border-bottom:1px solid var(--line)}
+.drawer h2{margin:0;font-size:1.05rem}
+.drawer .dbody{padding:6px 18px 24px;overflow-y:auto}
+.dsec{padding:14px 0;border-bottom:1px solid var(--line)}
+.dsec:last-child{border-bottom:0}
+.dsec h3{margin:0 0 6px;font-size:.72rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--faint)}
+.dsec p{margin:4px 0;font-size:.875rem}
+.dsec .m{color:var(--muted)}
+.mono{font-family:var(--mono)}
+
+/* ---------- narrow ---------- */
+@media (max-width:1180px){ :root{--col:400px} }
+@media (max-width:980px){
+  html,body{height:auto}
+  .work{grid-template-columns:1fr;height:auto}
+  .stage{flex:none;height:min(56vh,460px)}
+  .side{border-left:0;border-top:1px solid var(--line)}
+  .thread{overflow:visible}
+  .dock{position:sticky;bottom:0;z-index:4;box-shadow:0 -8px 24px rgba(0,0,0,.35)}
+  .money .cell.held{display:none}
+}
+@media (max-width:640px){
+  .stagechip,.money .unit{display:none}
+  .money .cell{padding:6px 8px}
+  .stagecol{padding:12px}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition:none!important;scroll-behavior:auto!important}
+}
+</style>
 </head>
 <body>
-<p class="demo-line">Demo: stand-in data. Nothing here calls a model or costs money.</p>
-<!-- Shown only if the page's script never starts (it removes this line); after a short delay, so it never flashes. -->
-<p id="no-start" class="no-start" role="alert">The page could not start. Close this tab and open your game again from the launcher.</p>
+
 <header class="top">
-  <button id="title" class="title" type="button" aria-expanded="false" aria-controls="about">Your game</button>
-  <nav class="places" aria-label="Places">
-    <a href="#play">Play</a>
-    <a href="#say">Say</a>
-    <a href="#happening">What is happening</a>
-  </nav>
+  <div class="brand"><i aria-hidden="true"></i>Unfold</div>
+  <button class="proj" id="proj" type="button" aria-haspopup="dialog" aria-controls="about" title="About this game">
+    <span id="projname">Night Market Cards</span>
+    <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="8" cy="8" r="6.2"/><path d="M8 7.2v4M8 4.9v.1"/></svg>
+  </button>
+  <span class="stagechip" id="journey">A first private game</span>
+  <div class="tright">
+    <div class="money" id="money" aria-label="Credits" role="group">
+      <span class="cell" title="Spent"><span>Spent</span><b id="m-spent">12.40</b></span>
+      <span class="cell held" id="m-heldcell" title="Held for work under way"><span>Held</span><b id="m-held">3.00</b></span>
+      <span class="cell" title="Left"><span>Left</span><b id="m-left">34.60</b></span>
+      <span class="cell unit">credits</span>
+    </div>
+  </div>
 </header>
 
-<section id="about" class="about" hidden>
-  <h2>About this game</h2>
-  <div id="about-lines"></div>
-</section>
-
-<button id="strip" class="strip" type="button" hidden>
-  <strong>This needs you</strong>
-  <span id="strip-text"></span>
-  <span id="strip-about" class="strip-about" hidden></span>
-</button>
-
-<p id="notice" class="notice" role="status" hidden></p>
-
-<main id="layout" class="layout play-collapsed">
-  <section id="play" class="place play">
-    <h2>Play</h2>
-    <p id="play-label" class="play-label"></p>
-    <div id="play-controls" class="play-controls"></div>
-    <details id="play-more" class="more" hidden><summary>More</summary><div id="play-more-lines"></div></details>
-    <div id="play-panel" class="play-panel" hidden></div>
-    <div id="play-frame" class="frame" hidden></div>
-  </section>
-
-  <section id="say" class="place say">
-    <h2>Say</h2>
-    <label id="say-label" class="say-label" for="say-box"></label>
-    <textarea id="say-box" rows="3"></textarea>
-    <div class="buttons">
-      <button id="say-send" class="main" type="button" aria-describedby="say-why">Send</button>
-      <button id="say-cancel" type="button" hidden>Cancel</button>
+<main class="work">
+  <section class="stagecol" aria-labelledby="st-title">
+    <div class="stbar">
+      <div class="sthead">
+        <h1 id="st-title">Playing Version 11</h1>
+        <span class="sub" id="st-sub"></span>
+      </div>
+      <div class="stactions" id="st-actions"></div>
     </div>
-    <p id="say-why" class="say-why" hidden></p>
-    <p id="say-note" class="say-note" hidden></p>
+
+    <div class="stage loading" id="stage">
+      <div class="corner" id="corner"></div>
+      <div class="ph" id="ph" aria-hidden="false">
+        <div class="frameicon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M8 5.5v13l10-6.5z"/></svg></div>
+        <div class="tag">Placeholder</div>
+        <div class="vbig" id="ph-ver">Version 11</div>
+        <div class="what" id="ph-what">The game for Version 11 runs in this frame.</div>
+      </div>
+      <div class="loader" role="status"><div class="zebra"></div><span id="loader-text">Opening the game…</span></div>
+      <div id="sheet-slot"></div>
+    </div>
+
+    <div class="railhead"><span>Versions</span><span id="railnote"></span></div>
+    <div class="rail" id="rail" role="list" aria-label="Versions, oldest to newest"></div>
   </section>
 
-  <section id="happening" class="place happening">
-    <h2>What is happening</h2>
-    <div id="cards" aria-live="polite"></div>
-  </section>
+  <aside class="side" aria-label="What is happening and Say">
+    <div class="sidehead"><h2>What is happening</h2><span class="count" id="count"></span></div>
+    <div class="thread" id="thread" aria-live="polite"></div>
+    <div class="dock">
+      <button class="needs" id="needs" type="button" hidden>
+        <svg class="ic" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="8" cy="8" r="6.3"/><path d="M8 4.6v4.1M8 11.1v.1"/></svg>
+        <span class="nt"><strong>This needs you</strong><span class="ns" id="needs-text"></span><span class="nq" id="needs-about"></span></span>
+        <span class="go">Show<svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M6 3.5 10.5 8 6 12.5"/></svg></span>
+      </button>
+      <div class="composer" id="composer">
+        <label class="chead" for="say">
+          <span class="vpill"><i aria-hidden="true"></i><span id="say-label">About Version 11</span></span>
+          <span class="cq" id="say-quote"></span>
+        </label>
+        <textarea id="say" rows="2" placeholder="Tell us what you think of the game" aria-describedby="say-why"></textarea>
+        <div class="cfoot">
+          <span class="hint"><kbd>⌘</kbd> <kbd>Enter</kbd> to send</span>
+          <button class="btn ghost sm" id="say-cancel" type="button" hidden>Cancel</button>
+          <button class="send" id="send" type="button" aria-label="Send" disabled><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M8 13V3.5M3.8 7.5 8 3.3l4.2 4.2"/></svg></button>
+        </div>
+      </div>
+      <p class="sayreason" id="say-why" hidden></p>
+    </div>
+  </aside>
 </main>
+
+<div id="about-root"></div>
+
+<script>
+(() => {
+'use strict';
+
+/* ================= the page's own words (from core/words.ts) ================= */
+const STANDING = {
+  sending:'Sending', received:'Received', 'needs-your-yes':'Needs your yes', 'being-made':'Being made', 'ready-to-try':'Ready to try',
+  'needs-your-answer':'Waiting for your answer', 'being-read':'Being read', stopped:'Stopped', unsupported:'Cannot be made yet',
+};
+const W = {
+  sayPlaceholder:'Tell us what you think of the game', correctionPlaceholder:'Say what you meant', correctionFor:'What you meant by:',
+  loading:'Opening the game…', playingVersion:'Playing {version}', viewingPlaying:'Viewing {viewing} · Playing {playing}',
+  playVersion:'Play {version}', goBackTo:'Go back to {version}', openingVersion:'Opening {version}…',
+  goAheadUpTo:'Go ahead · up to {amount}', notNowButton:'Not now', changeItButton:'Change it', changeItPlaceholder:'Say what should change', sendChange:'Send my change',
+  decidedGoAhead:'Go-ahead given. This try can use up to {amount}.', decidedNotNow:'Not now: nothing has started. You can still go ahead.',
+  decidedChangeIt:'Your change was saved: “{words}”. Nothing has started; a new forecast comes next.',
+  costAndTime:'Cost and time:', attemptWorking:'Work on this change is under way.', attemptWaitingForVersion:'The change is made; a version you can try comes next.',
+  madeFrom:'{version}, made from {before}', nothingCharged:'Nothing has been charged for this change.',
+  pausedStrip:'A try cost more than the most you allowed. Look at it before any paid work goes on.',
+  pausedGoAhead:'Paid work is paused until you have looked at the try that cost too much.',
+  chargeAgainstAllowed:'The most you allowed: {allowed} · It cost: {actual} · Over by: {over}',
+  chargeWithinAllowed:'The most you allowed: {allowed} · It cost: {actual}',
+  acknowledgeButton:'I have seen this', checkAgain:'Check again', checking:'Checking…',
+  tookThisToMean:'I took this to mean:', youSaidRight:'You said this is right.', youMeant:'You said you meant:',
+  thatIsRight:'That is right', notWhatIMeant:'Not what I meant', workedOutFrom:'Worked out from: “{words}”',
+  changes:'Changes:', stays:'Stays, as far as we can tell now:', changed:'Changed:', beforeYouTry:'Before you try:', notChecked:'We have not checked:', cost:'What it cost:',
+  noNewPictures:'No new pictures.', waitingBehind:'This waits for the change before it to finish.',
+  nothingYet:'Nothing here yet. What you say appears here.', tooLong:'This is {amount} to send in one piece. Shorten it or split it into two remarks; Send is not available until then.',
+  readyToKeep:'{version} is ready to keep', triedBy:'Tried by:', getACopy:'Get a copy', acceptAndStop:'Accept {version} and stop work', notYet:'Not yet',
+  thisIsTheGame:'This is the game', notAgreedYet:'Not agreed yet.', youPlayedBefore:'You played {version} before reading this.',
+  yesMakeTheRest:'Yes, make the rest', changeSomething:'Change something', stopHere:'Stop here',
+  whereItStands:'Where the game stands:', howToGetIt:'How to get your game:',
+  forecastNeeds:'Your yes is needed before this work starts.', answersWaitedFor:'{count} things are waiting for your answer.', answerWaitedFor:'Your answer is waited for.',
+  unsupported:'This build cannot make that change yet. Your words are saved.',
+};
+const LIMIT_BYTES = 16384;
+
+/* ================= helpers ================= */
+const $ = (id) => document.getElementById(id);
+const vn = (n) => `Version ${n}`;
+const credits = (c) => { const w = Math.floor(c / 100), r = c % 100; return (r === 0 ? String(w) : `${w}.${String(r).padStart(2,'0')}`) + ' credits'; };
+const fixed = (c) => (c / 100).toFixed(2);
+const costText = (lo, hi) => lo === hi ? `about ${credits(lo)}` : `about ${credits(lo).replace(' credits','')} to ${credits(hi)}`;
+const minutesText = (m) => m < 60 ? `${m} minutes` : m === 60 ? 'an hour' : `${Math.round((m/60)*2)/2} hours`;
+const durationText = (lo, hi) => lo === hi ? `about ${minutesText(lo)}` : `about ${minutesText(lo)} to ${minutesText(hi)}`;
+const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const ago = (min) => new Date(Date.now() - min * 60000);
+function whenText(d){
+  const now = new Date(), hm = `${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')}`;
+  const same = (a,b) => a.getFullYear()===b.getFullYear() && a.getMonth()===b.getMonth() && a.getDate()===b.getDate();
+  if (same(d, now)) return `today ${hm}`;
+  const y = new Date(now.getFullYear(), now.getMonth(), now.getDate()-1);
+  if (same(d, y)) return `yesterday ${hm}`;
+  return `${d.getDate()} ${['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][d.getMonth()]} ${hm}`;
+}
+function howMuchTooLong(bytes, limit){
+  const over = bytes / limit - 1;
+  if (over < .15) return 'a little too long'; if (over < .3) return 'about a quarter too long'; if (over < .45) return 'about a third too long';
+  if (over < .75) return 'about half as long again as it can be';
+  const t = Math.round(bytes / limit); return t <= 2 ? 'about twice as long as it can be' : `about ${t} times as long as it can be`;
+}
+const ICON = {
+  back:'<svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M6 4 2.5 7.5 6 11"/><path d="M3 7.5h6.5a4 4 0 0 1 0 8H8"/></svg>',
+  play:'<svg width="12" height="12" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M4.5 2.8v10.4L13 8z"/></svg>',
+  chev:'<svg width="10" height="10" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 3.5 10.5 8 6 12.5"/></svg>',
+  check:'<svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m3.5 8.5 3 3 6-7"/></svg>',
+  x:'<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="m4 4 8 8M12 4l-8 8"/></svg>',
+  ver:'<svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="2" y="3" width="12" height="10" rx="2"/><path d="m6.8 6 3 2-3 2z" fill="currentColor"/></svg>',
+  alert:'<svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="8" cy="8" r="6.3"/><path d="M8 4.6v4.1M8 11.1v.1"/></svg>',
+};
+
+/* ================= the sample project (standin/sample-project.ts) ================= */
+const S = {
+  money:{ spent:1240, held:300, limit:5000 },
+  playing:11, viewing:11, switching:null, opened:false,
+  versions:[
+    { n:9 }, { n:10 },
+    { n:11 },
+    { n:12, from:11, remark:'r-version', ready:true,
+      changed:['fights are about half as long','each group attacks in its own way','the timer is shown on top','the last card glows'],
+      faults:['on a phone the board is cramped'], notChecked:['a whole fight at full speed'], cost:210,
+      checks:['Checked by a program: A whole fight finishes (Fine)','Checked by someone looking at the screen: Cards fit on a phone screen (Checked and failed)','A person will check: Someone new can learn the rules','No result recorded for a program\'s check: The game opens without errors'],
+      details:['State: safe-to-show','Check: battle-sim-worker:finish','Check: layout-model-review','game/index.html 4444…4444'],
+      tried:'you (liked it) · a program playing as a newcomer (liked it) · one person who had never seen it (not known)' },
+  ],
+  remarks:[
+    { id:'r-version', words:'fights should be shorter', about:11, at:ago(180), standing:'ready-to-try', reading:null, step:{ kind:'version', v:12 } },
+    { id:'r-forecast', words:'make reroll cost one coin', about:11, at:ago(60), standing:'needs-your-yes',
+      reading:{ text:'a reroll should cost one coin instead of two.', said:'right' },
+      step:{ kind:'forecast', open:true, f:{ id:'f1', value:{ what:'Price of a reroll', from:'2 coins', to:'1 coin' }, why:'This changes a rule you agreed to.',
+        changes:['the price of a reroll'], stays:['all 40 pictures','the rules'], lo:300, hi:500, tlo:60, thi:60, pictures:0, allowance:500,
+        more:['Checked by a program: A whole fight finishes (Fine)'], details:['Path: one-value','Pictures to make: 0','Allowance left: 5 credits','Check: battle-sim-worker:finish'] } } },
+    { id:'r-corrected', words:'the colours are too dark', about:11, at:ago(30), standing:'received',
+      reading:{ text:'the whole board should be brighter.', said:{ meant:'only the card backs, the board is fine' } }, step:null },
+    { id:'r-reading', words:'the fights are boring, takes so long', about:11, at:ago(10), standing:'received',
+      reading:{ text:'the fights last too long and look alike.', said:'not-yet' }, step:null },
+    { id:'r-receipt', words:'the reroll button is hard to find', about:11, at:ago(2), standing:'received', reading:null, step:null },
+  ],
+  draft:{ text:'', correcting:null },
+  stop:null,          // a paid stop that pauses paid work (needs you)
+  attempt:null,       // the remark whose change is being made
+};
+let seq = 0;
+const R = (id) => S.remarks.find((r) => r.id === id);
+
+/* ================= money ================= */
+function paintMoney(){
+  const m = S.money, left = m.limit - m.spent - m.held;
+  const set = (id, v) => { const el = $(id); if (el.textContent !== v){ el.textContent = v; el.classList.add('flash'); setTimeout(() => el.classList.remove('flash'), 700); } };
+  set('m-spent', fixed(m.spent)); set('m-held', fixed(m.held)); set('m-left', fixed(left));
+  $('m-heldcell').hidden = m.held <= 0;
+}
+
+/* ================= stage, versions ================= */
+function stageActions(){
+  const box = $('st-actions'); box.textContent = '';
+  if (S.switching !== null) return;
+  const later = S.versions.filter((v) => v.n > S.playing).sort((a,b) => b.n - a.n);
+  const prev = S.versions.filter((v) => v.n < S.playing).sort((a,b) => b.n - a.n)[0];
+  if (prev) box.append(btn(W.goBackTo.replace('{version}', vn(prev.n)), 'btn', () => switchTo(prev.n), ICON.back));
+  later.slice(0,1).forEach((v) => box.append(btn(W.playVersion.replace('{version}', vn(v.n)), 'btn pri', () => switchTo(v.n), ICON.play)));
+}
+function btn(label, cls, on, icon){
+  const b = document.createElement('button'); b.type = 'button'; b.className = cls;
+  b.innerHTML = (icon || '') + `<span>${esc(label)}</span>`; b.addEventListener('click', on); return b;
+}
+function paintStage(){
+  const st = $('stage'), sw = S.switching;
+  const loading = !S.opened || sw !== null;
+  st.classList.toggle('loading', loading);
+  $('loader-text').textContent = sw !== null ? W.openingVersion.replace('{version}', vn(sw)) : W.loading;
+  const viewing = S.viewing !== S.playing && sw === null;
+  $('st-title').textContent = viewing ? W.viewingPlaying.replace('{viewing}', vn(S.viewing)).replace('{playing}', vn(S.playing))
+    : sw !== null ? W.openingVersion.replace('{version}', vn(sw)) : W.playingVersion.replace('{version}', vn(S.playing));
+  const shown = viewing ? S.viewing : (sw ?? S.playing);
+  const v = S.versions.find((x) => x.n === shown);
+  $('st-sub').textContent = v && v.from ? W.madeFrom.replace('{version}', vn(v.n)).replace('{before}', vn(v.from)) : '';
+  $('ph-ver').textContent = vn(shown);
+  $('ph-what').textContent = `The game for ${vn(shown)} runs in this frame.`;
+  $('corner').innerHTML = viewing ? `<span class="badge view"><span class="dot"></span>${esc(vn(S.viewing))}</span>`
+    : `<span class="badge"><span class="dot"></span>${esc(vn(shown))}</span>`;
+  stageActions();
+  // the sheet: what the viewed version is, and what can be done with it
+  const slot = $('sheet-slot'); slot.textContent = '';
+  if (viewing) slot.append(versionSheet(v));
+  paintRail();
+}
+function versionSheet(v){
+  const el = document.createElement('div'); el.className = 'sheet'; el.setAttribute('role','region'); el.setAttribute('aria-label', vn(v.n));
+  const label = v.n > S.playing ? W.playVersion : W.goBackTo;
+  let html = `<h3>${esc(v.from ? W.madeFrom.replace('{version}', vn(v.n)).replace('{before}', vn(v.from)) : vn(v.n))}</h3>`;
+  const src = v.remark ? R(v.remark) : null;
+  if (src) html += `<p class="ln">From your remark <b>“${esc(src.words)}”</b></p>`;
+  if (v.changed) html += `<p class="ln"><b>${W.changed}</b> ${esc(v.changed.slice(0,3).join('; '))}</p>`;
+  if (v.faults && v.faults.length) html += `<p class="ln"><b>${W.beforeYouTry}</b> ${esc(v.faults.join('; '))}</p>`;
+  if (v.notChecked && v.notChecked.length) html += `<p class="ln"><b>${W.notChecked}</b> ${esc(v.notChecked.join('; '))}</p>`;
+  if (v.ready) html += `<p class="ln"><b>${esc(W.readyToKeep.replace('{version}', vn(v.n)))}</b> · ${W.triedBy} ${esc(v.tried)}</p>`;
+  el.innerHTML = html;
+  const row = document.createElement('div'); row.className = 'row';
+  row.append(btn(label.replace('{version}', vn(v.n)), 'btn pri', () => switchTo(v.n), v.n > S.playing ? ICON.play : ICON.back));
+  row.append(btn(`Stay on ${vn(S.playing)}`, 'btn ghost', () => { S.viewing = S.playing; paintStage(); }));
+  el.append(row);
+  return el;
+}
+function paintRail(){
+  const rail = $('rail'), focused = document.activeElement && document.activeElement.dataset.v;
+  rail.textContent = '';
+  S.versions.forEach((v) => {
+    const b = document.createElement('button'); b.type = 'button'; b.setAttribute('role','listitem'); b.dataset.v = v.n;
+    b.className = 'ver' + (v.n === S.playing ? ' playing' : '') + (v.n === S.viewing && S.viewing !== S.playing ? ' viewing' : '') + (v.fresh ? ' fresh' : '') + (v.enter ? ' enter' : '');
+    v.enter = false;
+    const src = v.remark ? R(v.remark) : null;
+    const sub = v.n === S.playing ? '<span class="vs acc">Playing</span>'
+      : src ? `<span class="vs">“${esc(src.words)}”</span>` : '<span class="vs">&nbsp;</span>';
+    b.innerHTML = `<span class="vd" aria-hidden="true"></span><span class="vn">${esc(vn(v.n))}${v.fresh ? ' <span class="st ready" style="margin-left:4px">New</span>' : ''}</span>${sub}`;
+    b.setAttribute('aria-current', v.n === S.playing ? 'true' : 'false');
+    b.addEventListener('click', () => { if (S.switching !== null) return; S.viewing = v.n; if (v.n === S.playing) S.viewing = S.playing; paintStage(); });
+    rail.append(b);
+  });
+  if (focused){ const f = rail.querySelector(`[data-v="${focused}"]`); if (f) f.focus(); }
+  $('railnote').textContent = `${S.versions.length} versions`;
+}
+function switchTo(n){
+  if (S.switching !== null) return;
+  S.switching = n; S.viewing = n;
+  const v = S.versions.find((x) => x.n === n); if (v) v.fresh = false;
+  paintStage(); paintSay();
+  setTimeout(() => { S.playing = n; S.viewing = n; S.switching = null; paintStage(); paintSay(); paintThread(); }, 1300);
+}
+
+/* ================= the thread ================= */
+function standingOf(r){
+  if (r.step && r.step.kind === 'forecast' && r.step.open) return 'needs-your-answer';
+  return r.standing;
+}
+const STCLASS = { 'needs-your-yes':'wait', 'needs-your-answer':'wait', 'being-made':'made', 'ready-to-try':'ready', stopped:'stop', 'being-read':'made', sending:'' };
+function turnHTML(r){
+  const st = standingOf(r);
+  let h = `<div class="you"><div class="meta"><span class="st ${STCLASS[st] || ''}"><i></i>${esc(STANDING[st])}</span><span class="about">about ${esc(vn(r.about))}</span><span>·</span><span>${esc(whenText(r.at))}</span></div>`
+        + `<div class="bubble">${esc(r.words)}</div></div>`;
+  const parts = replyParts(r);
+  if (parts) h += `<div class="reply"><div class="av" aria-hidden="true"><i></i></div><div class="rbody"><div class="who">Unfold</div>${parts}</div></div>`;
+  return h;
+}
+function replyParts(r){
+  let h = '';
+  if (r.standing === 'being-read') h += `<div class="reading">${STANDING['being-read']}</div><div class="skel" style="width:88%"></div><div class="skel" style="width:60%"></div>`;
+  if (r.reading){
+    h += `<p class="said"><span class="k">${W.tookThisToMean}</span> ${esc(r.reading.text)}</p>`;
+    const s = r.reading.said;
+    if (s === 'right') h += `<p class="pg">${ICON.check.replace('<svg','<svg style="vertical-align:-2px;color:var(--accent)"')} ${W.youSaidRight}</p>`;
+    else if (s && s.meant) h += `<p class="pg">${W.youMeant}</p><p class="mine">${esc(s.meant)}</p>`;
+    else if (s === 'not-yet') h += `<div class="row"><button type="button" class="btn sm" data-act="right" data-id="${r.id}">${ICON.check}<span>${W.thatIsRight}</span></button><button type="button" class="btn sm ghost" data-act="wrong" data-id="${r.id}">${W.notWhatIMeant}</button></div>`;
+    else if (s === 'sending') h += `<p class="pg">Your answer is being sent.</p>`;
+  }
+  if (r.behind) h += `<p class="pg">${W.waitingBehind}</p>`;
+  const step = r.step;
+  if (step){
+    if (step.kind === 'forecast') h += forecastHTML(r, step);
+    if (step.kind === 'working') h += workingHTML(r, step);
+    if (step.kind === 'version') h += versionHTML(r, step);
+    if (step.kind === 'stop') h += stopHTML(r, step);
+    if (step.kind === 'unsupported') h += `<p class="said">${W.unsupported}</p>`;
+  }
+  if (r.charges !== undefined && !(step && step.kind === 'stop')){
+    h += `<p class="pg">${r.charges === 0 ? W.nothingCharged : r.standing === 'being-made' ? `So far this change has cost ${credits(r.charges)}.` : `This change has cost ${credits(r.charges)} so far, in 1 try.`}</p>`;
+  }
+  return h;
+}
+function moreHTML(label, lines, monoLines){
+  if (!lines.length && !(monoLines||[]).length) return '';
+  return `<details class="more"><summary>${ICON.chev}${label}</summary><div class="inner">${lines.map((l) => `<p>${esc(l)}</p>`).join('')}${(monoLines||[]).map((l) => `<p class="mono">${esc(l)}</p>`).join('')}</div></details>`;
+}
+function forecastHTML(r, step){
+  const f = step.f;
+  const amount = credits(f.hi);
+  let h = `<div class="card ${step.open ? 'ask' : ''}" id="fc-${r.id}">`;
+  h += `<h4>${step.open ? ICON.alert.replace('<svg','<svg style="color:var(--warn)"') : ''}${step.open ? 'Your yes is needed' : 'Forecast'}</h4>`;
+  if (f.value) h += `<div class="vchange"><span class="lbl">${esc(f.value.what)}</span><span class="old">${esc(f.value.from)}</span><span aria-hidden="true">→</span><span class="sr">to</span><span class="new">${esc(f.value.to)}</span></div>`;
+  else if (f.changes.length) h += `<p class="said"><span class="k">${W.changes}</span> ${esc(f.changes.join('; '))}</p>`;
+  if (f.fromWords) h += `<p class="pg">${esc(W.workedOutFrom.replace('{words}', f.fromWords))}</p>`;
+  if (step.open){
+    h += `<p class="said">${esc(f.why)}</p>`;
+    h += `<div class="facts" aria-label="${W.costAndTime}"><div><span class="fl">Cost</span><span class="fv">${esc(costText(f.lo, f.hi))}</span></div><div><span class="fl">Time</span><span class="fv">${esc(durationText(f.tlo, f.thi))}</span></div></div>`;
+    if (step.changing){
+      h += `<div class="minibox"><textarea id="chg-${r.id}" placeholder="${W.changeItPlaceholder}" aria-label="${W.changeItPlaceholder}"></textarea><div class="row" style="margin:0"><button type="button" class="btn sm pri" data-act="send-change" data-id="${r.id}">${W.sendChange}</button><button type="button" class="btn sm ghost" data-act="cancel-change" data-id="${r.id}">Cancel</button></div></div>`;
+    } else {
+      const paused = S.stop && !S.stop.seen;
+      h += `<div class="decide"><button type="button" class="btn pri go" data-act="go" data-id="${r.id}" ${paused ? 'disabled' : ''}>${esc(W.goAheadUpTo.replace('{amount}', amount))}</button>`;
+      if (step.decided !== 'not-now') h += `<button type="button" class="btn" data-act="notnow" data-id="${r.id}">${W.notNowButton}</button>`;
+      h += `<button type="button" class="btn ghost" data-act="changeit" data-id="${r.id}">${W.changeItButton}</button></div>`;
+      if (paused) h += `<p class="reason">${W.pausedGoAhead}</p>`;
+    }
+    if (step.decided === 'not-now') h += `<p class="pg">${W.decidedNotNow}</p>`;
+    if (f.stays.length) h += `<p class="cap">${W.stays} ${esc(f.stays.join('; '))}</p>`;
+  } else {
+    if (step.decided === 'go') h += `<p class="pg">${esc(W.decidedGoAhead.replace('{amount}', amount))}</p>`;
+    if (step.decided && step.decided.change) h += `<p class="pg">${esc(W.decidedChangeIt.replace('{words}', step.decided.change))}</p>`;
+  }
+  h += moreHTML('More', [...(f.value ? [`${W.changes} ${f.changes.join('; ')}`] : []), ...f.more, f.pictures === 0 ? W.noNewPictures : `New pictures: ${f.pictures}`]);
+  h += moreHTML('Details', [], f.details);
+  return h + `</div>`;
+}
+function workingHTML(r, step){
+  const t = Math.max(0, Math.floor((Date.now() - step.since) / 1000));
+  return `<div class="card"><h4>${esc(step.phase === 'version' ? W.attemptWaitingForVersion : W.attemptWorking)}</h4>`
+    + `<div class="prog" role="progressbar" aria-label="Being made" aria-valuetext="${esc(STANDING['being-made'])}"></div>`
+    + `<div class="workline"><span>${step.f ? esc('Forecast: ' + durationText(step.f.tlo, step.f.thi)) : ''}</span><span class="mono" data-timer="${step.since}">${Math.floor(t/60)}:${String(t%60).padStart(2,'0')}</span></div>`
+    + `<p class="pg">${esc(W.decidedGoAhead.replace('{amount}', credits(step.upTo)))}</p></div>`;
+}
+function versionHTML(r, step){
+  const v = S.versions.find((x) => x.n === step.v);
+  let h = `<div class="card ver-card"><h4>${ICON.ver.replace('<svg','<svg style="color:var(--accent)"')}${esc(W.madeFrom.replace('{version}', vn(v.n)).replace('{before}', vn(v.from)))}</h4>`;
+  h += `<ul class="list"><li><span class="lk">Changed</span><span>${esc(v.changed.slice(0,3).join('; '))}</span></li>`;
+  if (v.faults.length) h += `<li><span class="lk">Before you try</span><span>${esc(v.faults.join('; '))}</span></li>`;
+  if (v.notChecked.length) h += `<li><span class="lk">Not checked</span><span>${esc(v.notChecked.join('; '))}</span></li>`;
+  h += `</ul><div class="row">`;
+  if (v.n === S.playing) h += `<span class="st ready"><i></i>${esc(W.playingVersion.replace('{version}', vn(v.n)))}</span>`;
+  else h += `<button type="button" class="btn sm pri" data-act="play" data-v="${v.n}">${ICON.play}<span>${esc((v.n > S.playing ? W.playVersion : W.goBackTo).replace('{version}', vn(v.n)))}</span></button><button type="button" class="btn sm ghost" data-act="view" data-v="${v.n}">Look first</button>`;
+  h += `</div>`;
+  h += moreHTML('More', [...(v.changed.length > 3 ? [`${W.changed} ${v.changed.join('; ')}`] : []), ...(v.checks || []), ...(r.charges === undefined ? [`${W.cost} ${credits(v.cost)}`] : [])]);
+  h += moreHTML('Details', [], v.details || []);
+  return h + `</div>`;
+}
+function stopHTML(r, step){
+  const s = step.s;
+  let h = `<div class="card stopc"><h4>${ICON.alert.replace('<svg','<svg style="color:var(--back)"')}${esc(s.happened)}</h4>`;
+  h += `<p class="said">${esc((s.over > 0 ? W.chargeAgainstAllowed : W.chargeWithinAllowed).replace('{allowed}', credits(s.allowed)).replace('{actual}', credits(s.actual)).replace('{over}', credits(s.over)))}</p>`;
+  h += `<p class="pg">${esc(s.kept)}</p>`;
+  if (!s.seen) h += `<div class="row"><button type="button" class="btn sm pri" data-act="seen" data-id="${r.id}">${W.acknowledgeButton}</button></div><p class="cap">Look at this charge before you give a fresh go-ahead.</p>`;
+  h += `<div class="row"><button type="button" class="btn sm" data-act="checkagain" data-id="${r.id}" ${s.checking ? 'disabled' : ''}>${s.checking ? W.checking : W.checkAgain}</button></div><p class="cap">This asks the paid service once more what this try cost.</p>`;
+  h += moreHTML('Details', [], [`Try 1: allowed up to ${credits(s.allowed)}, cost ${credits(s.actual)}.`]);
+  return h + `</div>`;
+}
+
+function paintThread(changedId){
+  const th = $('thread');
+  const keepFocus = document.activeElement && th.contains(document.activeElement) ? document.activeElement : null;
+  const focusKey = keepFocus ? `${keepFocus.dataset.act || ''}|${keepFocus.dataset.id || keepFocus.dataset.v || ''}` : null;
+  const openDetails = new Set([...th.querySelectorAll('details[open]')].map((d) => d.closest('.turn').id + '|' + d.querySelector('summary').textContent));
+  const atBottom = th.scrollHeight - th.scrollTop - th.clientHeight < 60;
+  th.textContent = '';
+  if (!S.remarks.length){ th.innerHTML = `<div class="empty">${W.nothingYet}</div>`; return; }
+  let day = '';
+  S.remarks.forEach((r) => {
+    const d = whenText(r.at).split(' ')[0];
+    const label = d === 'today' ? 'Today' : d === 'yesterday' ? 'Yesterday' : whenText(r.at).split(' ').slice(0,2).join(' ');
+    if (label !== day){ day = label; const sep = document.createElement('div'); sep.className = 'daysep'; sep.textContent = label; th.append(sep); }
+    const a = document.createElement('article'); a.className = 'turn' + (r.enter ? ' enter' : ''); a.id = 'turn-' + r.id; a.tabIndex = -1;
+    a.setAttribute('aria-label', `Your remark: ${r.words}`);
+    r.enter = false;
+    a.innerHTML = turnHTML(r);
+    th.append(a);
+  });
+  th.querySelectorAll('details').forEach((d) => { if (openDetails.has(d.closest('.turn').id + '|' + d.querySelector('summary').textContent)) d.open = true; });
+  if (focusKey){
+    const [act, id] = focusKey.split('|');
+    const next = th.querySelector(`[data-act="${act}"][data-id="${id}"], [data-act="${act}"][data-v="${id}"]`) || (id && $('turn-' + id));
+    if (next) next.focus({ preventScroll:true });
+  }
+  if (changedId === 'bottom' || atBottom){ th.style.scrollBehavior = 'auto'; th.scrollTop = th.scrollHeight; th.style.scrollBehavior = ''; }
+  $('count').textContent = `${S.remarks.length} remarks`;
+  paintNeeds();
+}
+
+/* ================= this needs you ================= */
+function needsItem(){
+  if (S.stop && !S.stop.seen) return { text: W.pausedStrip, id: S.stop.remarkId };
+  const waiting = S.remarks.filter((r) => r.step && r.step.kind === 'forecast' && r.step.open);
+  if (waiting.length) return { text: waiting.length > 1 ? W.answersWaitedFor.replace('{count}', waiting.length) : W.forecastNeeds, id: waiting[0].id };
+  return null;
+}
+function paintNeeds(){
+  const n = needsItem(), el = $('needs');
+  if (!n){ el.hidden = true; return; }
+  const r = R(n.id);
+  el.hidden = false; el.dataset.id = n.id;
+  $('needs-text').textContent = n.text;
+  $('needs-about').textContent = `“${r.words}”`;
+}
+$('needs').addEventListener('click', () => {
+  const id = $('needs').dataset.id, turn = $('turn-' + id); if (!turn) return;
+  const t = turn.querySelector('.card.ask, .card.stopc') || turn;
+  t.scrollIntoView({ behavior:'smooth', block:'center' });
+  t.classList.remove('flash'); void t.offsetWidth; t.classList.add('flash');
+  const b = t.querySelector('.card .btn.pri:not(:disabled)') || t; setTimeout(() => b.focus({ preventScroll:true }), 350);
+});
+
+/* ================= Say ================= */
+const say = $('say');
+function bytes(s){ return new TextEncoder().encode(s).length; }
+function paintSay(){
+  const c = S.draft.correcting, comp = $('composer');
+  comp.classList.toggle('correcting', !!c);
+  const why = $('say-why');
+  let reason = null;
+  if (c){
+    $('say-label').textContent = W.correctionFor;
+    $('say-quote').textContent = `“${R(c).words}”`;
+    say.placeholder = W.correctionPlaceholder;
+  } else {
+    const about = S.switching !== null ? S.switching : S.playing;
+    $('say-label').textContent = `About ${vn(about)}`;
+    $('say-quote').textContent = '';
+    say.placeholder = W.sayPlaceholder;
+    if (S.switching !== null) reason = W.openingVersion.replace('{version}', vn(S.switching));
+  }
+  const b = bytes(say.value);
+  if (b > LIMIT_BYTES) reason = W.tooLong.replace('{amount}', howMuchTooLong(b, LIMIT_BYTES));
+  why.hidden = !reason; why.textContent = reason || '';
+  $('say-cancel').hidden = !c;
+  $('send').disabled = !!reason || say.value.trim() === '';
+}
+function autosize(){ say.style.height = 'auto'; say.style.height = Math.min(180, Math.max(58, say.scrollHeight)) + 'px'; }
+say.addEventListener('input', () => { autosize(); paintSay(); });
+say.addEventListener('keydown', (e) => {
+  if (e.key === 'Enter' && (e.metaKey || e.ctrlKey)){ e.preventDefault(); if (!$('send').disabled) send(); }
+  if (e.key === 'Escape' && S.draft.correcting){ cancelCorrection(); }
+});
+$('send').addEventListener('click', send);
+$('say-cancel').addEventListener('click', cancelCorrection);
+function cancelCorrection(){ S.draft.correcting = null; say.value = ''; autosize(); paintSay(); say.focus(); }
+
+function send(){
+  const words = say.value.trim(); if (!words) return;
+  if (S.draft.correcting){
+    const r = R(S.draft.correcting);
+    r.reading.said = 'sending'; S.draft.correcting = null; say.value = ''; autosize(); paintSay(); paintThread();
+    later(700, () => {
+      r.reading.said = { meant: words };
+      // a scripted remark whose forecast is already out: it is worked out again from his words
+      if (r.script && r.step && r.step.kind === 'forecast' && r.step.open){ r.step.f = makeForecast(r, words); r.step.f.fromWords = words; }
+      paintThread();
+    });
+    return;
+  }
+  const r = { id:'n' + (++seq), words, about:S.playing, at:new Date(), standing:'sending', reading:null, step:null, enter:true, script:true };
+  S.remarks.push(r); say.value = ''; autosize(); paintSay(); paintThread('bottom');
+  later(600, () => { r.standing = 'received'; if (S.attempt) r.behind = true; paintThread(); });
+  later(1500, () => { r.standing = 'being-read'; paintThread(); });
+  later(3300, () => {
+    r.standing = 'received';
+    r.reading = { text: readingOf(words), said:'not-yet' };
+    paintThread();
+  });
+  later(5200, () => {
+    if (/\bonline\b|\bmultiplayer\b/i.test(words)){ r.standing = 'unsupported'; r.step = { kind:'unsupported' }; r.charges = 0; paintThread(); return; }
+    r.standing = 'needs-your-yes'; r.step = { kind:'forecast', open:true, f: makeForecast(r, r.reading.said && r.reading.said.meant ? r.reading.said.meant : words) };
+    paintThread();
+  });
+}
+function readingOf(words){
+  let s = words.replace(/\s+/g,' ').trim();
+  s = s.charAt(0).toLowerCase() + s.slice(1);
+  return /[.!?]$/.test(s) ? s : s + '.';
+}
+function makeForecast(r, basis){
+  const big = /district|whole|bigger|more cards/i.test(basis);
+  return { id:'f-' + r.id, value:null, why:'Changing the game needs your go-ahead.', changes:[readingOf(basis).replace(/\.$/,'')], stays:['all 40 pictures','the rules'],
+    lo: big ? 400 : 200, hi: big ? 600 : 400, tlo:20, thi:60, pictures:0, allowance:500, more:[], details:['Path: small-change','Pictures to make: 0','Allowance left: 5 credits'] };
+}
+const timers = [];
+function later(ms, fn){ timers.push(setTimeout(fn, ms)); }
+
+/* ================= answers on cards ================= */
+$('thread').addEventListener('click', (e) => {
+  const b = e.target.closest('button[data-act]'); if (!b || b.disabled) return;
+  const r = b.dataset.id ? R(b.dataset.id) : null;
+  switch (b.dataset.act){
+    case 'right': r.reading.said = 'sending'; paintThread(); later(600, () => { r.reading.said = 'right'; paintThread(); }); break;
+    case 'wrong':
+      S.draft.correcting = r.id; say.value = ''; autosize(); paintSay(); say.focus(); break;
+    case 'go': goAhead(r); break;
+    case 'notnow': r.step.decided = 'not-now'; paintThread(); break;
+    case 'changeit': r.step.changing = true; paintThread(); setTimeout(() => { const t = $('chg-' + r.id); if (t) t.focus(); }, 0); break;
+    case 'cancel-change': r.step.changing = false; paintThread(); break;
+    case 'send-change': {
+      const t = $('chg-' + r.id), words = t ? t.value.trim() : ''; if (!words) { t && t.focus(); return; }
+      r.step.changing = false; r.step.open = false; r.step.decided = { change: words }; r.standing = 'received'; paintThread();
+      later(1800, () => { const f = makeForecast(r, words); f.fromWords = words; r.step = { kind:'forecast', open:true, f }; r.standing = 'needs-your-yes'; paintThread(); });
+      break;
+    }
+    case 'play': switchTo(Number(b.dataset.v)); break;
+    case 'view': S.viewing = Number(b.dataset.v); paintStage(); break;
+    case 'seen': S.stop.seen = true; r.step.s.seen = true; paintThread(); break;
+    case 'checkagain':
+      r.step.s.checking = true; paintThread();
+      later(1400, () => {
+        // the paid service answers: the try is settled, the card moves on (tests/paid-writer.test.ts)
+        S.money.held -= r.step.s.allowed; S.money.spent += r.step.s.actual; r.booked = r.step.s.actual; S.stop = null; paintMoney();
+        const upTo = r.step.s.allowed;
+        r.charges = r.step.s.actual; r.standing = 'being-made';
+        r.step = { kind:'working', phase:'version', since:Date.now(), upTo };
+        paintThread();
+        later(2200, () => finishVersion(r, r.charges));
+      });
+      break;
+  }
+});
+function goAhead(r){
+  const f = r.step.f;
+  r.step.open = false; r.step.decided = 'go'; r.standing = 'being-made';
+  S.money.held += f.hi; paintMoney();
+  S.attempt = r.id;
+  r.step = { kind:'working', phase:'working', since:Date.now(), upTo:f.hi, f };
+  paintThread();
+  if (/district|whole|bigger/i.test(r.words)){
+    // a try that cost more than he allowed: paid work stops and waits for him
+    later(4200, () => {
+      r.standing = 'stopped';
+      r.step = { kind:'stop', s:{ happened:'This try cost more than the most you allowed.', kept:'Your game is unchanged. This try was charged.', allowed:f.hi, actual:f.hi + 40, over:40, seen:false } };
+      S.stop = { remarkId:r.id, seen:false }; S.attempt = null;
+      paintThread();
+    });
+    return;
+  }
+  later(4200, () => { r.step.phase = 'version'; r.charges = 180; r.booked = 180; S.money.spent += 180; paintMoney(); paintThread(); });
+  later(6800, () => finishVersion(r, 260));
+}
+function finishVersion(r, cost){
+  const before = r.about, n = Math.max(...S.versions.map((v) => v.n)) + 1;
+  S.money.held = Math.max(300, S.money.held - (r.step.upTo || 0)); S.money.spent += cost - (r.booked || 0); r.booked = cost;
+  r.charges = cost;
+  S.versions.push({ n, from:before, remark:r.id, fresh:true, enter:true, changed:[readingOf(r.reading && r.reading.said && r.reading.said.meant ? r.reading.said.meant : r.words).replace(/\.$/,'')], faults:[], notChecked:['a whole fight at full speed'], cost,
+    checks:['Checked by a program: The game opens without errors (Fine)'], details:['State: safe-to-show'] });
+  r.standing = 'ready-to-try'; r.step = { kind:'version', v:n };
+  S.attempt = null; S.remarks.forEach((x) => { x.behind = false; });
+  paintMoney(); paintThread(); paintStage();
+}
+// the elapsed time on work under way
+setInterval(() => {
+  document.querySelectorAll('[data-timer]').forEach((el) => {
+    const t = Math.max(0, Math.floor((Date.now() - Number(el.dataset.timer)) / 1000));
+    el.textContent = `${Math.floor(t/60)}:${String(t%60).padStart(2,'0')}`;
+  });
+}, 1000);
+
+/* ================= About this game ================= */
+function openAbout(){
+  const root = $('about-root');
+  const left = S.money.limit - S.money.spent - S.money.held;
+  root.innerHTML = `<div class="scrim" data-close></div>
+  <section class="drawer" id="about" role="dialog" aria-modal="true" aria-labelledby="about-h">
+    <header><h2 id="about-h">About this game</h2><button type="button" class="btn ghost sm" data-close aria-label="Close">${ICON.x}</button></header>
+    <div class="dbody">
+      <div class="dsec"><h3>${W.whereItStands.replace(':','')}</h3><p>A first private game</p></div>
+      <div class="dsec"><h3>${W.thisIsTheGame}</h3>
+        <p>A two-player card duel at a night market: each round lasts a minute, and the best hand of three rounds wins.</p>
+        <p class="m">${esc(W.youPlayedBefore.replace('{version}', vn(9)))} ${W.notAgreedYet}</p>
+        <details class="more"><summary>${ICON.chev}More</summary><div class="inner"><p>A two-player card duel set at a night market. Each player has a deck of 20 cards. A round lasts about a minute; three rounds make a match. Rerolling a hand costs one coin. Forty pictures, one for each card.</p></div></details>
+        <div class="row"><button class="btn sm" type="button" disabled title="Not on this page yet">${W.yesMakeTheRest}</button><button class="btn sm" type="button" disabled title="Not on this page yet">${W.changeSomething}</button><button class="btn sm ghost" type="button" disabled title="Not on this page yet">${W.stopHere}</button></div>
+      </div>
+      <div class="dsec"><h3>Credits</h3>
+        <p>Spent <span class="mono">${fixed(S.money.spent)}</span>${S.money.held > 0 ? ` · Held for work under way <span class="mono">${fixed(S.money.held)}</span>` : ''} · Left <span class="mono">${fixed(left)}</span> credits</p>
+        <p class="m">1 credit = 1 US dollar</p></div>
+      <div class="dsec"><h3>${W.howToGetIt.replace(':','')}</h3><p><b>${esc(W.readyToKeep.replace('{version}', vn(12)))}</b></p>
+        <p class="m">${W.triedBy} ${esc(S.versions.find((v) => v.n === 12).tried)}</p>
+        <div class="row"><button class="btn sm" type="button" disabled title="Not on this page yet">${W.getACopy}</button><button class="btn sm" type="button" disabled title="Not on this page yet">${esc(W.acceptAndStop.replace('{version}', vn(12)))}</button><button class="btn sm ghost" type="button" disabled title="Not on this page yet">${W.notYet}</button></div></div>
+    </div>
+  </section>`;
+  const close = () => { root.textContent = ''; $('proj').setAttribute('aria-expanded','false'); $('proj').focus(); document.removeEventListener('keydown', onKey); };
+  const onKey = (e) => { if (e.key === 'Escape') close(); };
+  root.querySelectorAll('[data-close]').forEach((el) => el.addEventListener('click', close));
+  document.addEventListener('keydown', onKey);
+  $('proj').setAttribute('aria-expanded','true');
+  root.querySelector('.drawer button').focus();
+}
+$('proj').addEventListener('click', openAbout);
+
+/* ================= start ================= */
+paintMoney(); paintStage(); paintSay(); paintThread('bottom');
+setTimeout(() => { S.opened = true; paintStage(); }, 900);
+
+})();
+</script>
 </body>
 </html>
