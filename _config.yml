@@ -41,6 +41,10 @@ defaults:
       path: "capture"
     values:
       sitemap: false
+  - scope:
+      path: "demo1"
+    values:
+      sitemap: false
 plugins:
   - jekyll-feed
   - jekyll-sitemap
