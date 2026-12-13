@@ -24,7 +24,7 @@ EXPECTED = {'/', '/projects/', '/blog/', '/cv/', '/404.html', '/personal-ai-assi
 COMPATIBILITY = {'/blog/2025/A2life/', '/blog/2025/test/'}
 EXPECTED |= COMPATIBILITY
 # Private static pages: copied as-is, noindex, not in the sitemap, not checked as site pages.
-PRIVATE = {'/studio/', '/capture/', '/studio/pipeline/', '/demo1/'}
+PRIVATE = {'/studio/', '/capture/', '/studio/pipeline/', '/demo1/', '/Intern/'}
 # The demo page under /studio/pipeline/ ships its own stylesheet, script and icon beside it.
 PRIVATE_FILE_DIRS = {('studio', 'pipeline')}
 # The game demo under /demo1/ is a built game: its script, pictures and build notes sit beside its page.
