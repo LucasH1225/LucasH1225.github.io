@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-tJFIqZZ+ihGsasvWJvdNJSn6rw9BF2ZKszHdqqI34SM=' 'sha256-Nb3jlwUU0NyvdUIXaFYlKL7tZ3qdFIbEnfL9CDA2g7E=' 'strict-dynamic'; style-src 'unsafe-inline'; connect-src https://api.github.com; img-src blob:; font-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-mbdRZ3ZJelxRIX/T8HvxUKaakgogx5eixdjEmfryw7I=' 'sha256-Nb3jlwUU0NyvdUIXaFYlKL7tZ3qdFIbEnfL9CDA2g7E=' 'strict-dynamic'; style-src 'unsafe-inline'; connect-src https://api.github.com; img-src blob:; font-src 'none'; base-uri 'none'; form-action 'none'">
 <title>Studio</title>
 <style>
 :root {
@@ -24,7 +24,7 @@
 html, body { margin: 0; padding: 0; }
 body { background: var(--bg); color: var(--text); font: 15px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", sans-serif; }
 header { position: sticky; top: 0; z-index: 5; background: var(--panel); border-bottom: 1px solid var(--line); }
-.bar { max-width: 960px; margin: 0 auto; padding: 8px 16px; display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.bar { max-width: 1280px; margin: 0 auto; padding: 8px 16px; display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
 .bar h1 { font-size: 16px; margin: 0; font-weight: 600; }
 .state { font-size: 13px; color: var(--muted); margin-left: auto; display: flex; flex-wrap: wrap; gap: 4px 10px; align-items: center; }
 .dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: var(--muted); margin-right: 4px; vertical-align: middle; }
@@ -32,10 +32,10 @@ header { position: sticky; top: 0; z-index: 5; background: var(--panel); border-
 .dot.idle { background: var(--ok); }
 .dot.err { background: var(--bad); }
 @keyframes pulse { 50% { opacity: .3; } }
-nav { display: flex; gap: 4px; max-width: 960px; margin: 0 auto; padding: 0 16px; }
+nav { display: flex; gap: 4px; max-width: 1280px; margin: 0 auto; padding: 0 16px; }
 nav button { background: none; border: 0; border-bottom: 2px solid transparent; color: var(--muted); padding: 6px 10px; font: inherit; cursor: pointer; }
 nav button[aria-selected="true"] { color: var(--text); border-bottom-color: var(--accent); }
-main { max-width: 960px; margin: 0 auto; padding: 12px 16px 16px; }
+main { max-width: 1280px; margin: 0 auto; padding: 12px 16px 16px; }
 section[hidden] { display: none; }
 main { min-width: 0; }
 .msg, .card, .md { min-width: 0; max-width: 100%; }
@@ -59,12 +59,12 @@ body { overflow-x: hidden; }
 .md th, .md td { border: 1px solid var(--line); padding: 4px 8px; text-align: left; vertical-align: top; }
 a { color: var(--accent); }
 .composer { position: fixed; bottom: 0; left: 0; right: 0; background: var(--panel); border-top: 1px solid var(--line); z-index: 5; }
-.composer .in { max-width: 960px; margin: 0 auto; padding: 8px 16px; display: flex; gap: 8px; align-items: flex-end; }
+.composer .in { max-width: 1280px; margin: 0 auto; padding: 8px 16px; display: flex; gap: 8px; align-items: flex-end; }
 .composer textarea { flex: 1; min-height: 44px; max-height: 40vh; resize: vertical; padding: 8px; border-radius: 8px; border: 1px solid var(--line); background: var(--bg); color: var(--text); font: inherit; }
 .composer button { padding: 10px 16px; border-radius: 8px; border: 0; background: var(--accent); color: #fff; font: inherit; font-weight: 600; cursor: pointer; }
 @media (prefers-color-scheme: dark) { .composer button { color: #10131a; } }
 .composer button:disabled { opacity: .5; cursor: default; }
-.sendinfo { max-width: 960px; margin: 0 auto; padding: 0 16px 6px; font-size: 12px; color: var(--muted); min-height: 18px; }
+.sendinfo { max-width: 1280px; margin: 0 auto; padding: 0 16px 6px; font-size: 12px; color: var(--muted); min-height: 18px; }
 .sendinfo.err { color: var(--bad); }
 .card { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; margin: 10px 0; overflow-wrap: anywhere; }
 .card h3 { margin: 0 0 4px; font-size: 15px; }
@@ -78,10 +78,10 @@ details summary { cursor: pointer; color: var(--accent); font-size: 13px; margin
 .row:last-child { border-bottom: 0; }
 .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 10px; }
 .big { font-size: 20px; font-weight: 600; }
-.click { margin: 8px max(16px, calc((100% - 928px) / 2)) 8px; padding: 8px 12px; border: 1px solid var(--warn); border-radius: 8px; background: var(--panel); color: var(--text); }
+.click { margin: 8px max(16px, calc((100% - 1248px) / 2)) 8px; padding: 8px 12px; border: 1px solid var(--warn); border-radius: 8px; background: var(--panel); color: var(--text); }
 .click b { color: var(--warn); }
 .click pre { max-height: 30vh; overflow: auto; margin: 6px 0 0; white-space: pre-wrap; overflow-wrap: anywhere; font: 13px/1.4 ui-monospace, Menlo, monospace; color: var(--muted); }
-.chanbar { display: flex; flex-wrap: wrap; gap: 6px; max-width: 960px; margin: 0 auto; padding: 6px 16px 8px; }
+.chanbar { display: flex; flex-wrap: wrap; gap: 6px; max-width: 1280px; margin: 0 auto; padding: 6px 16px 8px; }
 .chanbar[hidden] { display: none; }
 .chanbtn { flex: 0 0 auto; min-height: 42px; display: flex; align-items: center; gap: 6px; padding: 6px 14px; border-radius: 21px; border: 1px solid var(--line); background: var(--bg); color: var(--text); font: inherit; font-size: 14px; cursor: pointer; max-width: 82vw; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; touch-action: manipulation; }
 .chanbtn[aria-pressed="true"] { border-color: var(--accent); background: var(--owner); font-weight: 600; }
@@ -131,7 +131,7 @@ nav button { white-space: nowrap; flex: 0 0 auto; }
 .gamestage { width: min(100vw, calc((100vh - 52px) * 16 / 9)); width: min(100vw, calc((100dvh - 52px) * 16 / 9)); aspect-ratio: 16 / 9; background: #000; }
 .gamestage iframe { display: block; width: 100%; height: 100%; border: 0; }
 .gamenote { color: #ccc; padding: 0 12px 6px; min-height: 0; }
-.healthline { margin: 6px max(16px, calc((100% - 928px) / 2)); padding: 6px 12px; border-radius: 8px; border: 1px solid var(--warn); color: var(--warn); background: var(--panel); font-size: 14px; }
+.healthline { margin: 6px max(16px, calc((100% - 1248px) / 2)); padding: 6px 12px; border-radius: 8px; border: 1px solid var(--warn); color: var(--warn); background: var(--panel); font-size: 14px; }
 .healthline[hidden] { display: none; }
 .ownpics { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
 .ownpics img { width: 72px; height: 72px; object-fit: cover; border-radius: 6px; border: 1px solid var(--owner-line); }
@@ -142,14 +142,14 @@ nav button { white-space: nowrap; flex: 0 0 auto; }
 .login button, .linkbtn { margin-top: 10px; padding: 10px 16px; border-radius: 8px; border: 0; background: var(--accent); color: #fff; font: inherit; font-weight: 600; cursor: pointer; }
 @media (prefers-color-scheme: dark) { .login button { color: #10131a; } }
 .linkbtn { background: none; color: var(--muted); border: 1px solid var(--line); padding: 2px 8px; margin: 0; font-size: 12px; font-weight: 400; }
-.alert { margin: 8px max(16px, calc((100% - 928px) / 2)) 8px; padding: 8px 12px; border-radius: 8px; border: 1px solid var(--bad); color: var(--bad); background: var(--panel); font-size: 14px; }
-.sends { max-width: 960px; margin: 0 auto; padding: 0 16px 6px; font-size: 12px; color: var(--muted); }
+.alert { margin: 8px max(16px, calc((100% - 1248px) / 2)) 8px; padding: 8px 12px; border-radius: 8px; border: 1px solid var(--bad); color: var(--bad); background: var(--panel); font-size: 14px; }
+.sends { max-width: 1280px; margin: 0 auto; padding: 0 16px 6px; font-size: 12px; color: var(--muted); }
 .sends .ok { color: var(--ok); } .sends .bad { color: var(--bad); } .sends .warn { color: var(--warn); }
 .sends { max-height: 38vh; overflow-y: auto; }
 .sendrec { padding: 3px 0; }
 .sendtext { margin: 4px 0; padding: 6px 8px; border-radius: 6px; background: var(--owner); border: 1px solid var(--owner-line); color: var(--text); white-space: pre-wrap; overflow-wrap: anywhere; max-height: 7.5em; overflow-y: auto; font-size: 13px; }
 .sendbtns button { margin: 2px 6px 2px 0; padding: 4px 10px; border-radius: 6px; border: 1px solid var(--line); background: var(--bg); color: var(--text); font: inherit; font-size: 13px; cursor: pointer; min-height: 32px; }
-.thumbs { max-width: 960px; margin: 0 auto; padding: 8px 16px 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.thumbs { max-width: 1280px; margin: 0 auto; padding: 8px 16px 0; display: flex; flex-wrap: wrap; gap: 8px; }
 .thumbs[hidden] { display: none; }
 .thumb { position: relative; width: 64px; height: 64px; border-radius: 6px; overflow: hidden; border: 1px solid var(--line); background: var(--code); font-size: 11px; color: var(--muted); display: flex; align-items: center; justify-content: center; text-align: center; }
 .thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
@@ -429,7 +429,7 @@ function renderClick(c) {
 
 // ---------- chats (channels): the Claude designer chat first, then Codex chats ----------
 const CHAN_KEY = "studio-remote-channel";
-let curChan = "claude", chanList = [], lastD = null, codexSig = "";
+let curChan = "claude", chanList = [], lastD = null, codexSig = "", chanOpen = false;
 try { curChan = localStorage.getItem(CHAN_KEY) || "claude"; } catch (e) {}
 function chanById(id) { return chanList.find(c => c.id === id) || null; }
 function dotFor(st) {
@@ -442,7 +442,15 @@ function syncChanBar() {
   const bar = document.getElementById("chanbar");
   const nav = document.querySelector("nav");
   const tab = document.querySelector('nav button[aria-selected="true"]');
-  bar.hidden = !(bar.dataset.multi && !nav.hidden && (!tab || tab.dataset.tab === "chat"));
+  bar.hidden = !(chanOpen && bar.dataset.multi && !nav.hidden && (!tab || tab.dataset.tab === "chat"));
+  // the Chat tab names the chat in use; tapping it again opens or closes the list of chats
+  const ct = document.querySelector('nav button[data-tab="chat"]');
+  if (ct) {
+    const c = chanById(curChan);
+    const label = bar.dataset.multi ? "Chat: " + (c ? c.name : "") + (bar.hidden ? " \u25BE" : " \u25B4") : "Chat";
+    if (ct.textContent !== label) ct.textContent = label;
+    ct.setAttribute("aria-expanded", bar.hidden ? "false" : "true");
+  }
 }
 function renderChanBar(chs) {
   chanList = chs || [];
@@ -463,8 +471,11 @@ function renderChanBar(chs) {
   const on = bar.querySelector('.chanbtn[aria-pressed="true"]');
   if (on && on.scrollIntoView && bar.scrollWidth > bar.clientWidth) on.scrollIntoView({ block: "nearest", inline: "nearest" });
 }
+function tabTapped(b, wasSelected) {
+  chanOpen = b.dataset.tab === "chat" && wasSelected ? !chanOpen : false;
+}
 function selectChan(id) {
-  curChan = id;
+  curChan = id; chanOpen = false;
   try { localStorage.setItem(CHAN_KEY, id); } catch (e) {}
   codexSig = "";
   renderChanBar(chanList);
@@ -1164,7 +1175,7 @@ function renderSends() {
     if (d && d.result && d.result !== r.result && !r.error) { r.result = d.result; changed = true; }
   }
   if (changed) saveSends();
-  const vis = sends.filter((r, i) => !r.hidden && (i >= sends.length - 3 || !sendState(r).done));
+  const vis = sends.filter((r, i) => !r.hidden && (i >= sends.length - 1 || !sendState(r).done));
   let h = "";
   for (const r of vis.slice(-8)) {
     const st = sendState(r);
@@ -1420,6 +1431,7 @@ window.addEventListener("dragover", e => e.preventDefault());
 window.addEventListener("drop", e => { if (!$("composer").contains(e.target)) e.preventDefault(); });
 for (const b of document.querySelectorAll("nav button")) {
   b.onclick = () => {
+    tabTapped(b, b.getAttribute("aria-selected") === "true");
     for (const x of document.querySelectorAll("nav button")) x.setAttribute("aria-selected", x === b ? "true" : "false");
     for (const id of TABS) $(id).hidden = id !== b.dataset.tab;
     $("composer").hidden = b.dataset.tab !== "chat";
