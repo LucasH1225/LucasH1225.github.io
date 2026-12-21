@@ -64,6 +64,19 @@ pre.mermaid{margin:0;background:transparent}
 .shot{display:flex;flex-wrap:wrap;gap:14px;align-items:flex-start}
 .shot img{width:260px;max-width:100%;border-radius:10px;border:1px solid var(--line)}
 .shot div{flex:1 1 220px;min-width:0;display:flex;flex-direction:column;gap:8px}
+.chat{display:flex;flex-direction:column;gap:10px;margin-top:12px}
+.ub,.pb{border-radius:12px;padding:10px 12px;display:flex;flex-direction:column;gap:6px;max-width:92%;min-width:0}
+.ub{background:var(--keepbg);align-self:flex-end}
+.pb{background:var(--bg);border:1px solid var(--line);align-self:flex-start}
+.ub p,.pb p{margin:0;font-size:14px}
+.who{font:600 11px "Space Grotesk";letter-spacing:.06em;text-transform:uppercase;color:var(--accent)}
+.aside{font-size:12.5px !important;color:var(--mute);font-style:italic}
+.pic,.ply,.vl{border-radius:8px;padding:8px 10px;font-size:13px;border:1px dashed var(--line)}
+.pic b,.ply b,.vl b{display:block;font:600 11px "Space Grotesk";letter-spacing:.06em;text-transform:uppercase;margin-bottom:3px}
+.pic{background:var(--newbg)}.pic b{color:var(--new)}
+.ply{background:var(--gobg)}.ply b{color:var(--go)}
+.vl{background:var(--midbg)}.vl b{color:var(--mid)}
+summary{cursor:pointer;font-weight:600;color:var(--accent)}
 .sl i{position:absolute;top:-5px;width:16px;height:16px;border-radius:50%;background:var(--accent)}
 </style>
 </head>
@@ -72,7 +85,7 @@ pre.mermaid{margin:0;background:transparent}
 <div class="wrap">
 <header>
 <h1>New pipeline structure</h1>
-<p class="sub">Eighth version, 21 December, with the documents accepted and the later step for other people: a website with the work in the cloud. Nothing is built yet. Worked out by the designer chat and Astra; where the two differ it is said.</p>
+<p class="sub">Ninth version, 21 December, with the first acted-out run of a game on paper and what it found. Nothing is built yet. Worked out by the designer chat and Astra; where the two differ it is said.</p>
 </header>
 
 <section>
@@ -95,6 +108,125 @@ pre.mermaid{margin:0;background:transparent}
 <div><b>Eleven documents</b><span>The set is accepted. A pitch document can be added later, written from what is already filled.</span></div>
 <div><b>Map first, one core</b><span>The map of kinds is drawn first, one shared core is built, and kinds are added one at a time.</span></div>
 </div>
+</section>
+
+<section>
+<div class="num">New · The first acted-out run</div>
+<h2>A card game in 3D, acted out on paper: it held where pictures led, and broke where the builder chose silently</h2>
+<div class="cols">
+<div class="col go"><h3>What worked</h3><div class="chips"><span class="chip">One sentence was enough to start; no genre asked</span><span class="chip">Mixing two of the three looks</span><span class="chip">A view she asked for made her change the whole game</span><span class="chip">Picking the big change from three pictures</span><span class="chip">"Show me some tries" found what was wrong</span><span class="chip">Changing a number herself</span><span class="chip">A long message split into its parts</span></div></div>
+<div class="col new"><h3>Where the structure had no answer</h3><div class="chips"><span class="chip">How you win was chosen silently, and described wrongly</span><span class="chip">A small wish got a start screen and a new mode</span><span class="chip">A set went into the game before she saw it</span><span class="chip">A question whose answer became a rule</span><span class="chip">A memory and a feeling as the reference</span><span class="chip">No way to try one chosen moment</span></div><p class="note">The helper that played the pipeline listed 27 gaps in all. Twelve are written up with a proposed rule each.</p></div>
+<div class="col mid"><h3>Not tested by this run</h3><div class="chips"><span class="chip">A difficult user: this one was warm and patient</span><span class="chip">Changing from flat to 3D</span><span class="chip">A crowded table of cards</span><span class="chip">Speed, picture quality, working code</span></div></div>
+</div>
+<p class="note">Astra played a person who wants a game for herself and her niece. A Claude helper played the pipeline and followed today's structure. Nothing was built or drawn; each picture is described in words. Ten exchanges, nine minutes. Her own verdict afterwards: she would have kept going. Her worst moment: believing for five turns that they could lose with every animal safely aboard. Her best: seeing the ferry lights from where the waiting sheep stands.</p>
+<details><summary>Read the whole run as the user saw it</summary>
+<div class="chat">
+<div class="ub"><span class="who">The user · 1</span><p>Could we make a card game where we race little ferries to pick up animals and take them home? I want it to look like there&#x27;s a whole little harbour sitting on my kitchen table, like I could lean over and see round the back of the boats.</p><p class="aside">What she thought, not said: I can see the harbour in my head. I&#x27;ve no idea yet what should be on the cards.</p></div>
+<div class="pb"><span class="who">The pipeline · 1</span><p>A little harbour on a kitchen table — here it is three ways. Same scene each time: two ferries at the quay, a few animals waiting, the table edge in front. You can turn each one with your finger to look round the back of the boats.</p>
+<div class="pic"><b>Picture</b>Look A, &quot;Toy wood&quot; — painted wooden ferries and chunky animals like a hand-made toy set, a wooden table, warm lamp light from one side, cards lying face-up beside the harbour like they were dealt on the table.</div>
+<div class="pic"><b>Picture</b>Look B, &quot;Paper craft&quot; — folded-paper boats and cut-paper animals, water made of layered blue paper, soft daylight, the cards look like the same paper the harbour is made of.</div>
+<div class="pic"><b>Picture</b>Look C, &quot;Tiny real&quot; — a small realistic harbour model, glossy water with reflections, bright morning light, the cards are small printed tickets.</div>
+<p>Pick the one closest to what you see, or mix them (&quot;A&#x27;s boats with B&#x27;s water&quot;), or say none.</p>
+<p>Nothing is playable yet — once you pick, I&#x27;ll make one ferry move on its first card.</p>
+<p>Not checked: these are first sketches; turning them on a phone has not been tried.</p></div>
+<div class="ub"><span class="who">The user · 2</span><p>I turn A round to see the back of the little ferry.
+
+Oh, A, definitely those wooden boats, maybe with a bit of paint rubbed off round the edges. But can I have the water and the little tickets from C? I used to keep those tickets. And could it be getting dark, so you can see the lights come on inside the boats?</p><p class="aside">What she thought, not said: I was going to pick A straight away and then I saw the tickets. Glad I could have both.</p></div>
+<div class="pb"><span class="who">The pipeline · 2</span><p>Your mix: A&#x27;s wooden ferries with worn paint at the edges, C&#x27;s glossy water, and the little printed tickets as the cards. It&#x27;s dusk now — the cabin windows glow.</p>
+<div class="pic"><b>Picture</b>The table harbour at dusk. Two wooden ferries (one red, one blue) at the quay, paint rubbed pale on the corners, warm yellow light in the cabin windows, the water dark and shiny with the lamps reflected. Across the water an island with a little barn. A hen and a sheep wait on the quay. Three ticket-cards lie on the table edge in front of you: &quot;Sail 2&quot;, &quot;Sail 3&quot;, &quot;Pick up&quot;.</div>
+<div class="ply"><b>Playable</b>Tap a ticket. Tap &quot;Sail 3&quot; — the red ferry chugs three buoys toward the island, its lights wobbling on the water. Tap &quot;Pick up&quot; at the quay — the hen hops aboard. The blue ferry (the computer) then takes its turn.</div>
+<div class="vl"><b>Value you can change</b>how fast the ferry sails = 1.0</div>
+<p>Caption: one card, one move. This is a first sketch of the rules — I guessed them, nothing is fixed.</p>
+<p>One question: is there anything this should remind you of — a book, a place, a film, anything — and which part of it?</p>
+<p>Not checked: only one turn was tried; how the race is won is not decided.</p></div>
+<div class="ub"><span class="who">The user · 3</span><p>I tap Pick up first. Oh, the little hop! I was going to go straight for Sail 3 and I&#x27;d have gone off without her.
+
+There was this pier where we used to wait for the last ferry in the rain. You&#x27;d see these long yellow streaks from the windows breaking up on the water before you could really see the boat. It was such a relief, like oh good, they’re coming for us. That&#x27;s the bit I want. Could I see what it looks like from down where the sheep&#x27;s standing?</p><p class="aside">What she thought, not said: I liked getting the hen aboard much more than I expected. Now I&#x27;m wondering who&#x27;s coming for the sheep.</p></div>
+<div class="pb"><span class="who">The pipeline · 3</span><p>From down on the quay, where the sheep stands:</p>
+<div class="pic"><b>Picture</b>Eye level with the sheep, the wet stones of the quay in front. Out in the dark the red ferry is coming back from the island, the hen in its window; long yellow streaks from the cabin lights stretch toward you and break up on the ripples before the boat itself is clear.</div>
+<div class="pic"><b>Picture</b>The same view with a light rain added — fine drops on the water, the streaks shaking more, a soft haze round the lights.</div>
+<div class="ply"><b>Playable</b>Hold your finger on the sheep to drop down to its view; let go to lift back up over the table. Works for any animal waiting on the quay.</div>
+<div class="vl"><b>Value you can change</b>rain = 0 (try 0 to 1)</div>
+<p>Caption: I kept what you described — the long broken yellow streaks you see before the boat, and that &quot;they&#x27;re coming for us&quot; moment — as the feeling to aim for. Rain is on a copy; keep it, set it lower, or drop it.</p>
+<p>Not checked: the streaks were only tried with the red ferry, from this one spot.</p></div>
+<div class="ub"><span class="who">The user · 4</span><p>I hold my finger on the sheep and turn the rain up to about halfway.
+
+Oh hang on, why&#x27;s the hen still in the window on the way back? I thought I&#x27;d taken her home. I&#x27;d like to see her hop off and go into the barn. Keep that bit of rain, and could the sheep have a little red suitcase? You know, looking at it from down there I don&#x27;t think I want to race any more. I&#x27;d much rather my niece and I were each driving a boat and trying to get everybody home together before it gets too foggy to see. I couldn&#x27;t tell her we&#x27;d won with that little sheep still standing there. Can we both play on the same computer?</p><p class="aside">What she thought, not said: That view really did feel like the pier. I&#x27;d been quite pleased about the race until I was the one waiting.</p></div>
+<div class="pb"><span class="who">The pipeline · 4</span><p>Fixed: the hen now gets off. When a ferry reaches the island, she hops onto the jetty and waddles into the barn; the barn window lights up.</p>
+<div class="ply"><b>Playable</b>Sail to the island with the hen aboard — watch her go home.</div>
+<p>Kept: rain at halfway. [VALUE: rain = 0.5] (was 0)</p>
+<p>On a copy: the sheep with a little red suitcase.</p>
+<div class="pic"><b>Picture</b>The sheep on the wet quay, a small red suitcase with a brass clasp at its feet.</div>
+<p>Your question: yes — you and your niece can play on the same computer, taking turns with the tickets, each driving your own boat.</p>
+<p>The bigger change — playing together against the fog instead of racing — changes the rules, so I&#x27;ll wait for your pick:</p>
+<div class="pic"><b>Picture</b>1, &quot;Fog rolls in&quot; — fog creeps from the edge of the table each round; once it reaches the quay, the last ferries home.</div>
+<div class="pic"><b>Picture</b>2, &quot;Last ferry clock&quot; — a harbour clock on the quay; every ticket you play moves it on; at midnight the fog closes.</div>
+<div class="pic"><b>Picture</b>3, &quot;Fog by the cards&quot; — some tickets in the pile are fog tickets; when one turns up, the fog thickens a step.</div>
+<p>Not checked: the hen getting off was tried once; the suitcase is a sketch.</p></div>
+<div class="ub"><span class="who">The user · 5</span><p>I sail the hen over and watch till the barn window lights up. Oh, keep that!
+
+Let&#x27;s do the first one, where you can see the fog coming. Does it wait for us to take our turns? My niece can spend ages making up a whole story about who&#x27;s on the boat.
+
+And the sheep with the suitcase… I still want him to have a little red case, but there&#x27;s something about that picture I don&#x27;t like and I can&#x27;t put my finger on it. Can you show me a few other ways he could look?</p><p class="aside">What she thought, not said: I was relieved I could pick the fog without having to work out the rules myself. I feel a bit silly asking for the suitcase and then not liking it.</p></div>
+<div class="pb"><span class="who">The pipeline · 5</span><p>Kept: the hen going home and the barn window lighting up.</p>
+<p>Your answer: yes, the fog waits for you. It only creeps forward after both of you have played a ticket — never while someone is thinking or telling a story.</p>
+<p>Now you&#x27;re playing together:</p>
+<div class="ply"><b>Playable</b>Two boats, red for you, blue for your niece. Each of you plays one ticket per turn, passing the computer across. After both have played, the fog slides one step in from the table&#x27;s edge. Get the hen, the sheep and a goat home before the fog reaches the quay.</div>
+<div class="vl"><b>Value you can change</b>fog steps before it reaches the quay = 8</div>
+<p>The sheep — your picture beside three tries, each changing one thing:</p>
+<div class="pic"><b>Picture</b>Original — sheep standing, red hard case on the stones beside him.</div>
+<div class="pic"><b>Picture</b>Try 1, &quot;holding it&quot; — the same case, but the sheep holds the handle in his mouth, ready to go.</div>
+<div class="pic"><b>Picture</b>Try 2, &quot;softer case&quot; — a red cloth bag with a wooden handle, a bit squashed, worn like the boats.</div>
+<div class="pic"><b>Picture</b>Try 3, &quot;smaller&quot; — a tiny case, sheep sitting on it like a bench while he waits.</div>
+<p>Pick one, mix them, or say none of these.</p>
+<p>Not checked: one game was played to the end by the computer for both boats; the fog was not tried with rain on.</p></div>
+<div class="ub"><span class="who">The user · 6</span><p>Oh, it&#x27;s him sitting on it! He looks like he&#x27;s been waiting forever. Can he sit on the squashed red bag from the second one, with his little feet sticking out? I&#x27;d love to see him like that before we do the others. I&#x27;m thinking they could each have something different they&#x27;ve brought along.
+
+I change the fog from 8 to 12 and have a go at both boats with the rain still on. Can I leave it at 12 for when my niece comes over and put it back to 8 when it&#x27;s just me?</p><p class="aside">What she thought, not said: I wouldn&#x27;t have thought to ask for him to sit down. It was lovely being able to give us a bit more time myself.</p></div>
+<div class="pb"><span class="who">The pipeline · 6</span><p>The sheep, mixed from two tries — a sketch, only him for now:</p>
+<div class="pic"><b>Picture</b>The sheep sitting on the squashed red cloth bag with the wooden handle, his little hooves sticking out over the edge, head tipped, rain beading on his wool, looking out at the dark water like he&#x27;s been there forever.</div>
+<p>I&#x27;ll remember this as &quot;waiting on their luggage&quot;: each animal sits on, or holds, something of its own while it waits. When you&#x27;re happy with him, say so and I&#x27;ll do the others the same way.</p>
+<p>Fog — now it remembers who&#x27;s playing:</p>
+<div class="vl"><b>Value you can change</b>fog steps, two of us = 12</div>
+<p>(was 8)</p>
+<div class="vl"><b>Value you can change</b>fog steps, just me = 8</div>
+<p>When you start a game you pick &quot;two of us&quot; or &quot;just me&quot; and the fog follows. In &quot;just me&quot; you drive both boats yourself.</p>
+<div class="pic"><b>Picture</b>The start screen: two tickets on the table, &quot;Two of us&quot; and &quot;Just me&quot;.</div>
+<p>Not checked: your game with 12 steps and rain was saved, but I haven&#x27;t looked at whether 12 makes it too easy; the sheep is a sketch, not yet in the game.</p></div>
+<div class="ub"><span class="who">The user · 7</span><p>Yes, that&#x27;s him! Keep those little feet exactly like that. Go on and make the rest, the hen and the goat. Surprise me with what they&#x27;re bringing. I&#x27;d like to see all three waiting together.
+
+My niece would probably want to give them names, but let&#x27;s leave that till later.</p><p class="aside">What she thought, not said: The sheep made me smile. I was only asking if I could turn the fog back down myself, so I was a bit surprised to find two new tickets when I opened the game.</p></div>
+<div class="pb"><span class="who">The pipeline · 7</span><p>The sheep is kept exactly as he is, feet and all.</p>
+<p>Making the others — 2 of 2 done. Your last game stayed playable the whole time. [Stop]</p>
+<div class="pic"><b>Picture</b>All three waiting together on the wet quay at dusk. The sheep on his squashed red bag. The hen perched on a small round hatbox with a ribbon, wings tucked in. The goat sitting on a battered wooden crate with a rope handle, one front hoof resting on a folded umbrella. Rain on all three; the ferry lights streak toward them on the water.</div>
+<div class="ply"><b>Playable</b>The game now uses the three new pieces — start a round and they&#x27;ll be waiting on the quay; each one hops off at its home with its luggage.</div>
+<p>Noted for later: names for the animals — your niece can choose them. It&#x27;s on the list; nothing done yet.</p>
+<p>Not checked: the hen and goat were looked at from above and from the sheep&#x27;s spot only; they weren&#x27;t checked sitting next to each other on a small screen.</p></div>
+<div class="ub"><span class="who">The user · 8</span><p>I pick “Two of us” and turn the harbour round to get a good look at them.
+
+Oh, the hen on her hatbox is lovely. It&#x27;s the goat who&#x27;s wrong. With that crate he looks like he works on the pier, and I keep thinking he&#x27;s going to have to lug the whole thing home. Could he just have the umbrella, open over his head and tipped a bit so the hen gets to share it? Leave her and the sheep as they are.</p><p class="aside">What she thought, not said: I was glad I could see them together. I thought I was going to get a look at them before they went into the game, though.</p></div>
+<div class="pb"><span class="who">The pipeline · 8</span><p>The goat, changed on a copy — the hen and sheep untouched:</p>
+<div class="pic"><b>Picture</b>The three on the quay. The goat now carries nothing but a black umbrella, open over his head and tipped to one side so it also covers the hen on her hatbox beside him. Rain runs off the far edge. The sheep sits on his squashed bag next to them, as before.</div>
+<div class="pic"><b>Picture</b>The same three a moment later, after the hen has been picked up: the goat straightens the umbrella back over himself.</div>
+<p>I&#x27;ve also noted, for any animals you add later: what they bring should be their own things for the trip, not things for work.</p>
+<div class="ply"><b>Playable</b>The copy, ready to play — or keep playing the version from before until you say which one stays.</div>
+<p>Not checked: the goat and hen always wait side by side now; if a ferry takes the goat first, I haven&#x27;t looked at how the hen looks left alone.</p></div>
+<div class="ub"><span class="who">The user · 9</span><p>Before I pick, can I just ask how it works now? Say the fog gets to the pier and the last little animal is on my boat, halfway across. Have we won then, or do we still have to get them right inside the barn? I&#x27;m just asking, leave it how it is for a minute.</p><p class="aside">What she thought, not said: The goat straightening his umbrella is such a lovely touch. Now I’m thinking about that last trip home and I don’t actually know when the game ends.</p></div>
+<div class="pb"><span class="who">The pipeline · 9</span><p>How it works right now: the fog only takes animals still standing on the quay. If the last little animal is already on your boat when the fog reaches the pier, you haven&#x27;t lost — your boat keeps going through the fog, and you win the moment she hops off and goes into her barn. You still play your tickets to get there; the fog just can&#x27;t hurt you any more.</p>
+<div class="pic"><b>Picture</b>The red ferry halfway across in thick fog, only its yellow window streaks showing; the quay behind it empty; ahead, one barn window lit in the mist.</div>
+<p>I should own up: when I first described the fog I wrote &quot;get them home before the fog reaches the quay&quot;, which sounds stricter than the game actually is. The game follows the gentler rule above. Nothing has been changed — it&#x27;s exactly as you left it, and both goat versions are still waiting for your pick.</p>
+<p>Not checked: I read this from the game&#x27;s rules; I didn&#x27;t play a game that ended that way.</p></div>
+<div class="ub"><span class="who">The user · 10</span><p>Oh good, I like it that way. And keep the goat with the umbrella. That little bit where he straightens it after the hen&#x27;s gone made me laugh.
+
+Could I have a go at just that last bit, with the sheep on my boat halfway across and the fog coming in? I&#x27;d like to play the last ticket myself and watch him get all the way inside with his red bag.</p><p class="aside">What she thought, not said: I’d thought we’d lose halfway across. I’m relieved, but I want to see it happen before I show my niece.</p></div>
+<div class="pb"><span class="who">The pipeline · 10</span><p>Kept: the gentle ending, and the goat with his umbrella (the crate version is put away, not thrown out).</p>
+<p>Here&#x27;s just that last bit, set up for you:</p>
+<div class="ply"><b>Playable</b>&quot;The last trip&quot; — the hen and goat are already home, their barn windows lit. The sheep sits on his red bag on your red ferry, halfway across. The fog has just closed over the quay behind you. You hold one ticket, &quot;Sail 3&quot;. Play it: the ferry pushes through the mist, its yellow streaks ahead of it, bumps the island jetty — and the sheep hops off, picks up his squashed bag by the handle, and waddles into the barn. The last window lights up.</div>
+<div class="pic"><b>Picture</b>The moment after: all three barn windows lit in the fog, the empty red ferry rocking at the jetty.</div>
+<p>This is a practice moment kept beside your game — it doesn&#x27;t change the real one. You can play it as often as you like.</p>
+<p>Not checked: I played it through once; the sheep picking up his bag was made for this moment and hasn&#x27;t been tried in a full game.</p></div>
+</div>
+</details>
 </section>
 
 <section>
