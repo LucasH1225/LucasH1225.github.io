@@ -64,6 +64,14 @@ pre.mermaid{margin:0;background:transparent}
 .shot{display:flex;flex-wrap:wrap;gap:14px;align-items:flex-start}
 .shot img{width:260px;max-width:100%;border-radius:10px;border:1px solid var(--line)}
 .shot div{flex:1 1 220px;min-width:0;display:flex;flex-direction:column;gap:8px}
+.runs{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:8px}
+.run{border-radius:10px;padding:10px;display:flex;flex-direction:column;gap:4px;min-width:0;font-size:12.5px}
+.run b{font:600 14px "Space Grotesk"}
+.run .t{font-weight:600;color:var(--accent)}
+.run em{font-style:normal;font-weight:600}
+.run.go{background:var(--gobg)}.run.mid{background:var(--midbg)}
+.gap .cnt{font:600 11px Inter;color:var(--accent);margin-left:4px;white-space:nowrap}
+details{border-top:1px solid var(--line);padding-top:8px}
 .chat{display:flex;flex-direction:column;gap:10px;margin-top:12px}
 .ub,.pb{border-radius:12px;padding:10px 12px;display:flex;flex-direction:column;gap:6px;max-width:92%;min-width:0}
 .ub{background:var(--keepbg);align-self:flex-end}
@@ -85,7 +93,7 @@ summary{cursor:pointer;font-weight:600;color:var(--accent)}
 <div class="wrap">
 <header>
 <h1>New pipeline structure</h1>
-<p class="sub">Ninth version, 21 December, with the first acted-out run of a game on paper and what it found. Nothing is built yet. Worked out by the designer chat and Astra; where the two differ it is said.</p>
+<p class="sub">Tenth version, 21 December, with ten games acted out on paper and the rules they point to. Nothing is built yet. Worked out by the designer chat and Astra; where the two differ it is said.</p>
 </header>
 
 <section>
@@ -111,17 +119,41 @@ summary{cursor:pointer;font-weight:600;color:var(--accent)}
 </section>
 
 <section>
-<div class="num">New · The first acted-out run</div>
-<h2>A card game in 3D, acted out on paper: it held where pictures led, and broke where the builder chose silently</h2>
-<div class="cols">
-<div class="col go"><h3>What worked</h3><div class="chips"><span class="chip">One sentence was enough to start; no genre asked</span><span class="chip">Mixing two of the three looks</span><span class="chip">A view she asked for made her change the whole game</span><span class="chip">Picking the big change from three pictures</span><span class="chip">"Show me some tries" found what was wrong</span><span class="chip">Changing a number herself</span><span class="chip">A long message split into its parts</span></div></div>
-<div class="col new"><h3>Where the structure had no answer</h3><div class="chips"><span class="chip">How you win was chosen silently, and described wrongly</span><span class="chip">A small wish got a start screen and a new mode</span><span class="chip">A set went into the game before she saw it</span><span class="chip">A question whose answer became a rule</span><span class="chip">A memory and a feeling as the reference</span><span class="chip">No way to try one chosen moment</span></div><p class="note">The helper that played the pipeline listed 27 gaps in all. Twelve are written up with a proposed rule each.</p></div>
-<div class="col mid"><h3>Not tested by this run</h3><div class="chips"><span class="chip">A difficult user: this one was warm and patient</span><span class="chip">Changing from flat to 3D</span><span class="chip">A crowded table of cards</span><span class="chip">Speed, picture quality, working code</span></div></div>
+<div class="num">New · Ten games acted out on paper</div>
+<h2>Every user would keep going. The structure held where it showed things, and broke where the builder chose silently</h2>
+<div class="runs">
+<div class="run go"><b>1 · Cards: ferries collecting animals</b><span class="t">3D · Warm and clear</span><span>Reached the turn limit, still keen</span><span><em>Best:</em> Seeing the ferry lights from where the waiting sheep stands</span><span><em>Worst:</em> Believed for five turns they could lose with everyone aboard</span></div>
+<div class="run go"><b>2 · Story: two sisters clearing a flat</b><span class="t">Flat 2D · Says very little</span><span>Reached the turn limit, wants to see the end</span><span><em>Best:</em> She waited, and was handed the note</span><span><em>Worst:</em> A rule nobody told her: things put in a box are forgotten</span></div>
+<div class="run mid"><b>3 · Management: a small bakery</b><span class="t">2.5D, then flat · Contradicts, changes mind</span><span>Reached the turn limit; would not spend yet</span><span><em>Best:</em> The whole day checkable in her head on the flat counter</span><span><em>Worst:</em> A number shown as a result was a typed-in guess</span></div>
+<div class="run mid"><b>4 · Shooting at tin ducks</b><span class="t">3D · Impatient</span><span>Left for time; would come back</span><span><em>Best:</em> Could shoot something straight away</span><span><em>Worst:</em> A big effect was staged by hand</span></div>
+<div class="run mid"><b>5 · Open world: a coast of lit windows</b><span class="t">3D · Wants more than a browser can do</span><span>Reached the turn limit; shrank it to one bay herself</span><span><em>Best:</em> The old woman remembered the blue boat</span><span><em>Worst:</em> Told at turn 10 that saves can be lost</span></div>
+<div class="run go"><b>6 · Action: soup delivery on spring boots</b><span class="t">Flat 2D, pixel · Wrong game words, confident</span><span>Reached the turn limit, wants every star</span><span><em>Best:</em> Set 0.15 seconds herself and ran off the roof</span><span><em>Worst:</em> The pipeline told her the scoring wrongly</span></div>
+<div class="run mid"><b>7 · Cards at a family supper, then stories</b><span class="t">Flat 2D, then 3D · Rambles</span><span>Reached the turn limit, wants to play her brother</span><span><em>Best:</em> Her brother&#x27;s line at the swap</span><span><em>Worst:</em> One small change nearly wiped all 24 cards&#x27; notes</span></div>
+<div class="run go"><b>8 · Action: a paper kite between chimneys</b><span class="t">2.5D, then from behind · Cannot decide</span><span>Reached the turn limit, pressed &quot;again&quot;</span><span><em>Best:</em> The view from behind the kite made her duck</span><span><em>Worst:</em> Had to choose a view from three still pictures</span></div>
+<div class="run go"><b>9 · A calm space with no winning</b><span class="t">2.5D · Speaks only in feelings</span><span>She finished, content</span><span><em>Best:</em> Hearing the hem touch the sill as she saw it</span><span><em>Worst:</em> A count to 600 made her feel she had to stay</span></div>
+<div class="run go"><b>10 · A birthday card for a sister</b><span class="t">3D · Wants it just like a famous game</span><span>She finished and kept the link to send herself</span><span><em>Best:</em> Knew it was theirs from a patch of pink</span><span><em>Worst:</em> Felt a bit told off about the famous game</span></div>
 </div>
-<p class="note">Astra played a person who wants a game for herself and her niece. A Claude helper played the pipeline and followed today's structure. Nothing was built or drawn; each picture is described in words. Ten exchanges, nine minutes. Her own verdict afterwards: she would have kept going. Her worst moment: believing for five turns that they could lose with every animal safely aboard. Her best: seeing the ferry lights from where the waiting sheep stands.</p>
-<details><summary>Read the whole run as the user saw it</summary>
-<div class="chat">
-<div class="ub"><span class="who">The user · 1</span><p>Could we make a card game where we race little ferries to pick up animals and take them home? I want it to look like there&#x27;s a whole little harbour sitting on my kitchen table, like I could lean over and see round the back of the boats.</p><p class="aside">What she thought, not said: I can see the harbour in my head. I&#x27;ve no idea yet what should be on the cards.</p></div>
+<p class="note">Astra played each user, nine of them difficult on purpose. A Claude helper played the pipeline and followed today's structure. Nothing was built or drawn. Green: the structure served the user well with small gaps. Amber: the user was misled or let down at some point. No run broke down. Two users finished by their own choice, one left for time, seven reached the ten-turn limit; nobody left in anger, which is partly the method: an AI playing a difficult person is still kinder than a person.</p>
+<div class="cols">
+<div class="col go"><h3>Held in every run</h3><div class="chips"><span class="chip">Starting from a clue, with no genre asked, also for the two games that fit no genre</span><span class="chip">Showing instead of asking: nearly every best moment is a thing seen or played</span><span class="chip">Splitting a long message</span><span class="chip">"Show me some tries"</span><span class="chip">Values the user changes</span><span class="chip">All three ways of showing; a change of view in three runs</span></div></div>
+<div class="col mid"><h3>Cannot be told from paper</h3><div class="chips"><span class="chip">Speed</span><span class="chip">Picture quality</span><span class="chip">Working code</span><span class="chip">How a truly angry user behaves</span><span class="chip">Whether several workers hold a game together as one model did here</span></div></div>
+</div>
+<p class="note">The helpers wrote down 181 places where the structure gave no rule. These recurred, each with the rule we would add:</p>
+<div class="kw gap">
+<div><b>The builder chooses or invents silently <span class="cnt">8 of 10</span></b><span>What decides winning or what a number means is shown at once. What is personal to the user is never invented. The rest is listed and removable.</span></div>
+<div><b>What the user is told is not what was built <span class="cnt">4 of 10</span></b><span>Every fact carries a mark: came from running the game, typed in by the builder, or a sketch.</span></div>
+<div><b>Questions that are not just questions <span class="cnt">5 of 10</span></b><span>Answer what exists. If the answer needs a decision, say so and offer the choice. If it hides a wish, keep the wish as open.</span></div>
+<div><b>A change bigger than the wish <span class="cnt">3 to 5 of 10</span></b><span>A change stays the size of the wish. A fix never spreads to other pieces without asking.</span></div>
+<div><b>Sets <span class="cnt">7 of 10</span></b><span>Agree how many and which first. Show the set together before it goes in. Say when it is done.</span></div>
+<div><b>Things told too late <span class="cnt">5 of 10</span></b><span>Who plays, how time passes, saving and cost each have a latest moment. No promise before its limit is told.</span></div>
+<div><b>Pictures where playing was needed <span class="cnt">3 of 10</span></b><span>A user may play a grey sketch first. Movement, timing and view are tried by playing.</span></div>
+<div><b>Sound has no place <span class="cnt">4 of 10</span></b><span>A look has a sound. Tries can be heard. Someone leads sound.</span></div>
+<div><b>References that are feelings or private <span class="cnt">6 of 10</span></b><span>Accepted; the reading is shown back once. Private material stays in this game only.</span></div>
+<div><b>Nothing protects what was approved <span class="cnt">2 of 10</span></b><span>An approved thing becomes a baseline; the user can lock a choice.</span></div>
+<div><b>Going back precisely (your question of today) <span class="cnt">asked by you</span></b><span>Three ways: undo the last step; return to an earlier version; take out one choice, with the pipeline saying what depends on it.</span></div>
+</div>
+<p class="note">None of these rules is in the structure yet. They are yours to accept. The full write-up, with what each kind of user and each kind of game showed, is kept with the runs.</p>
+<details><summary>Run 1 · Cards: ferries collecting animals</summary><div class="chat"><div class="ub"><span class="who">The user · 1</span><p>Could we make a card game where we race little ferries to pick up animals and take them home? I want it to look like there&#x27;s a whole little harbour sitting on my kitchen table, like I could lean over and see round the back of the boats.</p><p class="aside">Thought, not said: I can see the harbour in my head. I&#x27;ve no idea yet what should be on the cards.</p></div>
 <div class="pb"><span class="who">The pipeline · 1</span><p>A little harbour on a kitchen table — here it is three ways. Same scene each time: two ferries at the quay, a few animals waiting, the table edge in front. You can turn each one with your finger to look round the back of the boats.</p>
 <div class="pic"><b>Picture</b>Look A, &quot;Toy wood&quot; — painted wooden ferries and chunky animals like a hand-made toy set, a wooden table, warm lamp light from one side, cards lying face-up beside the harbour like they were dealt on the table.</div>
 <div class="pic"><b>Picture</b>Look B, &quot;Paper craft&quot; — folded-paper boats and cut-paper animals, water made of layered blue paper, soft daylight, the cards look like the same paper the harbour is made of.</div>
@@ -131,7 +163,7 @@ summary{cursor:pointer;font-weight:600;color:var(--accent)}
 <p>Not checked: these are first sketches; turning them on a phone has not been tried.</p></div>
 <div class="ub"><span class="who">The user · 2</span><p>I turn A round to see the back of the little ferry.
 
-Oh, A, definitely those wooden boats, maybe with a bit of paint rubbed off round the edges. But can I have the water and the little tickets from C? I used to keep those tickets. And could it be getting dark, so you can see the lights come on inside the boats?</p><p class="aside">What she thought, not said: I was going to pick A straight away and then I saw the tickets. Glad I could have both.</p></div>
+Oh, A, definitely those wooden boats, maybe with a bit of paint rubbed off round the edges. But can I have the water and the little tickets from C? I used to keep those tickets. And could it be getting dark, so you can see the lights come on inside the boats?</p><p class="aside">Thought, not said: I was going to pick A straight away and then I saw the tickets. Glad I could have both.</p></div>
 <div class="pb"><span class="who">The pipeline · 2</span><p>Your mix: A&#x27;s wooden ferries with worn paint at the edges, C&#x27;s glossy water, and the little printed tickets as the cards. It&#x27;s dusk now — the cabin windows glow.</p>
 <div class="pic"><b>Picture</b>The table harbour at dusk. Two wooden ferries (one red, one blue) at the quay, paint rubbed pale on the corners, warm yellow light in the cabin windows, the water dark and shiny with the lamps reflected. Across the water an island with a little barn. A hen and a sheep wait on the quay. Three ticket-cards lie on the table edge in front of you: &quot;Sail 2&quot;, &quot;Sail 3&quot;, &quot;Pick up&quot;.</div>
 <div class="ply"><b>Playable</b>Tap a ticket. Tap &quot;Sail 3&quot; — the red ferry chugs three buoys toward the island, its lights wobbling on the water. Tap &quot;Pick up&quot; at the quay — the hen hops aboard. The blue ferry (the computer) then takes its turn.</div>
@@ -141,7 +173,7 @@ Oh, A, definitely those wooden boats, maybe with a bit of paint rubbed off round
 <p>Not checked: only one turn was tried; how the race is won is not decided.</p></div>
 <div class="ub"><span class="who">The user · 3</span><p>I tap Pick up first. Oh, the little hop! I was going to go straight for Sail 3 and I&#x27;d have gone off without her.
 
-There was this pier where we used to wait for the last ferry in the rain. You&#x27;d see these long yellow streaks from the windows breaking up on the water before you could really see the boat. It was such a relief, like oh good, they’re coming for us. That&#x27;s the bit I want. Could I see what it looks like from down where the sheep&#x27;s standing?</p><p class="aside">What she thought, not said: I liked getting the hen aboard much more than I expected. Now I&#x27;m wondering who&#x27;s coming for the sheep.</p></div>
+There was this pier where we used to wait for the last ferry in the rain. You&#x27;d see these long yellow streaks from the windows breaking up on the water before you could really see the boat. It was such a relief, like oh good, they’re coming for us. That&#x27;s the bit I want. Could I see what it looks like from down where the sheep&#x27;s standing?</p><p class="aside">Thought, not said: I liked getting the hen aboard much more than I expected. Now I&#x27;m wondering who&#x27;s coming for the sheep.</p></div>
 <div class="pb"><span class="who">The pipeline · 3</span><p>From down on the quay, where the sheep stands:</p>
 <div class="pic"><b>Picture</b>Eye level with the sheep, the wet stones of the quay in front. Out in the dark the red ferry is coming back from the island, the hen in its window; long yellow streaks from the cabin lights stretch toward you and break up on the ripples before the boat itself is clear.</div>
 <div class="pic"><b>Picture</b>The same view with a light rain added — fine drops on the water, the streaks shaking more, a soft haze round the lights.</div>
@@ -151,7 +183,7 @@ There was this pier where we used to wait for the last ferry in the rain. You&#x
 <p>Not checked: the streaks were only tried with the red ferry, from this one spot.</p></div>
 <div class="ub"><span class="who">The user · 4</span><p>I hold my finger on the sheep and turn the rain up to about halfway.
 
-Oh hang on, why&#x27;s the hen still in the window on the way back? I thought I&#x27;d taken her home. I&#x27;d like to see her hop off and go into the barn. Keep that bit of rain, and could the sheep have a little red suitcase? You know, looking at it from down there I don&#x27;t think I want to race any more. I&#x27;d much rather my niece and I were each driving a boat and trying to get everybody home together before it gets too foggy to see. I couldn&#x27;t tell her we&#x27;d won with that little sheep still standing there. Can we both play on the same computer?</p><p class="aside">What she thought, not said: That view really did feel like the pier. I&#x27;d been quite pleased about the race until I was the one waiting.</p></div>
+Oh hang on, why&#x27;s the hen still in the window on the way back? I thought I&#x27;d taken her home. I&#x27;d like to see her hop off and go into the barn. Keep that bit of rain, and could the sheep have a little red suitcase? You know, looking at it from down there I don&#x27;t think I want to race any more. I&#x27;d much rather my niece and I were each driving a boat and trying to get everybody home together before it gets too foggy to see. I couldn&#x27;t tell her we&#x27;d won with that little sheep still standing there. Can we both play on the same computer?</p><p class="aside">Thought, not said: That view really did feel like the pier. I&#x27;d been quite pleased about the race until I was the one waiting.</p></div>
 <div class="pb"><span class="who">The pipeline · 4</span><p>Fixed: the hen now gets off. When a ferry reaches the island, she hops onto the jetty and waddles into the barn; the barn window lights up.</p>
 <div class="ply"><b>Playable</b>Sail to the island with the hen aboard — watch her go home.</div>
 <p>Kept: rain at halfway. [VALUE: rain = 0.5] (was 0)</p>
@@ -167,7 +199,7 @@ Oh hang on, why&#x27;s the hen still in the window on the way back? I thought I&
 
 Let&#x27;s do the first one, where you can see the fog coming. Does it wait for us to take our turns? My niece can spend ages making up a whole story about who&#x27;s on the boat.
 
-And the sheep with the suitcase… I still want him to have a little red case, but there&#x27;s something about that picture I don&#x27;t like and I can&#x27;t put my finger on it. Can you show me a few other ways he could look?</p><p class="aside">What she thought, not said: I was relieved I could pick the fog without having to work out the rules myself. I feel a bit silly asking for the suitcase and then not liking it.</p></div>
+And the sheep with the suitcase… I still want him to have a little red case, but there&#x27;s something about that picture I don&#x27;t like and I can&#x27;t put my finger on it. Can you show me a few other ways he could look?</p><p class="aside">Thought, not said: I was relieved I could pick the fog without having to work out the rules myself. I feel a bit silly asking for the suitcase and then not liking it.</p></div>
 <div class="pb"><span class="who">The pipeline · 5</span><p>Kept: the hen going home and the barn window lighting up.</p>
 <p>Your answer: yes, the fog waits for you. It only creeps forward after both of you have played a ticket — never while someone is thinking or telling a story.</p>
 <p>Now you&#x27;re playing together:</p>
@@ -182,7 +214,7 @@ And the sheep with the suitcase… I still want him to have a little red case, b
 <p>Not checked: one game was played to the end by the computer for both boats; the fog was not tried with rain on.</p></div>
 <div class="ub"><span class="who">The user · 6</span><p>Oh, it&#x27;s him sitting on it! He looks like he&#x27;s been waiting forever. Can he sit on the squashed red bag from the second one, with his little feet sticking out? I&#x27;d love to see him like that before we do the others. I&#x27;m thinking they could each have something different they&#x27;ve brought along.
 
-I change the fog from 8 to 12 and have a go at both boats with the rain still on. Can I leave it at 12 for when my niece comes over and put it back to 8 when it&#x27;s just me?</p><p class="aside">What she thought, not said: I wouldn&#x27;t have thought to ask for him to sit down. It was lovely being able to give us a bit more time myself.</p></div>
+I change the fog from 8 to 12 and have a go at both boats with the rain still on. Can I leave it at 12 for when my niece comes over and put it back to 8 when it&#x27;s just me?</p><p class="aside">Thought, not said: I wouldn&#x27;t have thought to ask for him to sit down. It was lovely being able to give us a bit more time myself.</p></div>
 <div class="pb"><span class="who">The pipeline · 6</span><p>The sheep, mixed from two tries — a sketch, only him for now:</p>
 <div class="pic"><b>Picture</b>The sheep sitting on the squashed red cloth bag with the wooden handle, his little hooves sticking out over the edge, head tipped, rain beading on his wool, looking out at the dark water like he&#x27;s been there forever.</div>
 <p>I&#x27;ll remember this as &quot;waiting on their luggage&quot;: each animal sits on, or holds, something of its own while it waits. When you&#x27;re happy with him, say so and I&#x27;ll do the others the same way.</p>
@@ -195,7 +227,7 @@ I change the fog from 8 to 12 and have a go at both boats with the rain still on
 <p>Not checked: your game with 12 steps and rain was saved, but I haven&#x27;t looked at whether 12 makes it too easy; the sheep is a sketch, not yet in the game.</p></div>
 <div class="ub"><span class="who">The user · 7</span><p>Yes, that&#x27;s him! Keep those little feet exactly like that. Go on and make the rest, the hen and the goat. Surprise me with what they&#x27;re bringing. I&#x27;d like to see all three waiting together.
 
-My niece would probably want to give them names, but let&#x27;s leave that till later.</p><p class="aside">What she thought, not said: The sheep made me smile. I was only asking if I could turn the fog back down myself, so I was a bit surprised to find two new tickets when I opened the game.</p></div>
+My niece would probably want to give them names, but let&#x27;s leave that till later.</p><p class="aside">Thought, not said: The sheep made me smile. I was only asking if I could turn the fog back down myself, so I was a bit surprised to find two new tickets when I opened the game.</p></div>
 <div class="pb"><span class="who">The pipeline · 7</span><p>The sheep is kept exactly as he is, feet and all.</p>
 <p>Making the others — 2 of 2 done. Your last game stayed playable the whole time. [Stop]</p>
 <div class="pic"><b>Picture</b>All three waiting together on the wet quay at dusk. The sheep on his squashed red bag. The hen perched on a small round hatbox with a ribbon, wings tucked in. The goat sitting on a battered wooden crate with a rope handle, one front hoof resting on a folded umbrella. Rain on all three; the ferry lights streak toward them on the water.</div>
@@ -204,29 +236,1032 @@ My niece would probably want to give them names, but let&#x27;s leave that till 
 <p>Not checked: the hen and goat were looked at from above and from the sheep&#x27;s spot only; they weren&#x27;t checked sitting next to each other on a small screen.</p></div>
 <div class="ub"><span class="who">The user · 8</span><p>I pick “Two of us” and turn the harbour round to get a good look at them.
 
-Oh, the hen on her hatbox is lovely. It&#x27;s the goat who&#x27;s wrong. With that crate he looks like he works on the pier, and I keep thinking he&#x27;s going to have to lug the whole thing home. Could he just have the umbrella, open over his head and tipped a bit so the hen gets to share it? Leave her and the sheep as they are.</p><p class="aside">What she thought, not said: I was glad I could see them together. I thought I was going to get a look at them before they went into the game, though.</p></div>
+Oh, the hen on her hatbox is lovely. It&#x27;s the goat who&#x27;s wrong. With that crate he looks like he works on the pier, and I keep thinking he&#x27;s going to have to lug the whole thing home. Could he just have the umbrella, open over his head and tipped a bit so the hen gets to share it? Leave her and the sheep as they are.</p><p class="aside">Thought, not said: I was glad I could see them together. I thought I was going to get a look at them before they went into the game, though.</p></div>
 <div class="pb"><span class="who">The pipeline · 8</span><p>The goat, changed on a copy — the hen and sheep untouched:</p>
 <div class="pic"><b>Picture</b>The three on the quay. The goat now carries nothing but a black umbrella, open over his head and tipped to one side so it also covers the hen on her hatbox beside him. Rain runs off the far edge. The sheep sits on his squashed bag next to them, as before.</div>
 <div class="pic"><b>Picture</b>The same three a moment later, after the hen has been picked up: the goat straightens the umbrella back over himself.</div>
 <p>I&#x27;ve also noted, for any animals you add later: what they bring should be their own things for the trip, not things for work.</p>
 <div class="ply"><b>Playable</b>The copy, ready to play — or keep playing the version from before until you say which one stays.</div>
 <p>Not checked: the goat and hen always wait side by side now; if a ferry takes the goat first, I haven&#x27;t looked at how the hen looks left alone.</p></div>
-<div class="ub"><span class="who">The user · 9</span><p>Before I pick, can I just ask how it works now? Say the fog gets to the pier and the last little animal is on my boat, halfway across. Have we won then, or do we still have to get them right inside the barn? I&#x27;m just asking, leave it how it is for a minute.</p><p class="aside">What she thought, not said: The goat straightening his umbrella is such a lovely touch. Now I’m thinking about that last trip home and I don’t actually know when the game ends.</p></div>
+<div class="ub"><span class="who">The user · 9</span><p>Before I pick, can I just ask how it works now? Say the fog gets to the pier and the last little animal is on my boat, halfway across. Have we won then, or do we still have to get them right inside the barn? I&#x27;m just asking, leave it how it is for a minute.</p><p class="aside">Thought, not said: The goat straightening his umbrella is such a lovely touch. Now I’m thinking about that last trip home and I don’t actually know when the game ends.</p></div>
 <div class="pb"><span class="who">The pipeline · 9</span><p>How it works right now: the fog only takes animals still standing on the quay. If the last little animal is already on your boat when the fog reaches the pier, you haven&#x27;t lost — your boat keeps going through the fog, and you win the moment she hops off and goes into her barn. You still play your tickets to get there; the fog just can&#x27;t hurt you any more.</p>
 <div class="pic"><b>Picture</b>The red ferry halfway across in thick fog, only its yellow window streaks showing; the quay behind it empty; ahead, one barn window lit in the mist.</div>
 <p>I should own up: when I first described the fog I wrote &quot;get them home before the fog reaches the quay&quot;, which sounds stricter than the game actually is. The game follows the gentler rule above. Nothing has been changed — it&#x27;s exactly as you left it, and both goat versions are still waiting for your pick.</p>
 <p>Not checked: I read this from the game&#x27;s rules; I didn&#x27;t play a game that ended that way.</p></div>
 <div class="ub"><span class="who">The user · 10</span><p>Oh good, I like it that way. And keep the goat with the umbrella. That little bit where he straightens it after the hen&#x27;s gone made me laugh.
 
-Could I have a go at just that last bit, with the sheep on my boat halfway across and the fog coming in? I&#x27;d like to play the last ticket myself and watch him get all the way inside with his red bag.</p><p class="aside">What she thought, not said: I’d thought we’d lose halfway across. I’m relieved, but I want to see it happen before I show my niece.</p></div>
+Could I have a go at just that last bit, with the sheep on my boat halfway across and the fog coming in? I&#x27;d like to play the last ticket myself and watch him get all the way inside with his red bag.</p><p class="aside">Thought, not said: I’d thought we’d lose halfway across. I’m relieved, but I want to see it happen before I show my niece.</p></div>
 <div class="pb"><span class="who">The pipeline · 10</span><p>Kept: the gentle ending, and the goat with his umbrella (the crate version is put away, not thrown out).</p>
 <p>Here&#x27;s just that last bit, set up for you:</p>
 <div class="ply"><b>Playable</b>&quot;The last trip&quot; — the hen and goat are already home, their barn windows lit. The sheep sits on his red bag on your red ferry, halfway across. The fog has just closed over the quay behind you. You hold one ticket, &quot;Sail 3&quot;. Play it: the ferry pushes through the mist, its yellow streaks ahead of it, bumps the island jetty — and the sheep hops off, picks up his squashed bag by the handle, and waddles into the barn. The last window lights up.</div>
 <div class="pic"><b>Picture</b>The moment after: all three barn windows lit in the fog, the empty red ferry rocking at the jetty.</div>
 <p>This is a practice moment kept beside your game — it doesn&#x27;t change the real one. You can play it as often as you like.</p>
-<p>Not checked: I played it through once; the sheep picking up his bag was made for this moment and hasn&#x27;t been tried in a full game.</p></div>
-</div>
-</details>
+<p>Not checked: I played it through once; the sheep picking up his bag was made for this moment and hasn&#x27;t been tried in a full game.</p></div></div></details>
+<details><summary>Run 2 · Story: two sisters clearing a flat</summary><div class="chat"><div class="ub"><span class="who">The user · 1</span><p>Two sisters packing up a flat. Can it be a story in drawings where I choose things?</p><p class="aside">Thought, not said: I don&#x27;t want to have to tell the whole story myself.</p></div>
+<div class="pb"><span class="who">The pipeline · 1</span><p>Yes. Here is the same moment drawn three ways: the two sisters in a half-empty room, boxes on the floor, one of them holding a small object she has just found in a drawer.</p>
+<div class="pic"><b>Picture</b>Look 1 — soft pencil and watercolour, pale washes, the window light falling across the boxes; faces drawn simply, like a sketchbook.</div>
+<div class="pic"><b>Picture</b>Look 2 — clean flat shapes in a few muted colours, no outlines, the room seen straight on like a stage; the found object is the one bright colour.</div>
+<div class="pic"><b>Picture</b>Look 3 — ink lines with heavy black shadows and paper texture, closer in on the two faces; the boxes are dark shapes behind them.</div>
+<p>Caption: Pick one, or tell me what to take from each. These are sketches of a look, not finished art.</p>
+<p>After you pick, the first thing you can play will be this moment: you choose what the sister does with the object she found — keep it, give it to her sister, or put it in a box — and you see what changes.</p>
+<p>Not checked: nothing is playable yet.</p></div>
+<div class="ub"><span class="who">The user · 2</span><p>First one. Pale green walls. Can I be the younger one?</p><p class="aside">Thought, not said: I like the light on the boxes.</p></div>
+<div class="pb"><span class="who">The pipeline · 2</span><p>Yes — you are the younger sister. The story is seen through her eyes.</p>
+<div class="pic"><b>Picture</b>The room in the soft pencil-and-watercolour look, walls now pale green. The older sister kneels by a box; you are at the open drawer, holding a small tin with a dented lid.</div>
+<div class="ply"><b>Playable</b>The first moment. Tap the tin to open it: inside are old ticket stubs and a folded note. Then choose — &quot;Keep it in my pocket&quot;, &quot;Show my sister&quot;, or &quot;Put it in the box&quot;. Each choice gets one drawn reaction from your sister and one line of what you think. Keeping it hides the tin; showing it makes her stop packing and sit down.</div>
+<p>Caption: One moment, three ways it can go. Try each one.</p>
+<div class="vl"><b>Value you can change</b>words shown at once = 1 line</div>
+<p>Small question, answer only if something comes to mind: is there anything this should remind you of — a book, a film, a place, a picture, anything — and what about it?</p>
+<p>Not checked: the drawing is a sketch; only the first moment exists; the three choices do not yet lead anywhere further.</p></div>
+<div class="ub"><span class="who">The user · 3</span><p>I open the tin and show her.
+
+I like that she sits down. Reminds me of our old flat after we took the pictures down. You could still see the pale rectangles on the wall.</p><p class="aside">Thought, not said: I wanted a moment to sit there with her. I didn&#x27;t need the line telling me what I thought.</p></div>
+<div class="pb"><span class="who">The pipeline · 3</span><p>I took that into the room: the walls now carry pale rectangles where pictures used to hang.</p>
+<div class="pic"><b>Picture</b>The pale green room. Above the boxes, three lighter rectangles on the wall and one small nail left in. Your sister sits on the floor with the open tin between you.</div>
+<div class="ply"><b>Playable</b>The next moment, after you show her. She unfolds the note and reads it to herself, then looks up. Choose — &quot;Ask what it says&quot;, &quot;Wait&quot;, or &quot;Take it back gently&quot;. Asking: she reads one line aloud. Waiting: she hands it to you without a word. Taking it back: she lets go, and goes back to packing a little slower.</div>
+<p>Caption: The story so far is short — two moments. It keeps going from whatever you choose.</p>
+<p>Which way should the note point the story? Pick one, or none and I will choose:</p>
+<div class="pic"><b>Picture</b>A — the note is from someone they both knew, about this flat.</div>
+<div class="pic"><b>Picture</b>B — the note is from one sister to the other, written long ago.</div>
+<div class="pic"><b>Picture</b>C — the note is about something one of them never told the other.</div>
+<p>Not checked: the second moment has no ending yet; the rectangles are a sketch.</p></div>
+<div class="ub"><span class="who">The user · 4</span><p>I wait.
+
+B. From me to her. Can I turn the bit about what I&#x27;m thinking down to zero?</p><p class="aside">Thought, not said: Her handing it back says enough.</p></div>
+<div class="pb"><span class="who">The pipeline · 4</span><p>Done: your thoughts are off. Only what you see and what she does is left.</p>
+<div class="vl"><b>Value you can change</b>your thoughts shown after a choice = 0   (was 1; you can set it back)</div>
+<div class="pic"><b>Picture</b>You waited. Your sister holds the note out to you without a word. It is in your own handwriting, a child&#x27;s letters, pencil gone soft.</div>
+<div class="ply"><b>Playable</b>The third moment. You hold the note you wrote to her years ago. Choose — &quot;Read it aloud&quot;, &quot;Fold it away&quot;, or &quot;Give it back to her&quot;. Reading aloud: she laughs once, then turns to the window. Folding it away: she watches you put it in your pocket and says nothing. Giving it back: she keeps it, and picks up the next box.</div>
+<p>Caption: Three moments now. The words of the note stay hidden until you read it aloud.</p>
+<p>Not checked: the earlier two moments were re-read with your thoughts at zero and still make sense; I did not check how quiet the whole story feels with none at all over a longer stretch.</p></div>
+<div class="ub"><span class="who">The user · 5</span><p>I read it aloud.
+
+Don&#x27;t like the laugh. Can&#x27;t say why.</p><p class="aside">Thought, not said: I wish I knew what I&#x27;d just read to her.</p></div>
+<div class="pb"><span class="who">The pipeline · 5</span><p>You read it aloud: &quot;When you move out, take me with you.&quot; (Placeholder words — change them any time.)</p>
+<p>Here is her reaction as it is, beside three tries. Each changes one thing.</p>
+<div class="pic"><b>Picture</b>Now — she laughs once, then turns to the window.</div>
+<div class="pic"><b>Picture</b>Try 1, no sound — same moment, but she only smiles with her mouth closed, then turns to the window.</div>
+<div class="pic"><b>Picture</b>Try 2, slower — she says nothing for a long beat, looking at the note, before she turns to the window.</div>
+<div class="pic"><b>Picture</b>Try 3, toward you — instead of the window, she looks at you, then down at her hands.</div>
+<p>Caption: Pick one, mix two, or say none of them.</p>
+<p>Not checked: only this one moment was changed; her other reactions are as they were.</p></div>
+<div class="ub"><span class="who">The user · 6</span><p>Two, then three. Keep the words.
+
+Can I just put things in her box or mine and see what we say?</p><p class="aside">Thought, not said: Now I know what the note says, I want her to look at me.</p></div>
+<div class="pb"><span class="who">The pipeline · 6</span><p>Her reaction is now: a long pause over the note, then she looks at you. The note&#x27;s words stay as they are.</p>
+<p>And yes — here is one sketch of putting things in boxes:</p>
+<div class="pic"><b>Picture</b>Two open boxes on the floor, one with her name on tape, one with yours. Between them, a chipped blue mug.</div>
+<div class="ply"><b>Playable</b>Drag the mug into her box: she says &quot;You always hated that mug.&quot; Drag it into yours: she says &quot;Take it. You drank from it more than me.&quot; Leave it out: it stays on the floor for later.</div>
+<p>Caption: Sketch — one object only.</p>
+<p>This could be a small part of the story, or the way the whole story moves:</p>
+<div class="pic"><b>Picture</b>A — one packing scene between the moments you already have; the note and the tin stay the main path.</div>
+<div class="pic"><b>Picture</b>B — the whole story is packing: each thing you sort brings a moment, and the note is one of the things.</div>
+<p>Pick one; until you do, I only keep this one sketch.</p>
+<p>Not checked: the mug lines are not linked to what you chose about the note.</p></div>
+<div class="ub"><span class="who">The user · 7</span><p>I put the mug in her box.
+
+B. Do the rest like that. Keep the note for last.</p><p class="aside">Thought, not said: I like making her talk by moving things.</p></div>
+<div class="pb"><span class="who">The pipeline · 7</span><p>The mug went in her box: &quot;You always hated that mug.&quot; She keeps it anyway.</p>
+<p>Now the whole story is packing, and the note comes last. Making the rest of the things like the mug:</p>
+<div class="pic"><b>Picture</b>Progress — 6 of 8 things ready. [Stop</div>
+<p>button. The game you played before still works while this runs.]</p>
+<div class="pic"><b>Picture</b>The six ready, each in the same pencil-and-watercolour look: a coat too small for either of you; a radio that only gets one station; a cracked picture frame with no picture; a pair of skates tied together; a jar of buttons; a key to a door that is no longer yours.</div>
+<div class="ply"><b>Playable</b>The room with the six things on the floor, the two boxes, and the mug already packed. Sort them in any order. Each one gets her line for each box. When the floor is clear, the drawer with the tin opens — the note moment, as before.</div>
+<p>Caption: Two more are still being drawn. Tell me if any of these feels wrong.</p>
+<p>Not checked: the six were each tried once in each box; I have not played them in every order, so some lines may not fit what came just before.</p></div>
+<div class="ub"><span class="who">The user · 8</span><p>The key&#x27;s wrong. Neither of us gets to keep it. Leave that by the door for later.
+
+I put the skates in her box.</p><p class="aside">Thought, not said: I want her to remember I gave her those when we leave.</p></div>
+<div class="pb"><span class="who">The pipeline · 8</span><p>The skates went in her box. She ties the laces tighter before she lets go: &quot;These were never mine. You just let me think they were.&quot;</p>
+<p>The key is fixed: it no longer goes in either box.</p>
+<div class="pic"><b>Picture</b>The doorway of the room. A small key sits alone on the floor just inside the door, under the light switch.</div>
+<div class="ply"><b>Playable</b>Pick up the key — the boxes do not take it; it can only be set down by the door. Once it is there, it stays there.</div>
+<p>Caption: The key now waits by the door. What happens with it is saved for later, and nothing else changes until you say.</p>
+<div class="pic"><b>Picture</b>Progress — 8 of 8 things ready. The two last ones: a torn calendar still on the old month; a plant that has to go to one of you.</div>
+<p>Not checked: I checked the key can&#x27;t go into a box, and the skates line once; the two new things were tried once each, not in every order.</p></div>
+<div class="ub"><span class="who">The user · 9</span><p>Does she remember the skates when we get to the door? Just asking.</p><p class="aside">Thought, not said: I&#x27;d like to know if the things I pick matter after she says her line.</p></div>
+<div class="pb"><span class="who">The pipeline · 9</span><p>Not yet. Right now she remembers each thing only in the moment you sort it. When you reach the door, nothing she says depends on the skates, or on any other thing you packed.</p>
+<p>The door moment itself is still the one we saved for later, so there is nothing there yet for her to remember with.</p>
+<p>If you ever want her to carry things with her to the door, say so; nothing changes until you do.</p>
+<p>Not checked: nothing was changed this turn.</p></div>
+<div class="ub"><span class="who">The user · 10</span><p>Let&#x27;s do the door now. If I gave her the skates, she waits for me. Otherwise she goes on ahead.
+
+No words.</p><p class="aside">Thought, not said: I wanted something I did to change the ending. This would be enough.</p></div>
+<div class="pb"><span class="who">The pipeline · 10</span><p>The door is built. No words in it.</p>
+<div class="pic"><b>Picture</b>Ending A — you gave her the skates. The room is empty, rectangles pale on the green wall. She stands in the doorway with her box, waiting. You set the key down by the door; she holds the door open, and you go out together.</div>
+<div class="pic"><b>Picture</b>Ending B — you did not. The doorway is empty. Her box is already gone; through the window, she is crossing the street. You set the key down by the door and go out alone.</div>
+<div class="ply"><b>Playable</b>The whole story from the first box to the door: sort the eight things, the key by the door, the tin and the note last, then the door. Whether she waits depends only on where the skates went.</div>
+<p>Caption: Two endings, one difference. Play it through twice.</p>
+<p>Not checked: I played each ending once from start to end. I did not try every order of the other things, and the door does not respond to anything except the skates.</p></div></div></details>
+<details><summary>Run 3 · Management: a small bakery</summary><div class="chat"><div class="ub"><span class="who">The user · 1</span><p>I want a little bakery I can grow from one counter, where I decide how much to bake and see what I made that day. Can I look down into it like a dolls&#x27; house with little paper people going about their business?</p><p class="aside">Thought, not said: I already know what a bakery looks like. I&#x27;m wondering how soon I can try making money.</p></div>
+<div class="pb"><span class="who">The pipeline · 1</span><p>Here is your bakery, one counter, early morning, seen from above at a slant like a dolls&#x27; house with the front wall lifted off. Three looks of the same scene:</p>
+<div class="pic"><b>Picture</b>Look A, &quot;Cut paper&quot;: flat coloured paper shapes stacked in layers, soft shadows between them; the baker and two customers are paper cut-outs that bob as they walk; warm cream and rust colours.</div>
+<div class="pic"><b>Picture</b>Look B, &quot;Painted toy&quot;: the room looks like a painted wooden toy house; people are paper figures on little stands that slide and tilt; the oven glows orange.</div>
+<div class="pic"><b>Picture</b>Look C, &quot;Pencil and wash&quot;: thin ink lines with watercolour washes; the people are paper silhouettes; the day&#x27;s loaves are the only strongly coloured things in the room.</div>
+<p>Pick one, or mix them (&quot;A&#x27;s people in C&#x27;s room&quot; works). Once you choose, the counter becomes playable: you set how many loaves to bake, and the day runs until closing.</p>
+<p>Not checked: these are sketches of the look only; nothing moves or counts yet.</p></div>
+<div class="ub"><span class="who">The user · 2</span><p>B, the little wooden shop, but make the bread stand out like it does in C. And yes, let it keep selling when I close the page, I&#x27;d quite like to come back after lunch and find out how much I&#x27;ve made. Do I get to see what&#x27;s left on the trays at closing or just a total?</p><p class="aside">Thought, not said: I ran a stall one summer. You can tell a lot from what didn&#x27;t sell.</p></div>
+<div class="pb"><span class="who">The pipeline · 2</span><p>The painted wooden shop, with the bread picked out in strong colour as in C.</p>
+<div class="ply"><b>Playable</b>Morning in the shop. One slider: &quot;Loaves to bake&quot;. Press &quot;Open&quot; and the day runs in about two minutes: paper customers queue, buy, leave. At closing the trays show what is left.</div>
+<div class="vl"><b>Value you can change</b>loaves to bake = 20</div>
+<div class="vl"><b>Value you can change</b>price of a loaf = 3</div>
+<p>To your question: both. At closing you see the trays with the leftover loaves still on them, and a small card: baked 20, sold 14, left 6, takings 42.</p>
+<div class="pic"><b>Picture</b>Closing card on the counter, beside trays holding six leftover loaves.</div>
+<p>One thing I need from you before I build the &quot;come back after lunch&quot; part, because it changes how time works in the whole game:</p>
+<div class="pic"><b>Picture</b>Option 1, &quot;Shop clock&quot;: a day follows real time, say open 9 to 5 your time; close the page and it keeps selling; after lunch you find the morning&#x27;s sales.</div>
+<div class="pic"><b>Picture</b>Option 2, &quot;Your days&quot;: a day lasts a couple of minutes while you watch; close the page and the shop waits; you can play many days in one sitting.</div>
+<p>Not checked: what customers buy is a rough guess for now; nothing grows yet.</p></div>
+<div class="ub"><span class="who">The user · 3</span><p>I leave it at 20 and press Open. I count the six on the trays.
+
+Shop clock, the first one. Nine to five suits me. But hang on, 42 is what went in the till. Where&#x27;s the flour, where&#x27;s the cost of baking the six I didn&#x27;t sell? How much did I actually make?</p><p class="aside">Thought, not said: I like seeing the leftovers. I wouldn&#x27;t dare order a bigger oven on the strength of that little card, though.</p></div>
+<div class="pb"><span class="who">The pipeline · 3</span><p>You&#x27;re right, the card only showed the till. Fixed: every loaf now costs flour and baking, and the closing card shows what you actually kept.</p>
+<div class="pic"><b>Picture</b>New closing card: baked 20 (cost 20), sold 14 (took 42), left 6. Made today: 22. The six leftover loaves sit on the tray with a small grey &quot;cost 6&quot; tag.</div>
+<div class="vl"><b>Value you can change</b>cost to bake one loaf = 1</div>
+<div class="vl"><b>Value you can change</b>price of a loaf = 3</div>
+<div class="vl"><b>Value you can change</b>loaves to bake = 20</div>
+<p>Shop clock it is: the shop opens 9 and closes 5 your time, and keeps selling when the page is closed. When you come back you see a short &quot;while you were away&quot; card first.</p>
+<div class="pic"><b>Picture</b>&quot;While you were away, 9:00 to 1:15: sold 8, took 24&quot; over the shop, customers still queuing.</div>
+<p>So you can try things without waiting all day, there is a small &quot;hurry the day&quot; button for now; I can take it out later.</p>
+<p>One question: is there anything this should remind you of, a place, a book, a picture, anything, and which part of it?</p>
+<p>Not checked: the &quot;while you were away&quot; sums have only been tried on a pretend morning, not a real one.</p></div>
+<div class="ub"><span class="who">The user · 4</span><p>Hang on, who&#x27;s sold eight loaves while I was out? I never said to let anyone sell while I wasn&#x27;t there. Nine to five&#x27;s the hours on the door. I meant the bread could sit there cooling till I got back. Stop the selling when I close it, please.
+
+And that grey “cost 6” looks like another six coming off the 22. Is it? I&#x27;d rather just see the crumbs in the empty spaces, like the trays at the market by my old bus stop. By ten you knew exactly which buns to make more of.</p><p class="aside">Thought, not said: It&#x27;s unnerving coming back to a till somebody else has been in. At least the 22 makes sense if I ignore that tag.</p></div>
+<div class="pb"><span class="who">The pipeline · 4</span><p>Done: nobody sells while you&#x27;re away. The bread sits cooling on the trays until you come back. The door still says 9 to 5.</p>
+<div class="pic"><b>Picture</b>You return at 1:15: the shop is quiet, a &quot;back soon&quot; card in the window, all twenty loaves still on the trays, the paper baker dozing behind the counter.</div>
+<p>Your question: no, the grey tag was not another six off. The 22 already counts them. The tag is gone anyway: empty places on the trays now show crumbs, and leftovers just sit there.</p>
+<div class="pic"><b>Picture</b>Trays at 10 o&#x27;clock: the seeded loaves almost gone, crumbs where they were; plain loaves still mostly full. You can tell at a glance what sold.</div>
+<p>That market by the bus stop, where by ten you could read the trays: I&#x27;ll make the trays work like that, so a look tells you what to bake more of tomorrow.</p>
+<p>One thing changes what I build:</p>
+<div class="pic"><b>Picture</b>Option 1, &quot;Clock stops&quot;: while you&#x27;re away the day pauses; come back at 3 and it&#x27;s still 1:15 in the shop.</div>
+<div class="pic"><b>Picture</b>Option 2, &quot;Clock runs, door shut&quot;: the day carries on without customers; come back after 5 and the day has ended with whatever was left.</div>
+<p>Not checked: the earlier &quot;keep selling&quot; version is kept aside, not deleted.</p></div>
+<div class="ub"><span class="who">The user · 5</span><p>Second one. Five o&#x27;clock is five o&#x27;clock. Actually, thinking about it, people should still be able to pop an order through the letterbox overnight. No money changes hands till I open up. I want to know before I bake how many are spoken for.
+
+I turn the price up to 4. Is that both kinds of bread? I only meant the seeded ones.</p><p class="aside">Thought, not said: The crumbs are exactly right. Odd that I&#x27;ve got two kinds of bread now and only one price.</p></div>
+<div class="pb"><span class="who">The pipeline · 5</span><p>Five o&#x27;clock is five o&#x27;clock: the day ends at closing whether you&#x27;re there or not.</p>
+<p>Your question: yes, that one price was for both breads. Now each bread has its own price. Seeded is at 4 as you set it; plain went back to 3.</p>
+<div class="vl"><b>Value you can change</b>price of a plain loaf = 3</div>
+<div class="vl"><b>Value you can change</b>price of a seeded loaf = 4</div>
+<div class="vl"><b>Value you can change</b>cost to bake one loaf = 1</div>
+<p>The letterbox, as a sketch:</p>
+<div class="pic"><b>Picture</b>Morning, before baking: a little pile of folded paper notes on the mat under the letterbox. A card beside the oven reads &quot;Spoken for: 3 plain, 2 seeded.&quot; Below it, the bake sliders.</div>
+<div class="pic"><b>Picture</b>During the day, a paper customer comes in, hands over a note and pays; the reserved loaves sit on a shelf behind the counter with a tied string.</div>
+<div class="ply"><b>Playable</b>Tomorrow morning with the letterbox: read the notes, set your bake, open up.</div>
+<p>The notes are paid for when the person comes to collect, as you said: no money until you open.</p>
+<p>Not checked: how many notes arrive each night is my guess for now; I haven&#x27;t tried what happens if someone never comes to collect.</p></div>
+<div class="ub"><span class="who">The user · 6</span><p>I read the orders and set it to ten plain and ten seeded.
+
+Hang on, if they&#x27;ve put the note through my door how are they handing me the same note again? Just let them tell me their name. Keep the string round the loaves, I like that. And can we see the whole thing flat instead? With the shelf behind the counter I can&#x27;t count the ones at the back. I want to see the trays and the orders all laid out in front of me. If nobody comes for those two seeded ones by five, where do they show up on my closing card?</p><p class="aside">Thought, not said: I thought I wanted the little wooden shop. Now I&#x27;m craning my neck trying to see behind my own counter.
+
+--- aside (not sent) ---
+undefined</p></div>
+<div class="pb"><span class="who">The pipeline · 6</span><p>Fixed: people collecting an order now just say their name; you tick it off the note. The string stays round the loaves.</p>
+<div class="pic"><b>Picture</b>A paper customer at the counter, a speech bubble &quot;Mrs. on the corner, two seeded&quot;; the baker unties nothing, just hands over the stringed loaves; the note on the board gets a tick.</div>
+<p>Your question: orders nobody collects by five get their own line on the closing card, so they don&#x27;t hide among the leftovers.</p>
+<div class="pic"><b>Picture</b>Closing card: baked 10 plain, 10 seeded… &quot;Not collected: 2 seeded (cost 2, not paid)&quot;. The two stringed loaves sit apart on the card.</div>
+<p>Seeing it flat changes the whole game&#x27;s view, so here are three ways; nothing changes until you pick:</p>
+<div class="pic"><b>Picture</b>Option 1, &quot;All flat&quot;: the whole shop drawn straight on, like a picture-book page; trays in a row, the orders pinned on a board beside them. The dolls&#x27;-house view goes.</div>
+<div class="pic"><b>Picture</b>Option 2, &quot;Flat when counting&quot;: the dolls&#x27; house stays for the day; one tap lays the trays and orders out flat in front of you, and back again.</div>
+<div class="pic"><b>Picture</b>Option 3, &quot;Flat counter, house behind&quot;: a flat counter and trays across the bottom of the screen, with the dolls&#x27;-house room smaller behind it.</div>
+<p>Not checked: your 10 and 10 bake hasn&#x27;t been run through a day yet; it waits for your view choice.</p></div>
+<div class="ub"><span class="who">The user · 7</span><p>First one, all flat. I don&#x27;t want to be pressing a button every time I count. And why are we waiting to sell the bread while I decide where the trays go? I&#x27;d still like to see how my ten and ten did.
+
+There&#x27;s something about that little order slip that bothers me. I don&#x27;t know what. Could you show me a few ways of doing one for the two seeded loaves? Leave the bigger oven till later.</p><p class="aside">Thought, not said: I thought the day was already going. Now I&#x27;m wondering whether the clock actually stops every time I ask for something.
+
+--- aside (not sent) ---
+undefined</p></div>
+<div class="pb"><span class="who">The pipeline · 7</span><p>All flat it is, and you&#x27;re right, the day shouldn&#x27;t have waited. Here&#x27;s your ten and ten, run in the new flat shop:</p>
+<div class="pic"><b>Picture</b>The shop straight on, like a picture-book page: paper people walk left to right past the counter; across the front, the plain tray and the seeded tray side by side; the order board pinned to the right.</div>
+<div class="ply"><b>Playable</b>Your day, 10 plain and 10 seeded, as it went.</div>
+<div class="pic"><b>Picture</b>Closing card: plain sold 9, left 1. Seeded sold 6, left 2, not collected 2 (cost 2, not paid). Took 51, cost 20. Made today: 31.</div>
+<p>The order slip. Here is the one you have beside three tries, each changing one thing:</p>
+<div class="pic"><b>Picture</b>Now: a white square slip, neat printed writing, &quot;2 seeded&quot;.</div>
+<div class="pic"><b>Picture</b>Try 1, the paper: a torn corner of brown bag paper instead of white.</div>
+<div class="pic"><b>Picture</b>Try 2, the writing: a hurried handwritten scrawl instead of print.</div>
+<div class="pic"><b>Picture</b>Try 3, where it sits: a little tag tied into the loaves&#x27; string instead of pinned on the board.</div>
+<p>Pick one, mix them, or say none.</p>
+<p>The bigger oven is noted for later.</p>
+<p>Not checked: the flat shop has only had this one day run through it; the dolls&#x27;-house version is kept aside.</p></div>
+<div class="ub"><span class="who">The user · 8</span><p>First one, the bit of brown paper. That&#x27;s what we used to do with the bags that split. Keep the writing nice and clear, though, I&#x27;ve got to read it from across the counter. Do the rest of the orders like that and let me see tomorrow morning&#x27;s board.
+
+Nine threes and six fours, yes, that&#x27;s 51. I can follow it now.</p><p class="aside">Thought, not said: I&#x27;d have sworn it was the writing I didn&#x27;t like until I saw the brown paper. I&#x27;m glad I can check the day&#x27;s money in my head now.
+
+--- aside (not sent) ---
+undefined</p></div>
+<div class="pb"><span class="who">The pipeline · 8</span><p>Brown bag paper with clear, steady writing: I&#x27;m making every order slip that way, the notes on the mat in the morning and the ones on the board.</p>
+<div class="pic"><b>Picture</b>The finished example, close up: a torn piece of brown bag paper, clear dark writing &quot;2 seeded, for the corner house&quot;, readable at a distance.</div>
+<p>Making the rest: 4 of 6 done. [Stop]</p>
+<p>While they&#x27;re being made, today&#x27;s shop still plays as it was, with the white slips.</p>
+<div class="pic"><b>Picture</b>Tomorrow morning&#x27;s board, flat in front of you: six brown-paper slips pinned in a row. Plain: 1, 2, 1. Seeded: 2, 1, 3. A small total at the top: &quot;Spoken for: 4 plain, 6 seeded.&quot; Your bake sliders below.</div>
+<div class="ply"><b>Playable</b>Tomorrow morning: read the board, set your bake, open up. Ready when all six slips are done.</div>
+<p>Glad the sums read clearly now.</p>
+<p>Not checked: the slips have only been looked at on the board, not yet tried in someone&#x27;s hand at the counter.</p></div>
+<div class="ub"><span class="who">The user · 9</span><p>That two seeded one still says “the corner house”. There&#x27;s a house on every corner. I need a name on that one or how do I know who to give it to?
+
+And just tell me, why does it say four done when I&#x27;m looking at six on the board? Can I open for the day yet?</p><p class="aside">Thought, not said: I&#x27;m starting to lose track of which bits of tomorrow morning I can actually use.</p></div>
+<div class="pb"><span class="who">The pipeline · 9</span><p>Your question first: that board picture showed how it would look once finished; two slips weren&#x27;t made yet. I should have marked it as a preview. All six are done now, and yes, you can open.</p>
+<p>The corner house slip: fixed. I checked the other five too; two more had no name, so now every slip carries a name.</p>
+<div class="pic"><b>Picture</b>The board: six brown-paper slips, each with a name in clear writing: &quot;Brindle, 1 plain&quot; · &quot;Tamsin, 2 plain&quot; · &quot;Mr. Fenn, 1 plain&quot; · &quot;Pellow, 2 seeded&quot; · &quot;Odgers, 1 seeded&quot; · &quot;Pask, 3 seeded&quot;. Spoken for: 4 plain, 6 seeded, the same as before.</div>
+<p>When someone comes in they say their name and you find it on the board.</p>
+<div class="ply"><b>Playable</b>Tomorrow morning: read the board, set your bake, open up.</div>
+<div class="vl"><b>Value you can change</b>loaves to bake, plain = 10</div>
+<div class="vl"><b>Value you can change</b>loaves to bake, seeded = 10</div>
+<p>Not checked: whether two people with the same name could both order; I haven&#x27;t tried that.</p></div>
+<div class="ub"><span class="who">The user · 10</span><p>I set plain to four and seeded to six and press Open.
+
+Right, that&#x27;s exactly what&#x27;s on the board. If everybody collects, that&#x27;s 36 in the till and 26 for me. I want to see what actually happens at five, especially if somebody walks in off the street and tries to buy one of those six.</p><p class="aside">Thought, not said: I feel like I&#x27;m finally running the shop. I wouldn&#x27;t put my own money into a bigger oven till I knew those orders were safe.</p></div>
+<div class="pb"><span class="who">The pipeline · 10</span><p>Your sums are right: 36 and 26 if everyone collects. Here&#x27;s how the day went:</p>
+<div class="ply"><b>Playable</b>Your day, 4 plain and 6 seeded, all spoken for.</div>
+<div class="pic"><b>Picture</b>11 o&#x27;clock: a paper customer off the street points at the stringed seeded loaves. The baker shakes her head and taps the board. The customer leaves; a small &quot;turned away&quot; mark appears by the door.</div>
+<p>Loaves on the board aren&#x27;t for sale to anyone else. Someone who walks in wanting one is turned away, and you see how many.</p>
+<div class="pic"><b>Picture</b>Closing card at five: Collected: Brindle, Tamsin, Mr. Fenn, Pellow, Pask. Not collected: Odgers, 1 seeded (cost 1, not paid). Took 32, cost 10. Made today: 22. Turned away: 3 (wanted bread, none free). The one stringed seeded loaf sits apart.</div>
+<p>Those three turned away are a hint: tomorrow you might bake a few extra beyond what&#x27;s spoken for.</p>
+<div class="vl"><b>Value you can change</b>price of a plain loaf = 3</div>
+<div class="vl"><b>Value you can change</b>price of a seeded loaf = 4</div>
+<p>Not checked: the turned-away count is my own guess at how many walk in; whether the bigger oven idea changes these numbers is still parked for later.</p></div>
+<div class="ub"><span class="who">The user · 11</span><p>Yes, 22, that&#x27;s right. But did all three of them want seeded? I only saw the one at eleven. And when you say you guessed three, do you mean three people actually came in and got turned away today, or you just put three on the card? Don&#x27;t bake any extra yet, I&#x27;m only asking.</p><p class="aside">Thought, not said: I was all set to order more flour till I read that last bit. I need to know which numbers I can trust.</p></div></div></details>
+<details><summary>Run 4 · Shooting at tin ducks</summary><div class="chat"><div class="ub"><span class="who">The user · 1</span><p>Give me a paint gun and some moving targets I can run around and shoot, looking straight down the gun. Can I have a go now?</p><p class="aside">Thought, not said: I&#x27;ve got a few minutes. Please don&#x27;t make me pick a whole bunch of stuff first.</p></div>
+<div class="pb"><span class="who">The pipeline · 1</span><div class="ply"><b>Playable</b>Sketch: a small grey yard seen from behind your paint gun. Move with W A S D, look with the mouse, click to fire. Five round targets slide left and right; a hit leaves a splash of paint and the target flips over. Paint is plain blue for now.</div>
+<p>Yes, here it is: a rough sketch you can play right now. Click into it to start.</p>
+<p>While you play, here are three ways it could look. No need to choose now; tap one whenever you like, or ignore them and I&#x27;ll keep the plain one.</p>
+<div class="pic"><b>Picture</b>Look 1, &quot;Toy yard&quot;: bright plastic colours, chunky targets on rails, big soft paint splats, sunny sky.</div>
+<div class="pic"><b>Picture</b>Look 2, &quot;Warehouse at night&quot;: dark concrete, hanging lights, neon paint that glows where it lands.</div>
+<div class="pic"><b>Picture</b>Look 3, &quot;Painted paper&quot;: everything looks hand-painted, targets are cardboard cut-outs, paint drips like watercolour.</div>
+<div class="vl"><b>Value you can change</b>target speed = 3</div>
+<div class="vl"><b>Value you can change</b>shots before reload = 12</div>
+<p>Not checked: only tried on a laptop with a mouse; not tried on a phone or touch screen; no sound yet.</p></div>
+<div class="ub"><span class="who">The user · 2</span><p>I crank the speed up to 6, run sideways and shoot at the far one.
+
+Yeah, that&#x27;s more like it. Do the dark one with the glowing paint. I need a proper metal clack when I hit one, like the ducks at the fair. Give me a minute on the clock and let&#x27;s see how many I can get.</p><p class="aside">Thought, not said: Straight in. Good. I can barely tell whether I hit the far ones without the sound.</p></div>
+<div class="pb"><span class="who">The pipeline · 2</span><div class="ply"><b>Playable</b>The night warehouse. Concrete floor, hanging lamps, your paint glows green where it lands and stays glowing. A metal &quot;clack&quot; when a target is hit and flips. A 60-second clock at the top; your hit count beside it. When the clock ends: your count, and &quot;Again&quot;.</div>
+<p>Done: the dark warehouse, glowing paint, a fair-stall clack on every hit, and one minute on the clock. Your speed of 6 is kept.</p>
+<div class="vl"><b>Value you can change</b>target speed = 6</div>
+<div class="vl"><b>Value you can change</b>round length in seconds = 60</div>
+<div class="vl"><b>Value you can change</b>shots before reload = 12</div>
+<div class="vl"><b>Value you can change</b>paint glow brightness = 5</div>
+<p>The plain grey yard is kept; say &quot;back to the yard&quot; any time.</p>
+<p>Not checked: the clack is a first try and may be too loud; the glow was only looked at on one screen; still no phone or touch controls.</p></div>
+<div class="ub"><span class="who">The user · 3</span><p>I hit Again and turn the glow down to 2.
+
+That green&#x27;s still hanging there after the thing flips back up, so I just wasted a shot on the old splat. Clear it when it comes back. Turn the clack down a bit too. Actually ditch the clock, I keep looking up at it. Let me go till I miss three times. Does shooting while I&#x27;m out of paint count as a miss?</p><p class="aside">Thought, not said: The clack&#x27;s good but it&#x27;s right in my ear. I want another go already.</p></div>
+<div class="pb"><span class="who">The pipeline · 3</span><div class="ply"><b>Playable</b>Same warehouse, glow 2. A target&#x27;s old splat is wiped the moment it flips back up. The clack is softer. No clock: three small paint pots in the corner; each shot that hits nothing empties one. Third miss ends the round with your count and &quot;Again&quot;.</div>
+<p>Fixed: old splats now clear when a target comes back. Clack turned down. Clock gone; you play until three misses.</p>
+<p>Your question: no. Clicking with an empty gun fires nothing, so it isn&#x27;t a miss. Only a paint shot that hits no target counts. Reload is the R key, or it reloads by itself when empty.</p>
+<div class="vl"><b>Value you can change</b>misses allowed = 3</div>
+<div class="vl"><b>Value you can change</b>clack loudness = 4</div>
+<div class="vl"><b>Value you can change</b>paint glow brightness = 2</div>
+<div class="vl"><b>Value you can change</b>target speed = 6</div>
+<p>The one-minute version is kept if you want it back.</p>
+<p>Not checked: a splat that lands half on a target and half on the wall; whether a shot through a gap between two targets feels fair as a miss.</p></div>
+<div class="ub"><span class="who">The user · 4</span><p>I take a few shots right at the edges.
+
+Something still feels off. Can&#x27;t tell if it&#x27;s the paint or the way the thing goes over. Can you give me a couple to actually shoot at and compare? Skip the explanation.</p><p class="aside">Thought, not said: Three misses is much better. I&#x27;m getting the clack but I don&#x27;t feel like I knocked anything over.</p></div>
+<div class="pb"><span class="who">The pipeline · 4</span><p>Four short rooms, one target each. Shoot them, pick one, mix them, or say none.</p>
+<div class="ply"><b>Playable</b>Now: the target as it is.</div>
+<div class="ply"><b>Playable</b>Try A, the paint: a fatter splash that bursts out and drips, and wraps round the target&#x27;s edge instead of cutting off.</div>
+<div class="ply"><b>Playable</b>Try B, the flip: the target jerks back from the hit, then snaps over fast and rocks once, like a tin plate on a hinge.</div>
+<div class="ply"><b>Playable</b>Try C, the edges: a shot that just clips the rim now counts and knocks the target round sideways.</div>
+<p>Not checked: the tries are quick rooms; none is in the full game yet.</p></div>
+<div class="ub"><span class="who">The user · 5</span><p>I shoot B twice, then skim the edge on C.
+
+B. That&#x27;s it. Keep the sideways thing from C for the edges too. Can I try that on one of those little tin ducks that scoot along a rail? Just give me one to shoot first.</p><p class="aside">Thought, not said: I knew it as soon as it rocked back. Didn&#x27;t bother finishing the other room.</p></div>
+<div class="pb"><span class="who">The pipeline · 5</span><p>B it is, with C&#x27;s sideways knock on rim shots. All five targets now hit that way.</p>
+<div class="ply"><b>Playable</b>Sketch: one tin duck. Flat painted tin, dented, chipped yellow paint, on a rail along the back wall of the warehouse. It scoots left to right, bumps at the end and comes back. Hit it: it jerks back, snaps over on its hinge and rocks; clip its edge and it spins round. Your glowing paint stays on its tin. The other targets are still there to compare.</div>
+<div class="vl"><b>Value you can change</b>duck speed on rail = 4</div>
+<div class="vl"><b>Value you can change</b>duck pause at rail end, in tenths of a second = 3</div>
+<p>Not checked: only one duck, so no idea yet how a row of them looks or whether they block each other&#x27;s shots.</p></div>
+<div class="ub"><span class="who">The user · 6</span><p>I turn the duck up to 7 and the pause down to 0. I shoot it just as it turns.
+
+Yep. Make the rest. Swap the round ones out for a whole row of these. Different colours later, I want to shoot the row now.</p><p class="aside">Thought, not said: That little kick when I catch the edge is great. I want to see how fast I can clear them.</p></div>
+<div class="pb"><span class="who">The pipeline · 6</span><div class="ply"><b>Playable</b>The warehouse with the round targets gone. Along the back wall, a row of eight tin ducks nose to tail on one rail, all scooting at your speed 7, turning with no pause. Each one has its own dents and chips. Hit one: it jerks, flips, rocks; clip one: it spins. Three misses ends the round.</div>
+<p>Your row is in. The ducks were made from your one example, so they are all yellow for now. Different colours are on the list for later.</p>
+<p>Making them: 8 of 8 done.</p>
+<div class="vl"><b>Value you can change</b>duck speed on rail = 7</div>
+<div class="vl"><b>Value you can change</b>duck pause at rail end = 0</div>
+<div class="vl"><b>Value you can change</b>ducks in the row = 8</div>
+<div class="vl"><b>Value you can change</b>gap between ducks, in duck widths = 1</div>
+<p>The round targets are kept, in case you want them back.</p>
+<p>Not checked: whether a duck behind a flipped one can be hit through the gap; how the row looks on a small screen.</p></div>
+<div class="ub"><span class="who">The user · 7</span><p>I run right up the side and shoot down the row.
+
+That last duck&#x27;s useless from here. All I see is a yellow sliver when it turns. Stick it up higher on its own, leave the other seven where they are.</p><p class="aside">Thought, not said: The first few went down beautifully. I hate wasting my last shot on something I can barely see.</p></div>
+<div class="pb"><span class="who">The pipeline · 7</span><div class="ply"><b>Playable</b>Same warehouse. Seven ducks on the low rail as before. The eighth now runs alone on a short high rail above them, near the hanging lamps, tilted a little toward the floor so you see its face from the side as well as the front.</div>
+<p>Moved: the last duck has its own high rail. The other seven are untouched.</p>
+<div class="vl"><b>Value you can change</b>high duck height, in metres = 3</div>
+<div class="vl"><b>Value you can change</b>high duck speed = 7</div>
+<p>Not checked: the seven low ducks also turn thin when seen from the very side; I left them as they are.</p></div>
+<div class="ub"><span class="who">The user · 8</span><p>I take out the high one first.
+
+Better. Quick question, do they stay down if I hit all eight or do they keep popping up till I miss three? Just tell me, don&#x27;t change it.</p><p class="aside">Thought, not said: I&#x27;ve got time for one more run. I want to know what I&#x27;m aiming for.</p></div>
+<div class="pb"><span class="who">The pipeline · 8</span><p>They keep popping up. Each duck you hit lies flat for about two seconds, then flips back up with its splat wiped. Even if you knock down all eight, they come back one by one, and the round goes on until your third miss. Nothing was changed.</p>
+<div class="vl"><b>Value you can change</b>seconds a hit duck stays down = 2</div></div>
+<div class="ub"><span class="who">The user · 9</span><p>I put it up to 5 seconds and hit Again. I&#x27;m going for all eight down at once. If I pull it off, give me one big clang so I know I did it. Keep the three misses.</p><p class="aside">Thought, not said: Five seconds might be pushing it. That&#x27;s half the fun.</p></div>
+<div class="pb"><span class="who">The pipeline · 9</span><div class="ply"><b>Playable</b>Same warehouse, ducks stay down 5 seconds. Get all eight down at the same moment and you hear one big, deep clang, the hanging lamps swing once, and &quot;ALL EIGHT&quot; flashes over your count. The ducks then come back up as usual. Three misses still ends the round.</div>
+<p>Your clang is in. Five seconds kept. Three misses kept.</p>
+<div class="vl"><b>Value you can change</b>seconds a hit duck stays down = 5</div>
+<div class="vl"><b>Value you can change</b>big clang loudness = 7</div>
+<p>Not checked: I could not get all eight down myself in a quick go with the high one at speed 7, so the clang was triggered by hand to hear it, not by playing.</p></div>
+<div class="ub"><span class="who">The user · 10</span><p>I go for the high one first, then sweep across the bottom row.
+
+Lose the big writing. The clang&#x27;s enough. Did I actually get all eight before the first one came back up? I&#x27;ve got to go.</p><p class="aside">Thought, not said: I came for a quick blast and stayed for the ducks. I&#x27;d have liked to know somebody had actually managed all eight.</p></div>
+<div class="pb"><span class="who">The pipeline · 10</span><p>Big writing gone; just the clang now.</p>
+<p>Your last round: seven, not eight. The high duck came back up a moment before your last low one went down, so no clang. Close.</p>
+<div class="ply"><b>Playable</b>The game as you left it, ready when you are back.</div>
+<p>Saved for later: different duck colours.</p>
+<p>Not checked: the round record is read from the game&#x27;s own count; I did not replay it.</p></div></div></details>
+<details><summary>Run 5 · Open world: a coast of lit windows</summary><div class="chat"><div class="ub"><span class="who">The user · 1</span><p>I want a whole coast I can walk along in 3D with towns all the way round, and if I see a light in a window miles off I want to be able to go into that house. It should all be there for my friends too, even when I&#x27;m asleep.</p><p class="aside">Thought, not said: I don&#x27;t see why the world has to stop just because I close the page.</p></div>
+<div class="pb"><span class="who">The pipeline · 1</span><p>Here is one stretch of your coast at dusk, drawn three ways. Same spot each time: a path along the cliff, a small town below, one lit window far across the bay.</p>
+<div class="pic"><b>Picture</b>Look 1 &quot;Soft and painted&quot;: warm watercolour sky, rounded houses, the lit window a small gold dot across the water</div>
+<div class="pic"><b>Picture</b>Look 2 &quot;Clean shapes&quot;: simple flat-coloured blocks, strong sunset colours, long shadows, the window a bright square</div>
+<div class="pic"><b>Picture</b>Look 3 &quot;Misty and real-ish&quot;: grey-blue fog, rough rock, the town half hidden, the window glowing through haze</div>
+<p>Pick one, or mix (&quot;Look 2&#x27;s colours with Look 3&#x27;s fog&quot;). Whatever you pick becomes something you can walk in next: you on the cliff path, the lit window ahead, and you can walk to that house and step inside.</p>
+<p>About the whole coast and your friends: both are possible in some form, and there are real choices in how big and how &quot;always on&quot; it can be. I&#x27;ll show you those choices as pictures once you&#x27;ve walked the first stretch, so you can judge from something real rather than from my words.</p>
+<p>Not checked: nothing is built yet; these are three sketches of one view.</p></div>
+<div class="ub"><span class="who">The user · 2</span><p>Three, with the sun catching the windows like in the second one. I used to sit on the train picking a lit window way off across the fields and wondering who was in there. That&#x27;s what I want, except this time I can go and find out.
+
+Can I fly over first and pick any house to go inside? I don&#x27;t want just the one you&#x27;ve picked out for me.</p><p class="aside">Thought, not said: “In some form” worries me. I want my friends to be able to point at anything out there and go there too.</p></div>
+<div class="pb"><span class="who">The pipeline · 2</span><p>The misty look with low sun flashing off the glass. Now you can try it.</p>
+<div class="ply"><b>Playable</b>Dusk over one bay. Hold the button to rise and fly over the town; let go to drop to the path. Twelve houses, a few windows lit. Click any lit window from the air and you land at its door and step in.</div>
+<div class="pic"><b>Picture</b>what you&#x27;ll find inside one: a small kitchen, a kettle, a coat on a chair, nobody home yet</div>
+<p>Your train-window feeling is noted: a stranger&#x27;s light, far off, and now you can arrive.</p>
+<p>One question, because it changes what gets made. Every house can be entered, but the insides can come about in different ways:</p>
+<div class="pic"><b>Picture</b>A &quot;Every lit house opens, each room made as you arrive&quot;: always something there, rooms are simpler and some will feel alike</div>
+<div class="pic"><b>Picture</b>B &quot;Fewer houses, each made by hand&quot;: richer rooms with their own story, unlit houses stay shut</div>
+<div class="pic"><b>Picture</b>C &quot;A mix&quot;: every lit house opens; a few special ones are hand-made and you won&#x27;t know which</div>
+<div class="vl"><b>Value you can change</b>flying height = 40</div>
+<div class="vl"><b>Value you can change</b>lit windows at dusk = 5 of 12</div>
+<p>Not checked: only one bay exists; I tried flying and entering one house, not all twelve, and not on a slower computer.</p></div>
+<div class="ub"><span class="who">The user · 3</span><p>I fly over the rooftops, pick a light right out on the end and go in. Whose coat is that? Where are they?
+
+Why can&#x27;t I have B for all twelve? You&#x27;ve only got twelve houses here. And I turn the lit windows up to twelve because I want to get into that dark one by the water too. If I come back tomorrow I expect to find that same kitchen and whoever lives there getting on with their day, even if I haven&#x27;t been in since.</p><p class="aside">Thought, not said: Getting from that speck of light to an actual kitchen was brilliant. Jumping straight to the door did feel a bit like cheating, though.</p></div>
+<div class="pb"><span class="who">The pipeline · 3</span><p>Whose coat? Nobody&#x27;s yet. The people don&#x27;t exist so far; that kitchen is a stage waiting for them.</p>
+<div class="vl"><b>Value you can change</b>lit windows at dusk = 12 (was 5)</div>
+<p>Done: every house is lit now, the dark one by the water too.</p>
+<p>You&#x27;re right: for twelve houses, B is fine. Each will be made by hand. Here is the first one, as a sketch, so you can say yes before I make the other eleven:</p>
+<div class="pic"><b>Picture</b>SKETCH, house by the water: a fisher&#x27;s front room, net half-mended on the table, boots by the stove, a radio left on low</div>
+<p>&quot;Tomorrow, same kitchen, and they&#x27;ve been getting on with their day&quot;: that can work. When you come back, the game counts the hours you were gone and moves each person along: kettle cold, coat gone, a note on the table. You decide where that world lives:</p>
+<div class="pic"><b>Picture</b>A &quot;On my computer&quot;: carries on by the clock, only you see it, nothing to run or pay for</div>
+<div class="pic"><b>Picture</b>B &quot;Shared with friends&quot;: one world for everyone, even while you sleep; needs a small computer kept running somewhere, with a monthly cost and someone looking after it</div>
+<p>Not checked: the other eleven rooms aren&#x27;t made; nothing is saved between visits yet.</p></div>
+<div class="ub"><span class="who">The user · 4</span><p>Yes, I like the half-finished net. Make the other eleven, all different like that. Keep the kitchen with the coat in whichever house I went into first.
+
+But why should I pay every month? If mine can work out where the fisherman went while I was asleep, why can&#x27;t my friends&#x27; phones work out the same thing? I want us to be able to meet at his door and go in together. I&#x27;m not agreeing to a bill for that.</p><p class="aside">Thought, not said: I was expecting the houses to take some doing. I didn&#x27;t think getting my friends in would be the expensive bit.</p></div>
+<div class="pb"><span class="who">The pipeline · 4</span><p>The set has started: eleven houses, each different like the fisher&#x27;s. Coat kitchen stays in the end house, the first one you entered.</p>
+<div class="ply"><b>Playable</b>the bay as it is now; finished rooms open as they arrive</div>
+<p>Making rooms: 1 of 11 done. [Stop]</p>
+<p>You&#x27;re right about the fisherman, and it&#x27;s a good point. If everyone&#x27;s game uses the same clock and the same rules, every phone works out the same thing on its own: your friend opens it at 3am and he&#x27;s at sea, and so does yours. No bill for that.</p>
+<p>What a phone can&#x27;t do alone is find another phone. To stand at his door together, your two games need to be introduced, and something has to be awake to do the introducing. So:</p>
+<div class="pic"><b>Picture</b>A &quot;Same world, each on our own&quot;: everyone&#x27;s coast matches, you can leave each other notes by message, but you don&#x27;t see each other; free</div>
+<div class="pic"><b>Picture</b>B &quot;Meet when we&#x27;re both playing&quot;: one of you opens the door, the other joins by a link; uses a free go-between, which I can&#x27;t promise will stay free forever</div>
+<div class="pic"><b>Picture</b>C &quot;Always open, even when nobody&#x27;s on&quot;: the monthly one; set aside unless you ask</div>
+<p>Not checked: nothing shared has been tried; the rooms are still being made.</p></div>
+<div class="ub"><span class="who">The user · 5</span><p>B. I&#x27;ll send a link. If that starts costing anything I want it to stop before I get charged.
+
+I went back out and picked the light at the end again and it still jumps straight to the door. I missed the whole walk. I know I asked to fly but I&#x27;ve changed my mind, put me down on the beach and let me walk the whole way, even out to the islands when the tide&#x27;s out. Turn the mist down a little too, I lost sight of the window.
+
+Can I do that on my old phone with three friends walking beside me? I don&#x27;t want to get halfway there and have the house disappear.</p><p class="aside">Thought, not said: I&#x27;m relieved I can have company for free. I want to see that same window get bigger and bigger as I go.</p></div>
+<div class="pb"><span class="who">The pipeline · 5</span><p>B it is. The rule is written in: if the go-between ever asks for money, sharing simply switches off. You are never charged.</p>
+<p>On a copy, the walking version:</p>
+<div class="ply"><b>Playable</b>you start on the beach below the town. No flying, no jumping. Walk the shore and up the lanes to any lit door. Rooms: 4 of 11 made, still going. [Stop</div>
+<p>]</p>
+<div class="vl"><b>Value you can change</b>mist = 0.45 (was 0.6)</div>
+<p>the end-house window stays in sight from the beach now.
+If you miss flying, the old version is kept.</p>
+<p>Your old phone with three friends: honest answer, I don&#x27;t know yet, and I won&#x27;t promise it. What I can promise: houses never vanish. On a weaker phone, far-off houses are drawn simpler, and fill in as you get close. [VALUE: far detail on slow phones = 0.5] I&#x27;ll try four walkers on a slow-phone setting before I tell you it&#x27;s fine.</p>
+<p>Islands when the tide is out: lovely. One question, since it changes how the whole coast behaves:</p>
+<div class="pic"><b>Picture</b>A &quot;Real tide&quot;: follows the real clock, the same for you and your friends; some evenings the islands are cut off</div>
+<div class="pic"><b>Picture</b>B &quot;Game tide&quot;: goes out every half hour of play, so you always get a chance</div>
+<p>Not checked: the walk on any phone; four people together; the islands don&#x27;t exist yet.</p></div>
+<div class="ub"><span class="who">The user · 6</span><p>A. If we get there too late we get there too late. What happens if I&#x27;m still in a house on the island when the water comes back?
+
+I walked all the way up to the coat kitchen. Keep the walk, I could follow that one window the whole way. I don&#x27;t much like the town now I&#x27;m actually in it and I couldn&#x27;t tell you why. Leave flying for later. I want to try that walk with the other three on my old phone before we go any further with the coast.</p><p class="aside">Thought, not said: I got what I asked for and somehow I still wanted to go straight back down to the beach. I wish I knew what was missing.</p></div>
+<div class="pb"><span class="who">The pipeline · 6</span><p>Real tide it is. The walk stays. Flying is parked for later. The coast stops growing until your four-walker try.</p>
+<p>Caught on the island when the water comes back: nothing is decided yet. My suggestion: you&#x27;re stuck until the next low tide, like real life, and can wait it out in the house. Say if you&#x27;d rather something else.</p>
+<p>Your try:</p>
+<div class="ply"><b>Playable</b>invite link for three friends. All four start on the beach. Rooms: 11 of 11 made.</div>
+<p>I tried four walkers on a pretend slow phone first: smooth on the beach; it stutters for a few seconds climbing into the town, when all twelve rooms are in view. The house never vanished. [VALUE: far detail on slow phones = 0.5]</p>
+<p>The town, which you can&#x27;t put a finger on. Here it is as now, and three tries, each changing one thing only:</p>
+<div class="pic"><b>Picture</b>As now</div>
+<div class="pic"><b>Picture</b>Try 1 &quot;Tighter lanes&quot;: houses closer, crooked, leaning in</div>
+<div class="pic"><b>Picture</b>Try 2 &quot;Older&quot;: stone and moss, peeling paint, smaller windows</div>
+<div class="pic"><b>Picture</b>Try 3 &quot;Lived in&quot;: washing lines, a bike, a cat, boats pulled up</div>
+<p>Pick one, mix, or say &quot;none of these&quot;.</p>
+<p>Not checked: your actual phone; real friends on real connections; the island and tide aren&#x27;t built.</p></div>
+<div class="ub"><span class="who">The user · 7</span><p>We all got up there but on my phone the other three went from behind me to halfway up the lane in one go. Can I turn that far detail down myself and try again? I still need to see the lights.
+
+It&#x27;s 3, the washing. Suddenly I can imagine somebody coming out to get it in. Put some of the moss from 2 in too. We went into all twelve and the one halfway up on the left is like a room you&#x27;d rent for a week. Who lives there? That one needs another go.
+
+I&#x27;ll take my chances with the tide.</p><p class="aside">Thought, not said: I kept stopping to see where the others had got to. I&#x27;d take fewer houses if we could actually walk up together.</p></div>
+<div class="pb"><span class="who">The pipeline · 7</span><p>The jumping friends: I looked, and it isn&#x27;t the far detail. Your phone was getting their positions late and snapping them forward. Fixed: they now glide to catch up instead of jumping.
+You can still turn far detail down yourself; lit windows stay visible at every setting.</p>
+<div class="vl"><b>Value you can change</b>far detail on slow phones = 0.5</div>
+<p>(lower = smoother, simpler far houses)</p>
+<p>The town: lived in, with moss.</p>
+<div class="pic"><b>Picture</b>the town with washing lines, a cat, boats, and moss on the old walls and steps</div>
+<p>I&#x27;ll treat &quot;lived in&quot; as how the whole coast should feel, not only this town. Say if it was just this one.</p>
+<p>Stranding on the island stays as it is: you wait for the next low tide.</p>
+<p>The room halfway up on the left is going back for another go. Who lives there is what&#x27;s missing, so:</p>
+<div class="pic"><b>Picture</b>A &quot;An old woman who&#x27;s lived there sixty years&quot;: photos everywhere, a clock that&#x27;s slow</div>
+<div class="pic"><b>Picture</b>B &quot;A young lad who works the boats&quot;: clothes on the floor, a guitar with a broken string</div>
+<div class="pic"><b>Picture</b>C &quot;Someone who left in a hurry&quot;: a half-packed case, a letter on the mat</div>
+<div class="ply"><b>Playable</b>the same walk with the glide fix; send the link to your three friends again</div>
+<p>Not checked: the glide fix on your actual phone; the moss look on slow phones; the redone room isn&#x27;t made yet.</p></div>
+<div class="ub"><span class="who">The user · 8</span><p>A. I want to see the town in her old photos and recognise the street I&#x27;m on. Yes, lived in everywhere.
+
+I put it down to 0.3 and we walked up together. Much better. We all stopped outside her house and now I&#x27;m wondering, if I knock tonight is she actually going to come to the door? Or are we still the only four people in the whole town? I&#x27;d sooner have these twelve houses with people going about their day than another empty town.</p><p class="aside">Thought, not said: I was happy just following my friends for a bit. Then we got to the door and there was nobody to visit.</p></div>
+<div class="pb"><span class="who">The pipeline · 8</span><p>Her house is being redone: sixty years of photos, and the photos show this town as it was. You&#x27;ll find the lane you&#x27;re standing on, with no moss yet and different boats.</p>
+<div class="pic"><b>Picture</b>SKETCH, her front room: the slow clock, a wall of photos, one showing the steps outside her door, forty years younger</div>
+<p>Far detail is now 0.3 for slow phones, as you set it. [VALUE: far detail on slow phones = 0.3 (was 0.5)] Your walk with four of you is noted as tried and better.</p>
+<p>If you knock tonight: honestly, no. Nobody lives in any house yet. You four are the only people in town.</p>
+<p>Twelve houses with people living their day, before any more coast: understood, the coast stays at one bay. How alive should they be?</p>
+<div class="pic"><b>Picture</b>A &quot;Living by the clock&quot;: you see them through windows, out at the washing, at sea; knock and they answer with a few words</div>
+<div class="pic"><b>Picture</b>B &quot;They know you&quot;: same, and they remember you and your friends, and what you said last time</div>
+<div class="pic"><b>Picture</b>C &quot;Only some answer&quot;: a few open the door and talk; the rest you only see going about&quot;</div>
+<p>B takes the longest and is the hardest on old phones; I&#x27;d try it with one person first, her.</p>
+<p>Not checked: her redone room isn&#x27;t finished; no one has ever answered a door.</p></div>
+<div class="ub"><span class="who">The user · 9</span><p>B for her first, A for the other eleven. I want to ask her about one of those boats, go away and come back tomorrow and have her remember which one I meant.
+
+But say my friend goes back tonight while I&#x27;m asleep. She was standing right beside me when I asked. Will the old woman remember we were there together, or does she start all over again for my friend? I still want this to work without paying every month.</p><p class="aside">Thought, not said: I thought at least the fisherman was out there somewhere by now. I&#x27;ll settle for one bay, but it has to be the same place for all four of us.</p></div>
+<div class="pb"><span class="who">The pipeline · 9</span><p>She&#x27;s being made first: she&#x27;ll remember which boat you asked about, on your phone, tomorrow and after. The other eleven will live by the clock and answer with a few words.</p>
+<div class="ply"><b>Playable</b>SKETCH, knock at her door. Ask about a boat by pointing at it in a photo. Close the game, come back: she asks if you found out about the blue one yet.</div>
+<p>Your friend going back tonight. Without an always-on computer, her memory lives on each of your phones. When you stood there together, both phones heard the same thing, so both remember you were there together. What your friend says to her alone tonight stays on your friend&#x27;s phone until you two play together again. Then you have a choice:</p>
+<div class="pic"><b>Picture</b>A &quot;She catches up when you meet&quot;: next time you&#x27;re together, she knows what each of you told her; free</div>
+<div class="pic"><b>Picture</b>B &quot;She only remembers what you did together&quot;: simpler, nothing to catch up; free</div>
+<div class="pic"><b>Picture</b>C &quot;Always the same for everyone at once&quot;: needs the monthly computer; set aside, as you asked</div>
+<p>With A, if you two never play together again, she&#x27;ll remember slightly different things on each phone. I&#x27;d rather you know that now.</p>
+<p>Not checked: her memory across a real night; two phones catching up; the eleven residents aren&#x27;t made.</p></div>
+<div class="ub"><span class="who">The user · 10</span><p>A. I can live with her catching up when we meet. I shut it and went back in and she asked me about the blue one before I even touched the photo. That&#x27;s what I wanted.
+
+Now let my friend go back on her own tonight and ask about a different boat. Tomorrow we&#x27;ll walk up together on our own phones and see if she remembers both. I want to try that with her before you go making another eleven. Keep it to this bay for now.</p><p class="aside">Thought, not said: For the first time I had a reason to go back to a particular house. I still want to see it work after a real night apart.</p></div>
+<div class="pb"><span class="who">The pipeline · 10</span><p>Good: she remembered the blue one. Noted as your own try, and it worked.</p>
+<p>Catch-up when you meet is now in.</p>
+<div class="ply"><b>Playable</b>same bay, same link. Your friend can go tonight alone and ask about another boat. Tomorrow, when you both walk up together, your phones swap what she heard, and she&#x27;ll know both boats.</div>
+<p>I tried it on two pretend phones: one asked about the blue boat, the other about the red one, then they met at her door. She mentioned both. That&#x27;s all I tried.</p>
+<p>The other eleven people are on hold until you&#x27;ve tried this. The coast stays at this one bay.
+Residents made: 1 of 12. Waiting for your word.</p>
+<p>One thing you should know before tonight: her memory is kept in the phone&#x27;s browser. If someone clears the browser&#x27;s history and data, she forgets that phone&#x27;s part. When you two meet, she&#x27;ll get back whatever the other phone still holds.</p>
+<p>Later, when you want them: flying, the islands, more bays.</p>
+<p>Not checked: real phones, a real night, two different phones from different makers, a phone that lost its data.</p></div></div></details>
+<details><summary>Run 6 · Action: soup delivery on spring boots</summary><div class="chat"><div class="ub"><span class="who">The user · 1</span><p>I want one of those sideways little square-pixel games where you&#x27;re jumping rooftops in spring boots trying not to spill the soup. Give the jump loads of frame rate so you hang there a bit at the top.</p><p class="aside">Thought, not said: I think I explained the jump pretty well. That&#x27;s the bit I&#x27;ll try first.</p></div>
+<div class="pb"><span class="who">The pipeline · 1</span><p>Here is your scene three ways: a courier in spring boots, mid-jump between two rooftops, a bowl of soup held out in front.</p>
+<div class="pic"><b>Picture</b>Look 1, &quot;Dusk tiles&quot;: chunky square pixels, few colours, warm orange sky, dark chimneys, the soup a bright green dot with a little steam.</div>
+<div class="pic"><b>Picture</b>Look 2, &quot;Rain city&quot;: finer pixels, blue-grey roofs, lit windows below, water drops on the soup bowl.</div>
+<div class="pic"><b>Picture</b>Look 3, &quot;Toy box&quot;: large soft pixels, bright candy colours, round roofs, the boots drawn big and springy.</div>
+<p>Pick one, or tell me what to take from each.</p>
+<p>On the jump: I read &quot;hang there a bit at the top&quot; as a slower top of the jump, not more frames per second. The game will run smoothly either way; the hang is a separate thing you will be able to turn up or down yourself once you can play it.</p>
+<p>One question, and it can wait if you like: is there anything this should remind you of — a game, a film, a picture, a place? Just tell me which part you like about it.</p>
+<p>Not checked: nothing is playable yet; these are three still looks.</p></div>
+<div class="ub"><span class="who">The user · 2</span><p>First one, with the big boots from three. Keep the chimneys really dark so I can tell where my feet are. And yeah, that floaty bit is what I mean by frame rate. Like when you watch a high jumper in slow motion and for a second they&#x27;re just lying up there in the air and then whoosh, down they go.</p><p class="aside">Thought, not said: Glad I can turn it up myself. Can&#x27;t tell much about a jump from a still picture.</p></div>
+<div class="pb"><span class="who">The pipeline · 2</span><p>Your mix: Dusk tiles with the big springy boots, chimneys near-black so your landing spot always stands out.</p>
+<div class="pic"><b>Picture</b>the courier on a rooftop at dusk, chunky pixels, oversized bouncy boots, soup bowl held out, two near-black chimneys on the next roof.</div>
+<div class="ply"><b>Playable</b>two rooftops and one gap. Press Space to jump. You rise fast, lie still in the air for a moment at the top, then drop quickly. Land hard and the soup sloshes; land too hard and it spills, and the bowl shows how much is left.</div>
+<p>The &quot;lying up there, then whoosh&quot; from the slow-motion high jumper is now how the jump works: slow at the top, quick on the way down.</p>
+<div class="vl"><b>Value you can change</b>hang at the top = 0.25 seconds</div>
+<div class="vl"><b>Value you can change</b>jump height = 3 roof tiles</div>
+<div class="vl"><b>Value you can change</b>spill on a hard landing = 20 percent of the bowl</div>
+<p>Change any of these yourself and try again; the old number is kept so you can go back.</p>
+<p>Not checked: only this one jump has been tried, on a desktop keyboard; no phones, no longer runs of roofs.</p></div>
+<div class="ub"><span class="who">The user · 3</span><p>I try Space, then put the hang up to 0.4 and try it again.
+
+Yep, keep the 0.4. Needs a much bigger hitbox when the boots come down, though. I want to see it right across the roof for a split second, like a big white star under both feet. Can I get a whole run of roofs now and see how far I get before the soup runs out?</p><p class="aside">Thought, not said: That drop feels good. I&#x27;m still having to look down at the bowl to tell if I landed hard.</p></div>
+<div class="pb"><span class="who">The pipeline · 3</span><p>Hang is now 0.4 seconds (0.25 is kept if you want it back).</p>
+<p>The big white star under both feet: done, as a flash that spreads across the roof for a split second when you land.</p>
+<div class="pic"><b>Picture</b>the courier just landed, a wide white pixel star bursting under both boots, stretching most of the roof&#x27;s width, fading.</div>
+<p>One thing to choose, because &quot;hitbox&quot; can mean two different things:</p>
+<div class="pic"><b>Picture</b>A, &quot;Just the star&quot;: the flash is only a picture; where you can safely land stays the same.</div>
+<div class="pic"><b>Picture</b>B, &quot;Star and wider feet&quot;: the flash, and your boots also count as landing a little past the roof edge, so near-misses become landings.</div>
+<p>Until you say, it is A.</p>
+<div class="ply"><b>Playable</b>a run of rooftops going on to the right, gaps of different widths, the soup bowl at the top of the screen and a distance count. The run ends when the bowl is empty or you fall.</div>
+<div class="vl"><b>Value you can change</b>gap width, average = 2 tiles</div>
+<div class="vl"><b>Value you can change</b>roofs get harder after = 30 metres</div>
+<p>Not checked: the roofs are put together at random each run and I have only tried a handful of runs; some gap might be impossible at the 0.4 hang. Phones not tried.</p></div>
+<div class="ub"><span class="who">The user · 4</span><p>A, obviously. I mean the white bit.
+
+I do a run and press Space right as the back boot leaves the edge.
+
+See, there, it just ate my jump. I don&#x27;t want wider feet, I want it to let me jump a split second late. Make the star a bit smaller too, it covers the next gap. And actually, who am I taking this soup to? I&#x27;d rather have a few short deliveries where I can stop and line up a jump. Does the soup go down just from standing still?</p><p class="aside">Thought, not said: It&#x27;s annoying losing the whole run over one press. I want to have another crack at that exact gap.</p></div>
+<div class="pb"><span class="who">The pipeline · 4</span><p>A it is: the star is only a picture.</p>
+<p>Fixed: the jump you lost. You now get a split second after your back boot leaves the edge where Space still jumps.</p>
+<div class="vl"><b>Value you can change</b>late jump allowed = 0.1 seconds</div>
+<p>Smaller star: it now stays inside the roof you land on.</p>
+<div class="pic"><b>Picture</b>the star under the boots, ending at the roof&#x27;s edge, the next gap clear.</div>
+<div class="ply"><b>Playable</b>the same run with both changes.</div>
+<p>Your question: no, the soup only goes down when you land hard or fall. Standing still costs nothing.</p>
+<p>Short deliveries instead of one endless run is a bigger change, so pick a direction first; the endless run stays playable meanwhile:</p>
+<div class="pic"><b>Picture</b>1, &quot;Round the block&quot;: one neighbourhood, a few customers at windows, each delivery a short hop from the kitchen roof to their window. You stop on any roof as long as you like.</div>
+<div class="pic"><b>Picture</b>2, &quot;One order, a route&quot;: each delivery is a fixed route of a dozen roofs drawn by hand, ending at someone&#x27;s door, then the next order.</div>
+<div class="pic"><b>Picture</b>3, &quot;Keep the endless run, add stops&quot;: the random roofs stay, with a customer&#x27;s window every so often where you hand over a bowl and get a new one.</div>
+<p>Who the soup is for can come with whichever you pick.</p>
+<p>Not checked: the late jump was tried on a few edges only.</p></div>
+<div class="ub"><span class="who">The user · 5</span><p>I put the late jump up to 0.15 and try going off the edge again. That&#x27;s more like it.
+
+One, round the block. Let&#x27;s do the first window. Something about the landing still bugs me though, I couldn&#x27;t tell you what. Can I try a few different ones? Leave the music for later.</p><p class="aside">Thought, not said: I&#x27;m glad it let me fix that last little bit of the jump myself. The landing&#x27;s still a bit dead.</p></div>
+<div class="pb"><span class="who">The pipeline · 5</span><p>Late jump is 0.15 seconds now (0.1 kept).</p>
+<p>Round the block, first window:</p>
+<div class="ply"><b>Playable</b>the kitchen roof with a steaming pot, four roofs out to a lit window where an old man waits with a spoon. Reach the window ledge and the bowl is handed over; how full it was shows as one to three stars. You can stop on any roof.</div>
+<p>Your landing, as it is, beside three tries. Each changes one thing only:</p>
+<div class="ply"><b>Playable</b>Now: the landing as it is.</div>
+<div class="ply"><b>Playable</b>Try 1, &quot;Squash&quot;: the courier squashes down for a moment on landing, then springs back up.</div>
+<div class="ply"><b>Playable</b>Try 2, &quot;Thud&quot;: the screen gives a tiny shake and the roof tile dips under the boots.</div>
+<div class="ply"><b>Playable</b>Try 3, &quot;Settle&quot;: the soup sloshes visibly in the bowl and takes a moment to settle, even on a soft landing.</div>
+<p>Pick one, mix them, or say none. Tell me too whether it should apply to every landing or just this one.</p>
+<p>Music: parked for later.</p>
+<p>Not checked: the window delivery has been tried a few times only, and the old man is a sketch; his look is not final.</p></div>
+<div class="ub"><span class="who">The user · 6</span><p>Tried all three. 2, that&#x27;s the parallax I mean. Do the tile every time but save the shake for when I smack into a wall. Keep the 0.15, I got that last jump in just as the boot came off.
+
+I like the old guy with his spoon out already. Do the rest of the windows like that, different people, you can tell what they&#x27;re waiting for before you get there. How full does the bowl have to be for three stars?</p><p class="aside">Thought, not said: The tile going down under my feet did it. I went round again just to land on the edge.</p></div>
+<div class="pb"><span class="who">The pipeline · 6</span><p>Try 2 it is. I&#x27;ll call it &quot;the thud&quot; here, since parallax usually means the far-off city sliding slower than the roofs as you run; tell me if you meant that too.</p>
+<p>Now: the tile dips on every landing; the little shake only when you smack into a wall or chimney.</p>
+<div class="ply"><b>Playable</b>the first delivery with the new thud.</div>
+<p>Late jump stays at 0.15.</p>
+<p>Three stars: the bowl has to arrive at least 80 percent full. Two stars from 50, one star below that.</p>
+<div class="vl"><b>Value you can change</b>full enough for three stars = 80 percent</div>
+<div class="vl"><b>Value you can change</b>full enough for two stars = 50 percent</div>
+<p>The rest of the windows, like the old man: different people, each showing what they wait for.</p>
+<div class="pic"><b>Picture</b>progress strip: &quot;Customers: 1 of 6 done&quot;, the old man finished, five empty frames labelled with sketch notes: a girl holding an empty mug, a cat by a saucer, a night-shift nurse with a flask, a cook with a burnt pot, twins with two spoons.</div>
+<p>[Stop]</p>
+<p>The block stays playable while they are made; each new window appears as it is finished.</p>
+<p>Not checked: none of the five new customers exists yet; the star limits are my first guess.</p></div>
+<div class="ub"><span class="who">The user · 7</span><p>Yeah the thud. Leave the skyline alone. I ran straight into the chimney to check and that&#x27;s spot on.
+
+Hang on, the cat with the saucer looks like it&#x27;s waiting for milk. Who orders hot soup for a cat? Have it trying to get a paw in the bowl while somebody&#x27;s reaching over it for their dinner. The twins are good. Do I have to get two bowls up there in one go?</p><p class="aside">Thought, not said: Glad I saw the list while there was still time to say something. Two bowls sounds hard enough to be fun.</p></div>
+<div class="pb"><span class="who">The pipeline · 7</span><p>&quot;The thud&quot; it stays; the skyline is left alone.</p>
+<p>The cat, redone: now it&#x27;s a man at his window reaching out for the bowl, and his cat on the sill trying to get a paw in first.</p>
+<div class="pic"><b>Picture</b>a window with a tired man in a cardigan stretching both hands out, a ginger cat on the sill with one paw raised toward the soup, an empty saucer pushed aside.</div>
+<div class="pic"><b>Picture</b>progress strip: &quot;Customers: 4 of 6 done&quot; — old man, man-and-cat (redone), twins, girl with the mug finished; nurse and cook still being made.</div>
+<p>[Stop]</p>
+<div class="ply"><b>Playable</b>the block with the four finished windows.</div>
+<p>Your question: no, the twins share one bowl with their two spoons, so it&#x27;s a normal single delivery. If you ever want a two-bowl order, it can be a harder one later; nothing is changed for now.</p>
+<p>Not checked: the man-and-cat window was looked at as a picture only, not yet played to its ledge. The other finished windows were each delivered to once.</p></div>
+<div class="ub"><span class="who">The user · 8</span><p>Got the soup past the cat. Keep that one, the paw&#x27;s great. Two bowls later. I went back and did the twins twice and came in with two stars both times. Just a question, do I lose soup every time I land or is it how far I drop? I want to figure out if I can get all four perfect as it is.</p><p class="aside">Thought, not said: I think I can do it if I take the lower roof. I don&#x27;t want them making it easier while I&#x27;m trying.</p></div>
+<div class="pb"><span class="who">The pipeline · 8</span><p>The cat window stays as it is. Two bowls: parked for later.</p>
+<p>Your question: it&#x27;s how far you drop, not every landing. Dropping two roof tiles or less costs nothing. Anything further costs a fifth of the bowl, however far it is. Bumping a wall or chimney costs nothing.</p>
+<div class="pic"><b>Picture</b>a side view of a roof with a dotted line two tiles above it: &quot;below this line: safe&quot;.</div>
+<div class="vl"><b>Value you can change</b>safe drop = 2 tiles</div>
+<div class="vl"><b>Value you can change</b>spill on a hard landing = 20 percent of the bowl</div>
+<p>So two stars on the twins means one landing from too high, somewhere on the way. All four can be three stars as they are now, if every drop stays under the line.</p>
+<div class="pic"><b>Picture</b>progress strip: &quot;Customers: 6 of 6 done&quot; — nurse and cook have arrived.</div>
+<div class="ply"><b>Playable</b>the whole block, all six windows.</div>
+<p>Not checked: the nurse and cook windows were each delivered to once; whether all six can be done at three stars in one go has not been tried.</p></div>
+<div class="ub"><span class="who">The user · 9</span><p>Hang on, you said 80 still gets three stars. One big drop off a full bowl leaves 80, so how&#x27;s that two stars? I took the lower roof this time and got three on the twins, but I want to know if I&#x27;ve got one big drop to play with on the way to the nurse. Leave the numbers alone for now.</p><p class="aside">Thought, not said: I was quite pleased I&#x27;d worked out a shortcut. Now I don&#x27;t know which bit to believe.</p></div>
+<div class="pb"><span class="who">The pipeline · 9</span><p>You&#x27;re right, and I explained it wrong last time. One big drop from a full bowl leaves 80, and 80 is still three stars. Your two-star twins runs had two big drops each, not one.</p>
+<p>So yes: on the way to the nurse you have exactly one big drop to play with. A second one takes you to 60, which is two stars.</p>
+<div class="pic"><b>Picture</b>the bowl with three marks: 100 &quot;full&quot;, 80 &quot;one big drop — still three stars&quot;, 60 &quot;two big drops — two stars&quot;.</div>
+<p>I tried it just now: one big drop on the way to the nurse, delivered at 80, three stars. It counts.</p>
+<p>Numbers are left as they are.</p>
+<p>Not checked: whether the nurse&#x27;s route can be done with no big drop at all; I only tried it with one.</p></div>
+<div class="ub"><span class="who">The user · 10</span><p>Yep, got three on the nurse. Saved the big drop for the last roof and jumped about a boot past the edge. That&#x27;s exactly how I want it. Keep these settings. I&#x27;m going to have a go at all six in a row now, don&#x27;t tell me the route.</p><p class="aside">Thought, not said: I was more pleased with that late jump than the three stars. I want another go without stopping to talk.</p></div>
+<div class="pb"><span class="who">The pipeline · 10</span><p>Saved as they are: hang 0.4, late jump 0.15, safe drop 2 tiles, spill 20, three stars from 80.</p>
+<div class="ply"><b>Playable</b>the whole block, all six windows in a row, nothing marked. Your stars for each window and the total appear at the end.</div>
+<p>No route, no hints. Have a go.</p>
+<p>Waiting for later, whenever you want them: music, and a two-bowl order.</p>
+<p>Not checked: nobody has done all six in one run yet, so whether three stars on every window is possible in one go is untested.</p></div></div></details>
+<details><summary>Run 7 · Cards at a family supper, then stories</summary><div class="chat"><div class="ub"><span class="who">The user · 1</span><p>Can we do a card game where you swap cups and plates and things to get a whole matching dinner set, just flat on the screen, and you can see what the other person needs too, because I&#x27;ve got a cupboard full of odd saucers and my brother keeps saying chuck them out? I was thinking four places, or maybe six, and can you give a card away for nothing, and do I have to draw the cups myself because I&#x27;m awful at handles?</p><p class="aside">Thought, not said: I&#x27;ve thought of three more things already. I hope they remember the giving away bit.</p></div>
+<div class="pb"><span class="who">The pipeline · 1</span><p>No, you don&#x27;t draw anything. We draw the cups, handles included; you just tell us when they look wrong.</p>
+<p>Here is one table, drawn three ways. Same moment in all three: your hand of tableware at the bottom, your place setting half built, the other player&#x27;s setting across the table with the pieces they still need shown as faint outlines.</p>
+<div class="pic"><b>Picture</b>Look 1, &quot;Grandma&#x27;s cupboard&quot;: cream cards with a hand-painted feel, mismatched floral saucers, a lace cloth behind the table</div>
+<div class="pic"><b>Picture</b>Look 2, &quot;Bright and tidy&quot;: flat bold colours, simple shapes, each pattern a single strong colour so sets are easy to spot</div>
+<div class="pic"><b>Picture</b>Look 3, &quot;Old shop catalogue&quot;: ink drawings with soft watercolour, little printed labels under each piece</div>
+<p>Pick one, or say &quot;the cups from 1 with the colours of 2&quot;.</p>
+<p>Giving a card away for nothing: yes, we&#x27;ve written it in as a move you can make. Four or six places: we&#x27;ll start with four, and six stays easy to try later.</p>
+<p>One question: does this remind you of anything, a book, a shop, a place, a picture? Even just &quot;my nan&#x27;s kitchen&quot; helps.</p>
+<p>Not checked: nothing is playable yet; these are sketches.</p></div>
+<div class="ub"><span class="who">The user · 2</span><p>The cups from the first one, but on those catalogue cards in the third one, and I&#x27;d quite like the little labels, though could they look like someone wrote them in the margin? There was a jumble sale where I found one of our old blue saucers, right down to the chip, and the lady had put “one careful owner” on the tag which still makes me laugh because we broke every cup, so can we have a chip on one and that sort of thing written underneath, and lose the lace because I can&#x27;t see the missing pieces on it? Oh and when I said four places I meant four people for dinner, is that what you meant too?</p><p class="aside">Thought, not said: Glad they remembered giving one away. I&#x27;m getting quite attached to a saucer that isn&#x27;t even there yet.</p></div>
+<div class="pb"><span class="who">The pipeline · 2</span><p>No, I&#x27;d got that wrong: I took it as four players. Now fixed: two of you at the table, and each is trying to lay a full table for four people. Thanks for saying.</p>
+<div class="pic"><b>Picture</b>The mixed look: first-look cups and saucers on catalogue cards, plain warm paper behind the table instead of lace, each empty place shown as a dotted outline</div>
+<div class="pic"><b>Picture</b>Close-up of one card: a blue saucer with a small chip on the rim, and under it in pencil, as if scribbled in a margin: &quot;one careful owner&quot;</div>
+<div class="ply"><b>Playable</b>Your hand of five cards and your half-laid table for four. Drag one card onto the other player&#x27;s table to give it away; they say thank you and their empty outline fills in. Or drag one of yours across and take one of theirs to swap.</div>
+<p>That&#x27;s the first move only, so you can feel it. No winning yet.</p>
+<div class="vl"><b>Value you can change</b>cards in hand = 5</div>
+<div class="vl"><b>Value you can change</b>pieces per place = 3 (plate, cup, saucer)</div>
+<p>Each card can get its own little note like that one. We&#x27;ll write a few in the same spirit; tell us if any aren&#x27;t funny.</p>
+<p>Not checked: whether the chip shows clearly at small size; the swap only works one card at a time.</p></div>
+<div class="ub"><span class="who">The user · 3</span><p>I drag the chipped saucer across to fill their empty space.
+
+Oh, I&#x27;d quite forgotten I was going to need that one myself. I like the thank you but I was thinking, what if that&#x27;s my brother and he recognises it and tells you how it got chipped, because his account of that afternoon is completely different from mine, and then maybe he comes to supper after all? I&#x27;d love a little story like that where who turns up depends on what you give away. Keep the swapping though, and the pencil notes, yes do the rest of those, and can I try seven cards instead of five? Also how do I let go of a card to swap it without accidentally giving it away? I nearly did that just now.</p><p class="aside">Thought, not said: That felt nice for about a second and then I missed my saucer. I want giving it up to count for something.</p></div>
+<div class="pb"><span class="who">The pipeline · 3</span><p>Fixed the near-miss: now you drop a card on an empty outline to give it away, or on one of their cards to swap. For three seconds after any move there&#x27;s an &quot;undo&quot; under the table.</p>
+<div class="ply"><b>Playable</b>Same table, now with 7 cards in your hand and the new drop rules. Try a swap.</div>
+<div class="vl"><b>Value you can change</b>cards in hand = 7 (was 5, kept if you want it back)</div>
+<p>The pencil notes: we&#x27;re writing one for every card now. Your game stays playable meanwhile.</p>
+<p>[Working on: notes 3 of 24 · Stop]</p>
+<p>The brother turning up with his own version of the chip: that&#x27;s a lovely idea, and a bigger change, so pick how it fits before we build anything:</p>
+<div class="pic"><b>Picture</b>A: Between games. After each supper, whoever your gifts drew in arrives at the door and tells their side of a piece&#x27;s story. The card game itself doesn&#x27;t change.</div>
+<div class="pic"><b>Picture</b>B: During play. Giving a piece can bring a guest to the table mid-game; they tell their memory and add a small twist, like wanting their own cup back.</div>
+<div class="pic"><b>Picture</b>C: A string of suppers. Each game is one evening; who comes, and what they remember, carries over to the next evening.</div>
+<p>Not checked: the undo after a swap the other player has already answered; whether 7 cards fit on a small screen.</p></div>
+<div class="ub"><span class="who">The user · 4</span><p>Oh B, I want him there while I&#x27;m still deciding, though can he remember it next Sunday like C as well? My brother still brings up the gravy boat and that was Easter and it wasn&#x27;t even me. I swapped my good blue cup for their plate and it finished their blue set, and then I went to read the little pencil bit and by the time I looked up undo was gone. Could you leave it there till I do something else and make the writing a bit darker?
+
+Seven&#x27;s a squash, can I put it down to six myself? And if that swap finishes their set can it bring my brother in just like giving something away does, because I&#x27;ve just given up the only cup I needed and it&#x27;d be lovely if he came in carrying one for me. Oh and leave the next Sunday thing for later, I&#x27;ve talked myself round. Does it end the minute they get all four places?</p><p class="aside">Thought, not said: I actually wanted them to have the cup. I just sat there after the swap thinking, well, now what do I get for it?</p></div>
+<div class="pb"><span class="who">The pipeline · 4</span><p>Undo now stays until you make your next move, and the pencil writing is darker.</p>
+<p>Six cards, yours to set:</p>
+<div class="vl"><b>Value you can change</b>cards in hand = 6 (slider 4 to 9; 7 kept if you want it back)</div>
+<p>The brother, during play: when you give a piece away, or your swap finishes someone&#x27;s set, he can come in. Here&#x27;s the first go, a sketch:</p>
+<div class="pic"><b>Picture</b>Sketch: a third chair pulled up at the table, a man&#x27;s hand putting down a blue cup by your empty place. Speech in pencil: &quot;That cup was never chipped when I had it.&quot;</div>
+<div class="ply"><b>Playable</b>Your swap from before, replayed: their blue set completes, he arrives carrying a cup you need, tells his side in one line, sits down.</div>
+<p>Next Sunday, remembering things: parked for later, on the list.</p>
+<p>Does it end the minute they get all four places? Right now nothing ends at all. Which feels right?</p>
+<div class="pic"><b>Picture</b>A: First table laid for four ends the supper; they win.</div>
+<div class="pic"><b>Picture</b>B: The supper ends when the deck runs out; most complete places wins.</div>
+<div class="pic"><b>Picture</b>C: First full table ends it, but the guests at each table count too.</div>
+<p>Not checked: what happens if he brings a cup you already have; only the brother exists so far.</p></div>
+<div class="ub"><span class="who">The user · 5</span><p>Oh that&#x27;s exactly what he&#x27;d say, keep that. I slid it up to nine out of curiosity and straight back to six. C please, but hang on, if I give them the very last cup do I still get my brother before you count everybody? That&#x27;s the whole reason I&#x27;d risk doing it.
+
+Now he&#x27;s pulled that chair up I keep wanting to look round the table and see who&#x27;s sitting where. Could it be a proper wooden table in 3D I can turn round with my finger, with the cards standing up like the Christmas cards on our mantelpiece? Still keep the funny little drawings. And where have we got to with the other pencil notes, did I miss them?</p><p class="aside">Thought, not said: I laughed out loud at the cup. I&#x27;m worried it&#x27;ll all be over just before the best bit happens.</p></div>
+<div class="pb"><span class="who">The pipeline · 5</span><p>Keeping his line. Ending C it is: first full table ends the supper, guests count too.</p>
+<p>Your last-cup gamble: yes. If your gift finishes their table, your brother still comes in and sits down first, then everyone is counted.</p>
+<div class="ply"><b>Playable</b>Give away your last cup to finish their table: he arrives, sits, then the count.</div>
+<p>The pencil notes: all 24 are written. You didn&#x27;t miss anything; they were waiting here.</p>
+<div class="pic"><b>Picture</b>The 24 cards in a grid, each with its pencil note underneath</div>
+<p>A proper wooden table you turn with your finger, cards standing up like on a mantelpiece: that changes how the whole game is shown, so choose first. Your flat game stays playable while you decide.</p>
+<div class="pic"><b>Picture</b>A: Full 3D: a wooden table you spin round; cards stand on their edges at each place; you lift a card to play it.</div>
+<div class="pic"><b>Picture</b>B: Flat play as now, plus a &quot;look round the table&quot; button that shows the 3D table and who&#x27;s sitting where; turn it with your finger, then come back.</div>
+<div class="pic"><b>Picture</b>C: A tilted table seen from your chair, cards propped up like on the mantelpiece; you step round in quarter turns, not free spinning.</div>
+<p>Not checked: any of the 3D on phones; the notes have been read by us for sense, not for whether they&#x27;re funny to you.</p></div>
+<div class="ub"><span class="who">The user · 6</span><p>A, let me try turning it all the way round. Can I still read their cards when I&#x27;m sitting opposite or do I have to go round to their side? I&#x27;m picturing my aunt trying to turn the whole phone upside down, she does that with photographs.
+
+I went through the notes and the one under the blue saucer gives away how it got chipped! Take that bit out, half the fun is nobody can agree who did it. Can we have “came like that” in tiny writing instead? Oh and I tried the last cup and he did get his chair in time. I don&#x27;t like the counting bit and I can&#x27;t quite say why. Can I see that again a couple of different ways?</p><p class="aside">Thought, not said: The minute he sat down it felt like supper was about to start. Then I was looking at numbers.</p></div>
+<div class="pb"><span class="who">The pipeline · 6</span><p>Here&#x27;s the wooden table in 3D. The flat game is kept, in case.</p>
+<div class="ply"><b>Playable</b>Turn the table all the way round with your finger. Tap &quot;back to my chair&quot; to snap home.</div>
+<p>Reading their cards from your side: you don&#x27;t have to go round. Cards across the table lean slightly toward you, and the pencil notes stay the right way up. Turning the phone upside down won&#x27;t flip anything.</p>
+<p>The blue saucer&#x27;s note now just says, in tiny writing, &quot;came like that&quot;. We&#x27;ve gone through the other 23 too: none of them says who broke or chipped anything any more (two did; they&#x27;re vaguer now).</p>
+<div class="pic"><b>Picture</b>The blue saucer card with &quot;came like that&quot;</div>
+<p>The counting, four ways, your current one first:</p>
+<div class="pic"><b>Picture</b>Now: all scores appear at once as numbers</div>
+<div class="pic"><b>Picture</b>Try 1, slower: places counted one by one, a little pause and a clink for each</div>
+<div class="pic"><b>Picture</b>Try 2, no numbers: each table gets a pencil remark (&quot;a lovely spread&quot;, &quot;one short of a saucer&quot;) and the fuller one wins</div>
+<div class="pic"><b>Picture</b>Try 3, the guests count: each guest stands, looks round, and says whose supper they enjoyed</div>
+<p>Pick one, mix them, or say none.</p>
+<p>Not checked: 3D on older phones; the tilting cards at very steep angles.</p></div>
+<div class="ub"><span class="who">The user · 7</span><p>Oh 3, definitely, I want to hear what they say, and can we have the little clinks from 1 while they get up? Mind you if my brother stands up and says he liked their supper better after I gave away my best cup I&#x27;ll be having words with him. Does he get to do that? And who wins if there&#x27;s nobody there?
+
+I spun it right round and had to use back to my chair because I&#x27;d forgotten which places were mine, so keep that. I love “came like that”. What did the other two say before you changed them? I only meant the blue saucer, the others might&#x27;ve been funny.</p><p class="aside">Thought, not said: I could sit and turn that table for ages. I&#x27;m a bit wary of mentioning anything else if it means they&#x27;re going to rewrite all the jokes.</p></div>
+<div class="pb"><span class="who">The pipeline · 7</span><p>Done: the guests stand one by one, with a clink each, and say whose supper they enjoyed.</p>
+<div class="ply"><b>Playable</b>A full supper to the end, with the guests&#x27; verdicts</div>
+<p>&quot;Back to my chair&quot; stays, and your places now have a small pencil tick on the cloth so you can find them when you&#x27;ve spun round.</p>
+<p>Sorry, I went too far with the notes. Here are the other two as they were, back in place; the new ones are kept if you&#x27;d rather.</p>
+<div class="pic"><b>Picture</b>Gravy boat, before: &quot;Easter. Not me.&quot; · now: &quot;Survived Easter, mostly&quot;</div>
+<div class="pic"><b>Picture</b>Milk jug, before: &quot;Dropped by the dog, allegedly&quot; · now: &quot;Handle reattached, by someone&quot;</div>
+<p>Nobody came? Then the fuller table wins, and if they&#x27;re equal, whoever gave more away.</p>
+<div class="vl"><b>Value you can change</b>tie goes to = whoever gave more away</div>
+<p>Could your brother stand up and prefer their supper, even after your best cup? At the moment, yes. Which do you want?</p>
+<div class="pic"><b>Picture</b>A: Guests are fair: they judge the food and table, whoever brought them.</div>
+<div class="pic"><b>Picture</b>B: Guests are loyal: he always sides with whoever brought him in.</div>
+<div class="pic"><b>Picture</b>C: Fair, but grumbling: he may pick theirs, and he says something about your cup as he does.</div>
+<p>Not checked: the verdict lines for every guest; a supper where nobody comes is only checked once.</p></div>
+<div class="ub"><span class="who">The user · 8</span><p>C, he can like theirs better, he always did like someone else&#x27;s cooking. I played it right through and that little clink made me sit up like I was expecting a speech. Can I hear what he&#x27;d actually say if he picks theirs after the blue cup swap? And does that swap count as giving when it&#x27;s a tie? Because I did get a plate out of it, but it was my only blue cup and it made their whole set.
+
+Keep “Easter. Not me.” and the dog one, please, we didn&#x27;t even have a dog which makes it funnier. Oh and the ticks are handy. Leave the rest alone for a minute, I&#x27;m trying to work out if I can win by being generous.</p><p class="aside">Thought, not said: I&#x27;d hate him to have to vote for me. I just want him to remember what I did, even if the other lot get the vote.</p></div>
+<div class="pb"><span class="who">The pipeline · 8</span><p>C it is: guests are fair, but they grumble.</p>
+<p>After the blue cup swap, if he picks their supper, he stands, clink, and says:</p>
+<div class="pic"><b>Picture</b>Your brother standing, glass raised, pencil speech: &quot;Theirs, I&#x27;m afraid. Lovely blue set. Funny, I could swear I&#x27;ve seen that cup before.&quot;</div>
+<div class="ply"><b>Playable</b>Replay that ending</div>
+<p>Does that swap count as giving, for a tie? Right now, no: only cards you hand over for nothing count. A swap is a trade, even a generous one. If you&#x27;d like a swap that finishes their set to count as giving, it&#x27;s one switch:</p>
+<div class="vl"><b>Value you can change</b>set-finishing swaps count as giving = no</div>
+<p>&quot;Easter. Not me.&quot; and the dog one stay, for good. Ticks stay.</p>
+<p>We&#x27;ll leave everything else alone now. Play as much as you like.</p>
+<p>Not checked: his other grumbles (only this one written); the ending when both tables finish on the same move.</p></div>
+<div class="ub"><span class="who">The user · 9</span><p>I just played that ending twice. “Lovely blue set” is such a cheek when it was me that finished it for them. Keep every word of that.
+
+I&#x27;ve switched the thing about swaps to yes. Now suppose I give them my cup and the plate I get back happens to finish my last place too, so we&#x27;ve both finished at once. Does that mean we&#x27;ve both given something? And whose side does my brother sit on then? Just tell me what happens, don&#x27;t go changing anything yet, I want to try and get that exact hand when my brother comes round. The real one I mean.</p><p class="aside">Thought, not said: I laughed at losing, which surprised me. Now I want to see if I can get my brother to make that swap with me.</p></div>
+<div class="pb"><span class="who">The pipeline · 9</span><p>Every word kept. Nothing changed this time; here&#x27;s what the game does now.</p>
+<p>Both tables finished by one swap, with your switch on yes:
+- It counts as giving for both of you, so on giving you&#x27;re level.
+- The supper ends there; both tables are full, so it&#x27;s a draw on tables too.
+- Your brother comes in once, because a set was finished, and sits on the side of whoever made the swap: you, since you dragged the card. He then has to choose between two full tables. At the moment the game has no rule for that, so he&#x27;d pick at random, which isn&#x27;t good enough for a moment you care about.</p>
+<p>We haven&#x27;t tried this exact case; it&#x27;s written down to settle when you&#x27;re ready.</p>
+<div class="pic"><b>Picture</b>The two full tables side by side, your brother with his glass half raised, a pencil question mark over his head</div>
+<p>Playing with your real brother: yes. Until now the other side has been played by the computer. On one phone you can pass it across the table and take turns; since everyone&#x27;s needs are on show anyway, nothing has to be hidden.</p>
+<p>Not checked: a full game with two people on one phone; the double finish.</p></div>
+<div class="ub"><span class="who">The user · 10</span><p>Oh if we both finish each other&#x27;s tables that&#x27;s a draw, surely. Let him sit where he is and say “I&#x27;m eating here, but I&#x27;m having pudding over there.” My brother actually used to do that with the neighbours. Just for that one ending though, don&#x27;t lose the bit about the blue set.
+
+Can we try that hand straight away with the phone between us? I&#x27;ll do the swap first and then we&#x27;ll pass it over and let him do it the other way round. He&#x27;ll absolutely insist on checking he gets pudding too.</p><p class="aside">Thought, not said: I like the idea that the one time we both do each other a good turn we can both win. I&#x27;d happily spend the evening trying to make that happen.</p></div>
+<div class="pb"><span class="who">The pipeline · 10</span><p>A draw it is. When one swap finishes both tables, he stays where he sat and says:</p>
+<div class="pic"><b>Picture</b>Your brother, chair between the two tables, pencil speech: &quot;I&#x27;m eating here, but I&#x27;m having pudding over there.&quot;</div>
+<p>Only for that ending. &quot;Lovely blue set&quot; stays exactly as it was for the other one.</p>
+<p>Your hand, ready to play now, with the phone between you:</p>
+<div class="ply"><b>Playable</b>&quot;That hand&quot;: both tables dealt one swap from finishing, your good blue cup in your hand and the plate you need in theirs. You swap first; then &quot;Pass to the other player&quot; turns the table round to his side, and he can play it the other way round from the same start.</div>
+<div class="vl"><b>Value you can change</b>cards in hand = 6</div>
+<div class="vl"><b>Value you can change</b>set-finishing swaps count as giving = yes</div>
+<p>If he does the swap, he finishes both tables, so the same draw and the same pudding line. He does get pudding.</p>
+<p>After this, a normal game deals cards at random again.</p>
+<p>Not checked: this is the first time two people share the phone; the &quot;pass&quot; turn-round has only been tried by us, once.</p></div></div></details>
+<details><summary>Run 8 · Action: a paper kite between chimneys</summary><div class="chat"><div class="ub"><span class="who">The user · 1</span><p>Maybe a paper kite whizzing between chimneys, like a flat little cutout in a town you could put your hand into? I don&#x27;t know how you&#x27;d fly it, you choose.</p><p class="aside">Thought, not said: I can never tell what I&#x27;ll like until it&#x27;s moving.</p></div>
+<div class="pb"><span class="who">The pipeline · 1</span><p>A paper kite slipping between chimneys, in a little town you could reach into. Here is the same moment in three looks. Each is a sketch, not the game.</p>
+<div class="pic"><b>Picture</b>Look 1 &quot;Shoebox town&quot;: cardboard houses standing up in rows like a pop-up book, seen from slightly above and to the side; the kite is a flat cut-out with a string tail; soft lamp light; shadows fall on the paper street.</div>
+<div class="pic"><b>Picture</b>Look 2 &quot;Rooftop at dusk&quot;: the same town closer to the roofs, chimneys in layers going back like stage flats; orange sky; smoke curls drawn as paper strips; the kite is bright red against it.</div>
+<div class="pic"><b>Picture</b>Look 3 &quot;Night lanterns&quot;: the town in dark blue paper with lit windows cut out; the kite glows faintly; the view is lower, as if you are flying among the roofs.</div>
+<p>How you fly it: I picked one way so you can feel it once it moves. Hold to rise, let go to drift down; the wind carries you forward. You can change this later as easily as the colours.</p>
+<p>Pick one, mix two (&quot;the light of 2 with the houses of 1&quot;), or say none of them.</p></div>
+<div class="ub"><span class="who">The user · 2</span><p>Maybe the second one? There was a little travelling puppet theatre I saw once and the houses at the front whizzed past and the ones at the back hardly moved. It had those lovely faded fairground colours. I like the low down bit of the third one too, though. Oh, you pick whichever you think will look more like that when it&#x27;s moving. Holding to go up sounds fine.</p><p class="aside">Thought, not said: I nearly picked the first one because of the shadows. I hope they don&#x27;t ask me to choose again before I&#x27;ve had a go.</p></div>
+<div class="pb"><span class="who">The pipeline · 2</span><p>I took the rooftops of look 2, flew it low among the roofs like look 3, and painted it in faded fairground colours: chalky red, mustard, washed-out teal. The front row of houses rushes past; the back rows barely move, like that travelling theatre.</p>
+<div class="pic"><b>Picture</b>The mixed look: dusk sky in faded peach; four paper layers of roofs, the nearest large and blurred with speed, the farthest small and still; the red kite low, just above the second row; smoke strips curling.</div>
+<div class="ply"><b>Playable</b>One short stretch of sky. Hold anywhere to lift the kite, let go to sink. Chimneys come towards you; brushing one crumples the kite&#x27;s corner and it tumbles, then starts again from the last roof. About twenty seconds.</div>
+<div class="vl"><b>Value you can change</b>wind speed = 4</div>
+<div class="vl"><b>Value you can change</b>lift when holding = 6</div>
+<div class="vl"><b>Value you can change</b>how fast it sinks = 3</div>
+<p>These are my guesses; slide any of them and the next try uses your number.</p>
+<p>Not checked: how it runs on a phone; only the first stretch exists.</p></div>
+<div class="ub"><span class="who">The user · 3</span><p>Oh, the houses are just right. I did it three times and I seem to spend the whole time holding my finger down because as soon as I let go I&#x27;m in a chimney. Sorry, I know I said that sounded fine. Could the wind keep me up and I just give the string a little tug now and then? I don&#x27;t know which way a tug ought to take me. You choose.</p><p class="aside">Thought, not said: I loved the little crumpled corner the first time. By the third go I was starting to dread it.</p></div>
+<div class="pb"><span class="who">The pipeline · 3</span><p>No need to be sorry; you only find this out by flying it. The houses stay as they are.</p>
+<p>I made a second kite to try beside the first, so nothing is lost:</p>
+<div class="ply"><b>Playable</b>Kite A, the old way, gentler: it now sinks half as fast, so you can let go for a moment without hitting a roof.</div>
+<div class="ply"><b>Playable</b>Kite B, the tug way: the wind holds the kite up on its own and it drifts slowly with the gusts. Tap to tug the string: the kite gives a little hop upward and leans back, then settles. Tap twice quickly for a bigger hop. Same stretch of sky, same chimneys.</div>
+<div class="pic"><b>Picture</b>Kite B mid-tug: the string snapping taut, the kite tilted back, a small puff of paper dust behind it.</div>
+<div class="vl"><b>Value you can change</b>Kite B, how strongly the wind holds you up = 5</div>
+<div class="vl"><b>Value you can change</b>Kite B, size of a tug = 4</div>
+<p>I chose &quot;a tug pulls you up&quot; because the wind already pushes you forward; you can slide the numbers if it feels too jumpy.</p>
+<p>Fly both and keep the one your finger likes.</p>
+<p>Not checked: whether the gusts ever push you into a chimney you cannot avoid.</p></div>
+<div class="ub"><span class="who">The user · 4</span><p>I tried both. B I think. I slid the tug down to 3 and just skimmed that first chimney, which was lovely. On the next one I tapped twice and the corner crumpled while there was still a little strip of sky under it. I couldn&#x27;t tell if that chimney was in front of me or miles behind.
+
+Could we lose the puff of dust for a bit? And this might be a nuisance but what if I was following right behind the kite so the chimneys came straight at me? I&#x27;d love to duck under somebody&#x27;s washing. How would I get down under it if tapping takes me up?</p><p class="aside">Thought, not said: I nearly just said B was fine. I can&#x27;t picture the other way clearly enough to know if it&#x27;s worth all the bother.</p></div>
+<div class="pb"><span class="who">The pipeline · 4</span><p>Kite B it is, with your tug of 3.</p>
+<div class="vl"><b>Value you can change</b>size of a tug = 3</div>
+<p>(was 4, kept)</p>
+<p>That crumple with sky underneath was my fault: the kite was counted bigger than it looks. Now only the paper itself can touch, and the one row of chimneys you can actually hit has a darker outline and a shadow on the roof, so you can tell it from the ones far behind.</p>
+<div class="ply"><b>Playable</b>Same stretch, no dust puff, the hittable row outlined.</div>
+<p>Going down: hold your finger to let string out and the kite dips; let go and the wind lifts it back. Taps still tug you up.</p>
+<p>Washing lines are a lovely idea. Where they go depends on one thing, so before I build:</p>
+<div class="pic"><b>Picture</b>1 &quot;As now&quot;: side view, layers sliding past; washing hangs between two houses and you dip under it.</div>
+<div class="pic"><b>Picture</b>2 &quot;Right behind the kite&quot;: chimneys and washing rush straight at you; the layered houses become streets on either side.</div>
+<div class="pic"><b>Picture</b>3 &quot;Slanted&quot;: just behind and to one side; things still come at you, but you keep some of the theatre layers.</div>
+<p>Which feels like your kite? Nothing changes until you say.</p>
+<p>Not checked: whether letting string out mixes up with double taps.</p></div>
+<div class="ub"><span class="who">The user · 5</span><p>I got past that chimney this time. I thought I wanted 2 and now I keep looking at 3 because I&#x27;d miss the houses sliding past. Oh, you choose. Whichever one&#x27;s more likely to make me duck in my chair. Could I just try going under one washing line first, maybe with a big sheet hanging a bit lower at one end?</p><p class="aside">Thought, not said: I wish I could see the sheet coming at me before I had to say which way to look at it.</p></div>
+<div class="pb"><span class="who">The pipeline · 5</span><p>I went with 3, the slanted view: the line comes at you, and the houses still slide past behind. The side view is kept, one tap away, if your chair stays still.</p>
+<div class="pic"><b>Picture</b>The slanted view: the kite in the lower middle, seen from just behind and to the left; rows of houses sliding by on the right in their faded colours; a washing line strung across ahead.</div>
+<div class="ply"><b>Playable</b>One washing line between two houses. A big white sheet hangs from it, lower at the left end, a striped shirt and two socks beside it. Let string out to dip under; the sheet ripples as you pass. Touch the sheet and the kite gets tangled for a moment, then drops back to the last roof.</div>
+<div class="vl"><b>Value you can change</b>how low the sheet hangs = 5</div>
+<div class="vl"><b>Value you can change</b>how long it takes the line to reach you = 3</div>
+<p>This is one line, to see if it feels right. If it does, I can make a street&#x27;s worth, each a little different.</p>
+<p>Not checked: the slanted view on a small phone screen; whether the gap is too tight at the low end.</p></div>
+<div class="ub"><span class="who">The user · 6</span><p>I did duck a bit when that corner of the sheet went over me. I love the little ripple. There&#x27;s something about being off to one side I don&#x27;t like though and I can&#x27;t put my finger on it. Sorry, I know I said you choose. Could we try that same line from right behind the kite? Keep the washing like that and go ahead and do the rest of the street. You pick what goes on the lines.</p><p class="aside">Thought, not said: I&#x27;m glad I only had to say yes to the washing. I could go back and forth all day about where to watch from.</p></div>
+<div class="pb"><span class="who">The pipeline · 6</span><p>Glad you ducked. The ripple stays.</p>
+<p>Something about being off to one side: here is your line as it is now, beside three tries. Each changes one thing only.</p>
+<div class="ply"><b>Playable</b>Now: slanted, from behind and to the left.</div>
+<div class="ply"><b>Playable</b>Try 1, &quot;right behind&quot;: straight behind the kite, as you asked; houses on both sides, the sheet coming dead ahead.</div>
+<div class="ply"><b>Playable</b>Try 2, &quot;less to the side&quot;: still slanted, but only half as far off; the kite sits in the middle of the screen.</div>
+<div class="ply"><b>Playable</b>Try 3, &quot;camera leans with the kite&quot;: same slanted place, but the view tips when the kite tips, so you feel the tug.</div>
+<p>Pick one, mix two, or say none.</p>
+<p>Meanwhile the rest of the street is being made, using the sheet you liked as the pattern: tablecloths, a row of shirts, a quilt, bunting, a nightdress that flaps. Each line hangs a little differently.</p>
+<div class="pic"><b>Picture</b>Progress strip: washing lines 3 of 8 done, small paper sketches of each; a Stop button.</div>
+<p>Your current kite keeps working while they are made; finished lines appear in it as they come.</p>
+<p>Not checked: the new lines in the side view.</p></div>
+<div class="ub"><span class="who">The user · 7</span><p>Oh, 1. I went back and did it again and my chin went right down to my chest both times. I think I was trying to duck sideways before. Let&#x27;s stay right behind it.
+
+Just wondering, when I get caught on a line do I go back one roof or all the way to the start of the street? Don&#x27;t change anything, I haven&#x27;t got that far yet. Leave the other ways of looking at it for later.</p><p class="aside">Thought, not said: What a relief to be sure about one thing. I didn&#x27;t even mind losing the theatre view once that sheet came at me.</p></div>
+<div class="pb"><span class="who">The pipeline · 7</span><p>Right behind it, then. Chin to chest is exactly what we were after.</p>
+<div class="pic"><b>Picture</b>The street from right behind the kite: paper houses on both sides in faded colours, three washing lines ahead at different heights, a quilt sagging low on the nearest.</div>
+<p>To your question: when you get caught, you go back one roof, to the last roof you passed, not to the start of the street. Nothing changed.</p>
+<p>The other ways of looking at it are put aside for later; they are saved, not lost.</p>
+<p>The street: 6 of 8 lines done. They now come at you head-on, the way you chose.</p>
+<div class="pic"><b>Picture</b>Progress strip: 6 of 8, small sketches of tablecloths, shirts, quilt, bunting, nightdress, a row of tea towels; a Stop button.</div>
+<div class="ply"><b>Playable</b>Your kite, right behind, with the six finished lines in the street.</div>
+<p>Not checked: the last two lines; whether two low lines in a row are too hard back to back.</p></div>
+<div class="ub"><span class="who">The user · 8</span><p>I got caught in the quilt twice. Going back one roof&#x27;s fine, I wanted another go at it anyway. It&#x27;s the little flags I&#x27;m not sure about. I thought they meant I&#x27;d got to the end and I let go. Could that one be washing too? Pillowcases maybe, or whatever you think. I do like the nightdress, it looked for a second like somebody was still in it.</p><p class="aside">Thought, not said: I felt a bit silly celebrating halfway down the street. I hope they&#x27;ll leave the quilt as hard as it is.</p></div>
+<div class="pb"><span class="who">The pipeline · 8</span><p>You&#x27;re right, little flags say &quot;the end&quot;. That line is now pillowcases: four of them, one with a corner pegged loose so it swings.</p>
+<div class="pic"><b>Picture</b>The swapped line: white and pale blue pillowcases pegged in a row, the last one hanging by one peg and swinging; no flags anywhere.</div>
+<p>I&#x27;ll also keep anything flag-like out of the street from now on, unless it is the real end.</p>
+<p>The nightdress stays exactly as it is.</p>
+<p>The street is finished: all 8 lines.</p>
+<div class="ply"><b>Playable</b>The whole street, right behind the kite: chimneys, then eight washing lines, from tablecloths to the quilt to the nightdress, ending at the last roof.</div>
+<div class="vl"><b>Value you can change</b>how low the quilt hangs = 6</div>
+<p>The quilt is the lowest line; if two catches felt like too many, slide it; if it felt like a fair challenge, leave it.</p>
+<p>Not checked: the whole street end to end in one go; the swinging pillowcase at every speed.</p></div>
+<div class="ub"><span class="who">The user · 9</span><p>I got all the way to the last roof! Leave the quilt at 6. I think I ducked more for that loose pillowcase than I did for the sheet.
+
+It felt a bit odd just getting to the last roof. I was going to say bring the flags back there, but now I&#x27;m wondering if it&#x27;d be nicer to come out over the town and see all the washing from above. Oh, you choose. Just a little something so I know I&#x27;ve done it.</p><p class="aside">Thought, not said: I wanted a second to enjoy getting through before I had another go. I&#x27;m afraid I&#x27;ve just asked for a whole new bit of town.</p></div>
+<div class="pb"><span class="who">The pipeline · 9</span><p>The whole street, well done. The quilt stays at 6.</p>
+<div class="vl"><b>Value you can change</b>how low the quilt hangs = 6</div>
+<p>(your choice)</p>
+<p>For the end I chose to lift you out over the town, kept small: past the last roof the wind takes the kite up on its own, the view rises with it, and for a few seconds you look down on the whole street with every line of washing you got under, gently flapping. A single string of little flags runs from the last chimney, now that flags mean the end.</p>
+<div class="pic"><b>Picture</b>Looking down from above the kite: the paper street in faded colours, eight lines of washing across it like stitches, the nightdress and the loose pillowcase catching the light; tiny flags on the last chimney.</div>
+<div class="ply"><b>Playable</b>The end of the street with the new finish, about six seconds, then &quot;again?&quot;</div>
+<p>If it is more than &quot;a little something&quot;, I can take away the flags or shorten the rise; the plain last roof is kept too.</p>
+<p>Not checked: how long the rise feels on a slow device.</p></div>
+<div class="ub"><span class="who">The user · 10</span><p>Oh, I could pick out the exact quilt I kept getting tangled in. Keep that whole bit, all six seconds. I was going to say lose the flags but they&#x27;re quite sweet up there on the chimney. Let&#x27;s leave it alone or I&#x27;ll change my mind again. I&#x27;m pressing “again”.</p><p class="aside">Thought, not said: I got my little theatre back at the end. I hadn&#x27;t realised how much I&#x27;d missed seeing the whole town.</p></div>
+<div class="pb"><span class="who">The pipeline · 10</span><p>Left alone: the rise over the town, all six seconds, and the flags on the last chimney. Nothing else changed.</p>
+<div class="ply"><b>Playable</b>The street again from the first chimney, right behind the kite, with the ending as it is.</div>
+<p>Saved as it stands, so you can always come back to exactly this kite, even if you change your mind tomorrow.</p>
+<p>Waiting for later, whenever you want them: the side view and the slanted view.</p>
+<p>Not checked: anything new; nothing was changed this time.</p></div></div></details>
+<details><summary>Run 9 · A calm space with no winning</summary><div class="chat"><div class="ub"><span class="who">The user · 1</span><p>I&#x27;d like somewhere that feels like lying still on a hot afternoon, with thin curtains drifting past each other, some nearly touching my face and some far away. A little breath of air when I reach out.</p><p class="aside">Thought, not said: I&#x27;m tired. I hope it can feel like enough just being there.</p></div>
+<div class="pb"><span class="who">The pipeline · 1</span><p>Here is the same still afternoon, seen three ways. Nothing to do yet; just see which one feels closest.</p>
+<div class="pic"><b>Picture</b>Look A, &quot;Warm haze&quot;. Seen from slightly above and to the side, a low bed of pale sheets at the bottom of the frame. Long thin curtains hang in rows going back into a golden blur; the nearest ones are huge and soft at the edges, the far ones are faint lines. Light is honey-coloured, edges are blurred.</div>
+<div class="pic"><b>Picture</b>Look B, &quot;Paper and shadow&quot;. Same view, flatter colours, like cut tissue paper layered in a box. Curtains are cream and pale peach, each layer a little lighter as it goes back. Sharp, quiet shapes; the shadows are soft blue.</div>
+<div class="pic"><b>Picture</b>Look C, &quot;White room, open window&quot;. Same view, almost white everywhere, only faint lines of shadow showing where the curtains are. Brightness comes from one side, as if a window is just out of frame.</div>
+<p>Pick the one that feels right, or tell me what you&#x27;d take from two of them.</p></div>
+<div class="ub"><span class="who">The user · 2</span><p>A, with those soft blue shadows from B. A little dimmer, maybe. There was a summer house where I used to lie half asleep and hear the linen breathing against the sill. I could just see the shadows touch and drift apart again.</p><p class="aside">Thought, not said: I felt my shoulders drop a little at the sight of the sheets.</p></div>
+<div class="pb"><span class="who">The pipeline · 2</span><p>The warm haze, with the soft blue shadows, a little dimmer. You can be in it now.</p>
+<div class="pic"><b>Picture</b>The mixed look. Honey light, slightly lowered; curtains in rows going back; where two curtains overlap, their shadows go a soft blue. A window sill is just visible at the lower right, with the nearest curtain resting on it.</div>
+<div class="ply"><b>Playable</b>The room is still. Curtains drift on their own, very slowly; the one on the sill lifts and settles, about one slow breath every five seconds, with a faint sound of cloth on wood. Press and hold anywhere: a small breath of air spreads from that spot, the nearby curtains lean away and their shadows slide apart, then drift back and touch again when you let go.</div>
+<div class="vl"><b>Value you can change</b>light = 70 (was 85)</div>
+<div class="vl"><b>Value you can change</b>breath of the room, seconds = 5</div>
+<p>Change either number if it doesn&#x27;t sit right; the old one is kept.</p>
+<p>Not checked: how it runs on a phone, and whether the sound is too loud on small speakers.</p></div>
+<div class="ub"><span class="who">The user · 3</span><p>I left it alone for a while. That little sound as the cloth comes down again is just right. I touched the blue bit where the two shadows meet and they came quite a long way apart. Can I make the breath from my finger softer myself? I like the room breathing the way it does already.</p><p class="aside">Thought, not said: I sat and waited for the cloth to come down again. I&#x27;d forgotten I was meant to try anything.</p></div>
+<div class="pb"><span class="who">The pipeline · 3</span><p>Yes. Here it is; the room&#x27;s own breathing is left exactly as it was.</p>
+<div class="vl"><b>Value you can change</b>how much your hand stirs the air = 60</div>
+<div class="vl"><b>Value you can change</b>how far the stir reaches = 25</div>
+<p>Lower the first and the shadows only lean apart a little before they drift back. Lower the second and only the nearest curtains notice. The old numbers are kept, so you can go back.</p>
+<div class="ply"><b>Playable</b>The same room. As a starting point I&#x27;ve set your hand to 35: touching the blue place now parts the two shadows by about a finger&#x27;s width, and they find each other again within a breath.</div>
+<div class="pic"><b>Picture</b>Two small frames side by side: the blue meeting place before your touch, and at its widest after it, at 35.</div>
+<p>Not checked: whether 35 still feels like anything at all on a small phone screen.</p></div>
+<div class="ub"><span class="who">The user · 4</span><p>I took it down to 20 and left my finger there. That&#x27;s enough. When I lifted my finger the shadow jumped back all at once, just for a blink. It made me jump too.
+
+Could the light be a little lower? There&#x27;s something about being in among all that cloth I don&#x27;t like and I can&#x27;t quite say why. I keep wanting to be out in the garden looking in through the open window. Would I still hear the hem brushing the sill from out there?</p><p class="aside">Thought, not said: I thought I wanted the linen right up against my cheek. Now I find myself holding my breath when it comes near.</p></div>
+<div class="pb"><span class="who">The pipeline · 4</span><p>Your 20 is kept. The jump is gone: when you lift your finger, the shadows now ease back over about two seconds.</p>
+<div class="ply"><b>Playable</b>The room at your 20, a little dimmer. Lift your finger and the blue place closes slowly.</div>
+<div class="vl"><b>Value you can change</b>light = 60 (was 70)</div>
+<p>About the cloth: here is the room as it is, beside three tries. Each changes one thing only.</p>
+<div class="pic"><b>Picture</b>As it is now.</div>
+<div class="pic"><b>Picture</b>Try 1, &quot;More room&quot;: the same curtains, but none come nearer than arm&#x27;s length; the nearest ones are further back.</div>
+<div class="pic"><b>Picture</b>Try 2, &quot;Fewer, thinner&quot;: half as many curtains, and they let more light through.</div>
+<div class="pic"><b>Picture</b>Try 3, &quot;From the garden&quot; (a sketch, not built yet): you are outside, low in warm grass, looking in through the open window; the curtains move inside, one hem lifting over the sill toward you.</div>
+<p>Pick one, mix them, or say none. Try 3 is a bigger change, so I&#x27;ll wait for your word before building it.</p>
+<p>And yes: from the garden you would still hear the hem on the sill, a little softer, as if from just across the room.</p>
+<p>Not checked: the easing on a slow device.</p></div>
+<div class="ub"><span class="who">The user · 5</span><p>The shadows close so gently now. I can let go.
+
+The garden, please. I felt my chest loosen a little just looking at that one. I like the thought of lying low enough to see the light through a blade of grass. Could I see one bend a little in the same breath that lifts the hem?</p><p class="aside">Thought, not said: I didn&#x27;t realise how much I wanted a bit of air between me and that window.</p></div>
+<div class="pb"><span class="who">The pipeline · 5</span><p>The garden. You are lying low in the grass, the open window a little way off, the curtains moving inside.</p>
+<div class="pic"><b>Picture</b>The new view. Warm grass fills the lower part of the frame, close and soft. Beyond it a pale wall and one open window, honey light, the hem of the nearest curtain lifting over the sill. The room&#x27;s blue shadows show faintly through the gap.</div>
+<div class="ply"><b>Playable</b>The room breathes as before, every 5 seconds. One blade of grass close to you, lit from behind so you see the light through it, bends a little in the same breath that lifts the hem, then straightens as the hem settles. The cloth sound is softer, as from across the room. Your touch still makes a small breath of air, at your 20; out here it moves the near grass and, faintly, the hem.</div>
+<div class="vl"><b>Value you can change</b>how far the blade bends = 30</div>
+<p>This is one blade only, as a sample. The rest of the grass is still; once this one feels right, the others can follow it.</p>
+<p>The room view is kept, in case you want to go back in.</p>
+<p>Not checked: whether the backlit blade looks right in dimmer light, and how the new view runs on a phone.</p></div>
+<div class="ub"><span class="who">The user · 6</span><p>Yes, like that. I watched the light run along the bend. Let the rest of the grass move too, some a little late, the way a breath of air takes a while to get to you.
+
+If I put the phone down beside me and close my eyes, will I still hear that little brush of cloth now and then, however long I leave it?</p><p class="aside">Thought, not said: It feels quite far away now, in a good way. I can listen without having to look.</p></div>
+<div class="pb"><span class="who">The pipeline · 6</span><p>The rest of the grass is being made now, from your one blade.</p>
+<div class="ply"><b>Playable</b>The garden as you left it, still yours to lie in while the grass is made.</div>
+<p>[Making the grass: 140 of about 600 blades. Stop]</p>
+<p>When it&#x27;s done, each blade will bend like the first, a little later the further it is from the window, so the breath reaches you last. Some blades are shorter or turned slightly, so it doesn&#x27;t look combed.</p>
+<div class="vl"><b>Value you can change</b>how long the breath takes to reach you, seconds = 1.5</div>
+<p>About lying with your eyes closed: while the page is open and the screen is on, yes, the brush of cloth comes back with every breath, for as long as you stay. But when a phone dims and locks itself, most phones quiet a page&#x27;s sound. One question, then:</p>
+<div class="pic"><b>Picture</b>Option 1, &quot;Keep the screen awake&quot;: the garden stays lit and the sound goes on; it uses more battery.</div>
+<div class="pic"><b>Picture</b>Option 2, &quot;Let it fade&quot;: the screen dims, the garden fades to near dark and the sound gently stops before the phone locks.</div>
+<p>Not checked: whether your phone allows option 1; any of the 600 blades yet.</p></div>
+<div class="ub"><span class="who">The user · 7</span><p>Let it fade. I like the idea of the room going to sleep a little before I do. Leave keeping it awake for later.
+
+I found myself watching that number go up instead of watching the grass. Could I tuck it out of sight and just lie here while the rest grows in?</p><p class="aside">Thought, not said: As soon as I saw six hundred I felt like I had to stay till the end.</p></div>
+<div class="pb"><span class="who">The pipeline · 7</span><p>The number is gone. The grass simply grows in around you as it&#x27;s made, a few blades at a time, each one joining the breath as it arrives.</p>
+<div class="ply"><b>Playable</b>The garden. New blades appear softly at the edges, already bending late in the breath. Nothing to watch, nothing counting.</div>
+<p>If you ever want to stop the making, touch and hold the corner of the window for a moment; a small &quot;stop&quot; appears there and nowhere else.</p>
+<p>The room will go to sleep before you do. When the phone is about to dim, the light in the window lowers, the curtains slow, the brush of cloth comes once more, quieter, and then stops.</p>
+<div class="pic"><b>Picture</b>The garden at the start of the fade: window light gone amber and low, grass in near shadow, the hem resting on the sill.</div>
+<div class="vl"><b>Value you can change</b>how long the fade takes, seconds = 20</div>
+<p>Keeping it awake is set aside for later; it won&#x27;t come up again unless you ask.</p>
+<p>Not checked: whether the fade starts in time on every phone (some lock sooner than they say).</p></div>
+<div class="ub"><span class="who">The user · 8</span><p>I stayed there a while as the grass came in. There&#x27;s one tall blade just under the window that keeps brushing across the hem. I keep wanting to move my head to see round it. Could you bend that one a little to the left? I like being able to see the exact moment the cloth touches the wood.</p><p class="aside">Thought, not said: With the number gone I lost track of how long I&#x27;d been there. That&#x27;s what I&#x27;d hoped for.</p></div>
+<div class="pb"><span class="who">The pipeline · 8</span><p>I found it: the tall one just under the window, a little right of centre. It now leans to the left and is a touch shorter, so the place where the hem meets the sill is clear from where you lie.</p>
+<div class="pic"><b>Picture</b>Before and after, side by side: on the left the tall blade crossing the hem; on the right the same blade leaning left, the sill and the resting hem in plain view between the grass.</div>
+<div class="ply"><b>Playable</b>The garden. With each breath you can watch the hem come down and meet the wood, the tall blade bowing off to the left at the same time.</div>
+<p>I&#x27;ve also kept a small clear gap there, so no other blade grows up into that spot while the rest of the grass comes in.</p>
+<p>The other blades are as they were.</p>
+<p>Not checked: whether the gap looks too neat once all the grass is in; I&#x27;ll look again when it&#x27;s finished.</p></div>
+<div class="ub"><span class="who">The user · 9</span><p>There it is. I can hear it and see it land at the same time now. I&#x27;d leave it like this.
+
+Just wondering, when I come back tomorrow will I find myself here in the grass straight away, or will I have to find my way out of the room again?</p><p class="aside">Thought, not said: I&#x27;d like to come here on an evening when even choosing where to lie feels like a lot.</p></div>
+<div class="pb"><span class="who">The pipeline · 9</span><p>Left just like this.</p>
+<p>Tomorrow you&#x27;ll open it and be straight here in the grass, with the window, the light and your own settings as you left them. No room to find your way out of, nothing to choose first. It simply starts, already breathing.</p>
+<div class="pic"><b>Picture</b>What you&#x27;ll see when you open it: the garden fading up from dark over a few seconds, the hem already lifting over the sill.</div>
+<p>This is remembered on this phone, in this browser. If the browser&#x27;s stored data is cleared, it would start in the garden still, but with the first settings rather than yours.</p>
+<p>The grass has all come in while you were here; I looked again at the clear place under the window, and it sits naturally among the rest.</p>
+<p>Not checked: opening it on a different device.</p></div>
+<div class="ub"><span class="who">The user · 10</span><p>I think that&#x27;s it. I like knowing the curtain will already be moving when I get here. I&#x27;m going to put the phone down beside me now and listen till it goes quiet.</p><p class="aside">Thought, not said: For once I don&#x27;t feel I owe it one more touch before I go.</p></div></div></details>
+<details><summary>Run 10 · A birthday card for a sister</summary><div class="chat"><div class="ub"><span class="who">The user · 1</span><p>I want to send my sister a birthday card she can walk into, just like that really famous island game with the little animal neighbours, looking down over a tiny 3D village. Can you make it feel exactly like coming home there and finding a letter waiting for you?</p><p class="aside">Thought, not said: She&#x27;s going to know which one I mean straight away. It&#x27;s only for her.</p></div>
+<div class="pb"><span class="who">The pipeline · 1</span><p>What a lovely present. Here is the same moment in three looks: your sister arrives at a tiny village seen from above, walks to her own front door, and a letter is waiting on the step.</p>
+<div class="pic"><b>Picture</b>A — &quot;Toy village&quot;: soft, rounded houses that look like painted clay, a winding path, round trees, a small pond; morning light; a bright envelope on a doorstep.</div>
+<div class="pic"><b>Picture</b>B — &quot;Paper storybook&quot;: houses like folded paper with drawn outlines, flowers in flat colour, a gentle breeze moving the paper leaves; the letter sits under a little lantern.</div>
+<div class="pic"><b>Picture</b>C — &quot;Warm evening&quot;: simple shapes in pastel colours, windows lit gold, long soft shadows, fireflies; the letter glows faintly so she finds it.</div>
+<p>One plain thing first, because you said &quot;exactly like&quot;: we can&#x27;t copy that game — not its island, its animal neighbours, its characters, music or look. Those belong to its makers. What we can do is catch the feeling you love in it: small, safe, unhurried, everything close by, and the sense that the place was waiting for you. This village, its neighbours and its letter will be your sister&#x27;s own.</p>
+<p>Pick one, mix two (&quot;A&#x27;s houses, C&#x27;s light&quot;), or say none.</p>
+<p>Not checked: nothing is playable yet; these are looks only.</p></div>
+<div class="ub"><span class="who">The user · 2</span><p>A, with the windows lit up like C. I still want that bit where you arrive and the neighbours seem pleased you&#x27;re back, just like in the island one. Can&#x27;t she have little animals of her own doing that? It&#x27;s only going to my sister.
+
+Oh, the letter should be inside a tin postbox by the gate. We had a red one when we were little, almost pink on the sunny side, and the lid went clunk, clunk when you let go. She&#x27;d know that sound anywhere.</p><p class="aside">Thought, not said: The envelope on the step could be for anybody. I want her to laugh the minute she sees our old box.</p></div>
+<div class="pb"><span class="who">The pipeline · 2</span><p>Toy village with lit windows — done. Here&#x27;s the first bit she can actually do.</p>
+<div class="ply"><b>Playable</b>She arrives at the gate of a small clay-soft house at dusk, windows glowing gold. A red tin postbox stands by the gate, sun-faded to pink on one side. Click or tap it: the lid lifts, a letter is inside, and when she lets go the lid drops — clunk, clunk.</div>
+<div class="vl"><b>Value you can change</b>lid bounces = 2</div>
+<div class="vl"><b>Value you can change</b>pink fade on the sunny side = 40</div>
+<p>The clunk is a first try made from a tin sound; if you ever have a recording or can describe it more (&quot;hollow&quot;, &quot;rattly&quot;), we&#x27;ll match it.</p>
+<p>About the neighbours: yes, she can have little animals of her own who are glad she&#x27;s back — that&#x27;s a lovely feeling and nobody owns it. They just can&#x27;t be that game&#x27;s animals, their faces or their way of talking, even for one person; that stays the same whether it goes to one sister or a million people. So who should be waiting for her?</p>
+<div class="pic"><b>Picture</b>1 — a hedgehog and a fat duck by the pond, waving.</div>
+<div class="pic"><b>Picture</b>2 — three rabbits in knitted scarves at their doors.</div>
+<div class="pic"><b>Picture</b>3 — or animals she loves: tell me which, and I&#x27;ll sketch them.</div>
+<p>Not checked: only the postbox moment is playable; the walk through the village isn&#x27;t built; the clunk is not yet compared to anything real.</p></div>
+<div class="ub"><span class="who">The user · 3</span><p>I opened it about six times. That first clunk is lovely and hollow, the second one ought to be much quieter, almost a little tinny rattle. I put the pink up to 55 myself. That&#x27;s our box!
+
+The fat duck, definitely. She used to wave at every duck we passed. Can I see him spot her coming and waddle over before we pick the others? I&#x27;d love a whole village she can wander round on her way home, with somebody at every door who knows her. Will she be able to open it on her phone just from a link?</p><p class="aside">Thought, not said: I hadn&#x27;t expected to get a lump in my throat over a postbox. Now I&#x27;m thinking how much she&#x27;d love that walk home.</p></div>
+<div class="pb"><span class="who">The pipeline · 3</span><p>Second clunk is now a small tinny rattle; your pink 55 is in (40 is kept if you want it back).</p>
+<div class="ply"><b>Playable</b>The postbox again — hollow clunk, then a quiet rattle.</div>
+<div class="vl"><b>Value you can change</b>second clunk loudness = 30</div>
+<div class="vl"><b>Value you can change</b>pink fade on the sunny side = 55</div>
+<p>And the duck:</p>
+<div class="ply"><b>Playable</b>Sketch — she comes through the gate; by the pond a round, fat duck stops, looks up, flaps once and waddles over to meet her, then walks beside her to the postbox. The duck is a sketch: shape and walk only, colours not final.</div>
+<div class="vl"><b>Value you can change</b>duck waddle speed = 3</div>
+<div class="vl"><b>Value you can change</b>how near before he spots her = 6 steps</div>
+<p>Once you&#x27;re happy with him, he becomes the pattern for the others: one neighbour at each door who greets her. I&#x27;ll ask you about them then, because &quot;who knows her&quot; will need your help — names, little things only family would know.</p>
+<p>Your question: yes. It will be a page that opens from a link, on her phone or a computer, nothing to install. Making that link is a separate step you say yes to at the end; until then only you can see it.</p>
+<p>Not checked: the duck on a small phone screen; the walk on a phone at all.</p></div>
+<div class="ub"><span class="who">The user · 4</span><p>That one flap! That&#x27;s her waving back at the ducks. Yes, do the others like that, give them each their own little hello. The hedgehog can be shy and the rabbits can have scarves, we used to knit wonky ones for absolutely everything. Keep the duck walking with her.
+
+I tried going straight to the box and he got between me and the lid, I had to tap twice. Can he stand on the other side? And could you make the grass a bit softer round the gate? I&#x27;ve just thought, what if the whole village was inside a folded birthday card and she opened it and all the houses stood up? Would she still be able to walk about in it then?</p><p class="aside">Thought, not said: I can see her going off to meet every single animal. I hope she remembers there&#x27;s a letter.</p></div>
+<div class="pb"><span class="who">The pipeline · 4</span><p>Fixed: the duck now stops on the far side of the postbox, so the lid is always free. One tap opens it.</p>
+<p>Softer grass round the gate — I read &quot;softer&quot; as rounder tufts and a paler, mossy green. If you meant something else, say so.</p>
+<div class="pic"><b>Picture</b>The gate before and after — spiky green grass vs. rounded, paler tufts.</div>
+<p>Making the neighbours now, each with their own hello, modelled on the duck:</p>
+<div class="pic"><b>Picture</b>Progress — 2 of 5 neighbours made: shy hedgehog (peeks out, then hides), rabbit in a wonky knitted scarf. Still to come: second rabbit, third rabbit, one more door. [Stop</div>
+<p>]
+The village you played stays playable while they&#x27;re made; the duck still walks with her.</p>
+<p>Your pop-up idea: yes, she could still walk about in it. Which feels right?</p>
+<div class="pic"><b>Picture</b>1 — It opens like a card on her screen, the houses fold up, then we glide down and she walks in.</div>
+<div class="pic"><b>Picture</b>2 — She walks the whole time inside the open card: paper edges and the fold visible at the village&#x27;s edge.</div>
+<div class="pic"><b>Picture</b>3 — Keep it as it is; no card.</div>
+<p>Not checked: whether the duck can still get in the way elsewhere (only the postbox was tried); the new grass on a phone.</p></div>
+<div class="ub"><span class="who">The user · 5</span><p>1, especially that bit where you go down into it. Could she open the card herself? I want her to have that little moment with it in her hands before the houses pop up. And yes, that&#x27;s what I meant about the grass.
+
+I keep thinking she&#x27;ll follow the hedgehog when he hides and miss the letter altogether. Could she land right outside our gate, with just the duck and the box in front of her, and go and say hello to everybody else after she&#x27;s read it?</p><p class="aside">Thought, not said: I got carried away with the village. If she only has a minute on her birthday I want her to spend it at our gate.</p></div>
+<div class="pb"><span class="who">The pipeline · 5</span><div class="ply"><b>Playable</b>A closed birthday card on her screen. She drags the corner (or taps) to open it; the houses fold up out of the paper; we glide down and land right outside your gate — just the duck, the red box and the house. The rest of the village is there but quiet. Once she has read the letter, the other doors light up one by one and the neighbours step out to say hello.</div>
+<div class="vl"><b>Value you can change</b>card opening speed = 4</div>
+<div class="vl"><b>Value you can change</b>glide down time = 3 seconds</div>
+<p>Grass kept as you saw it.</p>
+<p>Neighbours: 4 of 5 made (shy hedgehog, three rabbits in wonky scarves); one door to go. [Stop]</p>
+<p>One thing I need from you now — the letter itself. How would you like it to be?</p>
+<div class="pic"><b>Picture</b>1 — You type it here; it appears on paper in a handwritten-looking script.</div>
+<div class="pic"><b>Picture</b>2 — You photograph a real letter you&#x27;ve written by hand; she sees your actual handwriting.</div>
+<div class="pic"><b>Picture</b>3 — Give me a few words about what you want to say; I draft it, you change it.</div>
+<p>Not checked: opening the card by dragging on a phone; whether the glide feels too long; the fifth neighbour.</p></div>
+<div class="ub"><span class="who">The user · 6</span><p>I dragged the corner really slowly and I love the houses popping up. There&#x27;s something about the bit where we go down to the gate I don&#x27;t like and I can&#x27;t quite put my finger on it.
+
+Let&#x27;s do 1. Here&#x27;s the whole letter.
+
+Happy birthday, little duck.
+
+Remember how we used to race to get the post? I let you win this morning.
+
+Love you all the way home and back.
+
+Oh, I&#x27;ve just seen the three rabbits together. Could the littlest one&#x27;s scarf trail on the ground? The first one she knitted was about twice as long as she was.</p><p class="aside">Thought, not said: I can hear her saying I never let her win anything. I want her to ring me the second she&#x27;s read it.</p></div>
+<div class="pb"><span class="who">The pipeline · 6</span><p>Your letter is in, on paper in a handwritten-looking script, exactly as you wrote it.</p>
+<div class="pic"><b>Picture</b>The letter unfolded from the red box: &quot;Happy birthday, little duck. / Remember how we used to race to get the post? I let you win this morning. / Love you all the way home and back.&quot;</div>
+<p>The littlest rabbit&#x27;s scarf now trails behind her on the ground, about twice her length. The others are unchanged.</p>
+<div class="pic"><b>Picture</b>Three rabbits; the smallest dragging a long wonky scarf.</div>
+<p>Neighbours: 5 of 5 done (the last is a sleepy old tortoise on a bench).</p>
+<p>The way down to the gate — I watched it again. Here it is beside three tries, each changing one thing:</p>
+<div class="ply"><b>Playable</b>Now — a straight, steady glide down, 3 seconds.</div>
+<div class="ply"><b>Playable</b>Try A, the path — we drift down in a slow curve, passing over the rooftops first.</div>
+<div class="ply"><b>Playable</b>Try B, the ending — we settle softly instead of stopping, like a leaf landing.</div>
+<div class="ply"><b>Playable</b>Try C, the height — we finish lower, at her eye level, the gate filling the view.</div>
+<p>Pick one, mix them, or &quot;none of these&quot;.</p>
+<p>Not checked: the letter&#x27;s script on a small phone screen (long lines may wrap oddly); the tortoise is new and you haven&#x27;t seen him.</p></div>
+<div class="ub"><span class="who">The user · 7</span><p>B, it was that sudden stop that felt funny. Keep it high enough that she can see the duck coming. And that scarf is perfect.
+
+Seeing the letter there, I think I want to finish on “Love you all the way home and back.” Can we just have the gate, the duck and the letter this time and save the village walk and the other neighbours for later? I know I asked for all five. I still want the houses to pop up when she opens the card.
+
+Just checking, if she opens the link again can she do the whole thing from the beginning? Don&#x27;t make the link yet.</p><p class="aside">Thought, not said: I got to the last line and wanted to sit with it for a minute. I don&#x27;t want a lot of little doors lighting up just then.</p></div>
+<div class="pb"><span class="who">The pipeline · 7</span><div class="ply"><b>Playable</b>She opens the card; the houses pop up; we drift down and settle softly, still high enough to see the duck waddling over; the gate, the red box, the letter. It ends on &quot;Love you all the way home and back.&quot; — the letter stays in her hands, the duck sits down beside her, and the dusk lights stay on. Nothing else happens.</div>
+<div class="vl"><b>Value you can change</b>settle softness = 6</div>
+<div class="vl"><b>Value you can change</b>pause before the duck sits = 2 seconds</div>
+<p>The village walk and the other four neighbours are put aside for later, not thrown away — the hedgehog, the rabbits (scarf included) and the tortoise are kept, ready if you ever want them back. The houses still pop up from the card; they just stay quiet in the background.</p>
+<p>Your question: yes. Every time she opens the link it starts from the closed card, the whole way through, as often as she likes.</p>
+<p>No link made — that waits for your word.</p>
+<p>Not checked: the ending on a phone held upright; whether the dusk lights look too dark when the letter is the only thing to look at.</p></div>
+<div class="ub"><span class="who">The user · 8</span><p>Oh, keep him sitting down beside her. I waited there with the letter open for ages.
+
+Can I see the whole thing on a phone held upright, the way she&#x27;ll open it? I&#x27;m wondering if she&#x27;ll spot the pink side of the box before she taps it. That&#x27;s the bit where I want her to go “hang on, that&#x27;s ours!” And can I see how the writing fits? Keep it just between us for now.</p><p class="aside">Thought, not said: I don&#x27;t miss the walk at all. I&#x27;m just worried the things that make it hers will be too small on her phone.</p></div>
+<div class="pb"><span class="who">The pipeline · 8</span><p>The duck stays sitting beside her, for as long as she keeps the letter open.</p>
+<div class="ply"><b>Playable</b>The whole card in a phone-shaped frame, held upright — open, pop-up, the soft settle, the gate, the box, the letter, the duck sitting down.</div>
+<p>What I saw when I looked at it upright: from where she lands, the box showed mostly its plain red side — the pink was round the back. I&#x27;ve turned the box so the faded side faces her as she arrives, and lowered the sun a touch so the pink catches the light.</p>
+<div class="pic"><b>Picture</b>Before and after — the box from her landing spot; the pink side now facing her.</div>
+<div class="vl"><b>Value you can change</b>box turned toward her = 35 degrees</div>
+<p>The letter: on an upright phone it fits in three short paragraphs with larger writing; no line breaks in odd places.</p>
+<div class="pic"><b>Picture</b>The letter on the upright phone screen.</div>
+<p>This preview is only on your page. If you want to try it on your own phone, I can give you a private preview that only you can open — it isn&#x27;t the link for her.</p>
+<p>Not checked: real phones and their different browsers; very small or very old phones; a phone turned sideways mid-way.</p></div>
+<div class="ub"><span class="who">The user · 9</span><p>There it is! I can see the pink as soon as we get to the gate. Keep it just like that. I can read the whole letter too.
+
+Yes please, I&#x27;d like to try it on my own phone, just me. I want to hear that little double clunk through the phone and try opening the card with one thumb. Will I need to turn the sound on before I open it? Leave her link for later, I&#x27;m saving that for her birthday morning.</p><p class="aside">Thought, not said: I think she&#x27;d know whose gate it was even with the sound off. That&#x27;s the bit I&#x27;ve been waiting for.</p></div>
+<div class="pb"><span class="who">The pipeline · 9</span><p>Kept just like that.</p>
+<div class="ply"><b>Playable</b>Your private preview — a link and a square code to scan, for your phone only. It isn&#x27;t her link, nobody else is told about it, and it stops working once you say the card is finished.</div>
+<p>Your question about sound: phones don&#x27;t let a page make any sound until the person touches it. Here her first touch is opening the card, so by the time she reaches the box the double clunk will play — she doesn&#x27;t need to do anything first. Two exceptions: if her phone is on silent (or its silent switch is on), some phones keep web pages quiet too; and if her volume is down, it&#x27;s down.</p>
+<p>If you&#x27;d like, a tiny line on the closed card could say &quot;best with sound on&quot; — I haven&#x27;t added it; just say if you want it.</p>
+<p>One thumb: dragging the corner works with a thumb, and a single tap on the card opens it too, in case her other hand is holding a coffee.</p>
+<p>Her link is saved for later, for her birthday morning. Nothing goes to her until you say.</p>
+<p>Not checked: your particular phone — that&#x27;s what your try will tell us; tell me if the clunk sounds wrong through its speaker.</p></div>
+<div class="ub"><span class="who">The user · 10</span><p>I scanned it and opened it one-handed. That little rattle came through beautifully. I tried it again with the sound off and I still knew our gate straight away.
+
+Leave the front of the card as it is. I&#x27;ll tell her to turn the sound up when I send it. That&#x27;s it, the card&#x27;s finished. Keep her link for me to send on her birthday morning. Don&#x27;t send her anything yourself.</p><p class="aside">Thought, not said: I&#x27;ve gone from hoping she&#x27;ll recognise the game to wondering which of us will remember the colour of that box right. I can&#x27;t wait for her to ring.</p></div>
+<div class="pb"><span class="who">The pipeline · 10</span><p>Finished. The card is saved exactly as you last opened it — front unchanged, no sound note.</p>
+<div class="pic"><b>Picture</b>The finished card closed, beside its last moment: the open letter, the red-and-pink box, the duck sitting beside her.</div>
+<p>Her link: ready whenever you are, and only you can make it. On her birthday morning, press [Make her link]; you&#x27;ll see the exact card it will open and confirm once, then it&#x27;s yours to send however you like. We will never send her anything.</p>
+<p>Your private preview stops working now that the card is finished; the finished card is what her link will open.</p>
+<p>Kept for later, in case you ever want them: the village walk, the shy hedgehog, the three rabbits in their wonky scarves (the littlest one&#x27;s still trailing) and the old tortoise.</p>
+<p>What was checked: the whole card in an upright phone frame, and on your own phone, one-handed, with sound and without. Not checked: her phone in particular, and phones much older or smaller than yours.</p>
+<p>Happy birthday to her.</p></div></div></details>
 </section>
 
 <section>
