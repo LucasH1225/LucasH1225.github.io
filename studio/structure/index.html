@@ -46,6 +46,14 @@ pre.mermaid{margin:0;background:transparent}
 .kw div{border:1px solid var(--line);border-radius:10px;padding:10px;min-width:0}
 .kw b{display:block;font:600 14px "Space Grotesk";margin-bottom:4px}
 .kw span{font-size:12.5px;color:var(--mute)}
+.dec{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:8px}
+.dec div{background:var(--gobg);border-radius:10px;padding:10px;min-width:0}
+.dec b{display:block;font:600 14px "Space Grotesk";color:var(--go);margin-bottom:4px}
+.dec span{font-size:13px}
+.tries{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px}
+.tries div{border:1px solid var(--line);border-radius:10px;padding:10px;min-width:0;font-size:13px}
+.tries b{display:block;font:600 13px "Space Grotesk";color:var(--accent);margin-bottom:4px}
+.bar.wide{grid-template-columns:minmax(120px,240px) 1fr}
 </style>
 </head>
 <body>
@@ -53,215 +61,217 @@ pre.mermaid{margin:0;background:transparent}
 <div class="wrap">
 <header>
 <h1>New pipeline structure</h1>
-<p class="sub">A proposal for you to decide. Nothing is built yet. Worked out on 21 December by the designer chat and Astra from what you said on 20 and 21 December.</p>
+<p class="sub">Second version, 21 December, after your answers. Nothing is built yet. Worked out by the designer chat and Astra; where the two differ it is said.</p>
 </header>
 
 <section>
-<div class="num">1 · The new order</div>
-<h2>Three looks first, then play, then one change at a time</h2>
-<div class="dia"><pre class="mermaid">
-flowchart LR
-  A["Your idea in one sentence"] --> B["Same scene, three looks"]
-  B -->|you pick one| C["That look, playable: one move"]
-  C --> D["Say one change"]
-  D --> E{"Before / after. Keep?"}
-  E -->|adjust| D
-  E -->|go back| D
-  E -->|keep| F["Saved version"]
-  F -->|next move, card or scene| D
-  F -->|round ready| G["Play a full round"]
-  G -->|grow or fix| D
-  G -->|all content in| H["Play the whole game"]
-  H -->|fix one thing| D
-  H -->|approve| I["Finished browser game"]
-</pre></div>
-<div class="steps">
-<div class="step"><b>1 Look</b><span class="t">10–30 s</span><span>Three working drawings of the same moment</span></div>
-<div class="step"><b>2 First move</b><span class="t">30–90 s</span><span>Tap, see the result, undo</span></div>
-<div class="step"><b>3 One change</b><span class="t">2–15 s</span><span>Before and after, both playable</span></div>
-<div class="step"><b>4 Full round</b><span class="t">1–3 min check</span><span>Win or lose, restart; a map of what is missing</span></div>
-<div class="step"><b>5 Grow</b><span class="t">15–90 s each</span><span>One card family or effect at a time</span></div>
-<div class="step"><b>6 Whole game</b><span class="t">2–5 min check</span><span>Route map, replays of trouble spots</span></div>
-<div class="step"><b>7 Deliver</b><span class="t">1–3 min</span><span>Open the final copy on a clean page</span></div>
+<div class="num">Your decisions today</div>
+<h2>What you settled</h2>
+<div class="dec">
+<div><b>Any kind of game</b><span>No kind is proved first. The card game was only an example. The first test may be another kind.</span></div>
+<div><b>One example, then the set</b><span>You judge one piece in play, then the rest are made to match. Sometimes two examples.</span></div>
+<div><b>First picture quick</b><span>After that a set may take a while. The 15-second rule is dropped.</span></div>
+<div><b>Painted art too</b><span>Not everything is drawn in code. The quality of 2D art matters.</span></div>
+<div><b>Web page, Mac does the work</b><span>You steer from a page like your studio page. Agents run on your Mac under your subscriptions.</span></div>
 </div>
-<p class="note">One step is one decision you can judge in a single scene or a short play. The times are targets for a small card game and are not measured yet. A story game starts the same way: the same opening line shown in three looks.</p>
 </section>
 
 <section>
-<div class="num">2 · The quick loop</div>
-<h2>One sentence becomes a visible change in about 15 seconds</h2>
+<div class="num">1 · The order</div>
+<h2>Three looks, one playable moment, one example, then the set</h2>
 <div class="dia"><pre class="mermaid">
-flowchart LR
-  S["You: make a new deal cost one coin"] --> T["Turned into exact game language"]
-  T --> U["Applied to a private copy"]
-  U --> V["Replayed from the same deal"]
-  V --> W["Before and after, side by side, both playable"]
-  W --> X["Keep · Adjust · Go back"]
+flowchart TD
+  A["Your idea in one sentence"] --> B["Same scene, three looks"]
+  B -->|you pick one| C["That look, playable: one action and its result"]
+  C --> D["One change, or one example of a family"]
+  D --> E{"Shown in play. Keep?"}
+  E -->|adjust or show me some tries| D
+  E -->|go back| D
+  E -->|keep| F["Saved version"]
+  F -->|make the rest| S["The set, made to match the example"]
+  S --> F
+  F -->|next thing| D
+  F -->|enough to play through| G["Play it through once"]
+  G -->|grow or fix| D
+  G -->|approve| I["Finished browser game"]
 </pre></div>
-<div class="bar">
-<span>Save your words</span><i style="width:7%"></i>
-<span>Understand</span><i style="width:40%"></i>
-<span>Check and apply</span><i style="width:13%"></i>
-<span>Replay and capture</span><i style="width:27%"></i>
-<span>Show the pair</span><i style="width:13%"></i>
-<span>New code instead</span><i class="o" style="width:100%"></i>
+<p class="note">The first moment is a scene, an action and its result. That fits any kind of game: a card bought, a reply whispered, a jump landed, a queue in a factory. Astra withdrew its card-first plan.</p>
+</section>
+
+<section>
+<div class="num">2 · Waiting</div>
+<h2>The first picture comes quickly; a set takes the time it needs</h2>
+<div class="steps">
+<div class="step"><b>First view</b><span class="t">quick</span><span>A real first picture as soon as it exists. A sketch is labelled as a sketch.</span></div>
+<div class="step"><b>One example</b><span class="t">a little longer</span><span>Finished quality, shown in the scene, for you to judge.</span></div>
+<div class="step"><b>The set</b><span class="t">may take a while</span><span>The last game stays playable. You see a count of pieces done and a Stop button.</span></div>
+<div class="step"><b>Arrived</b><span class="t">your look</span><span>The whole set together at play size. You can replace a single piece.</span></div>
 </div>
-<p class="note">Blue bars together are 15 seconds. A change that needs new code (orange) takes 30 to 90 seconds; the first real frame is shown as soon as it exists, marked "still testing". A ready-made slider or button answers in under 2 seconds. Before building more, we would time 30 ordinary requests and aim for 27 right first time within 15 seconds.</p>
+<p class="note">A quick sketch never counts as approval for a painted set. No times were measured.</p>
 </section>
 
 <section>
 <div class="num">3 · Words in, pictures out</div>
-<h2>Your plain words go in; game language stays inside; pictures come back</h2>
+<h2>Your plain words go in; pictures come back; when you cannot say what is wrong, you get tries</h2>
 <div class="dia"><pre class="mermaid">
-flowchart LR
+flowchart TD
   A["Sentence, tap or mark on the screen"] --> B["Interpreter reads the scene and the choice map"]
-  B --> C{"Could two different games fit?"}
-  C -->|yes| D["One picture choice: A or B"] --> B
-  C -->|no| E["Exact instruction, kept inside"]
+  B --> C{"Clear what you mean?"}
+  C -->|yes| E["Exact instruction, kept inside"]
+  C -->|two different games fit| D["One picture choice: A or B"] --> B
+  C -->|not happy, cannot say why| T["Show me some tries"]
+  T --> U["Original beside three tries, each changing one thing"]
+  U -->|point, mix, more like B, none| B
   E --> F["Act on a copy"]
   F --> G["Real play, picture or chart"]
   G --> H["One short caption and the next choice"]
 </pre></div>
-<p class="note">It decides silently when you already said the answer or the detail is easy to undo. It asks once, with two pictures or two short clips, only when the choice changes what gets built. You never get a plan to read and approve.</p>
+<div class="tries">
+<div><b>Original</b>The fire as it is now</div>
+<div><b>Try A · mood</b>Same flame in smoky amber light</div>
+<div><b>Try B · finish</b>Same colours with rough ink edges</div>
+<div><b>Try C · movement</b>Same drawing with a wilder flicker</div>
+</div>
+<p class="note">This is your idea of today. Each try carries its plain word, so picking one teaches the pipeline what "rougher" or "wilder" means to you. You can mix (the colour of A, the movement of C) and say how far it applies: just this one, this set, or the whole game. The earlier version is kept. Both chats would put this button beside every preview.</p>
 </section>
 
 <section>
-<div class="num">4 · The choice map for a card game</div>
-<h2>Your keyword idea: ten areas, each a handful of game-changing choices</h2>
+<div class="num">4 · The choice map, thicker</div>
+<h2>You said the map is too thin. We both agree: it needs five layers</h2>
 <div class="dia"><pre class="mermaid">
 mindmap
-  root((Card game))
-    Look
-      World
-      Drawing style
-      Colour
-      Light
-      Motion
-    Layout
-      Table
-      Hand
-      Shop
-      Price position
-      Detail view
-    How to play
-      Players
-      Tap or drag
-      Targets
-      Confirm
-      Undo
-    Rules
-      Goal
-      Turn
-      Draw
-      Order
-      Tie
-    Deck
-      Built before or during
-      Copies
-      Opening hand
-      Discard
-      Combos
-    Numbers and chance
-      Income
-      Price
-      Damage
-      Odds
-      Luck limit
-    Time
-      Length
-      Clock
-      Rounds
-      Pace
-      Saving
-    Opponent
-      Shows intent
-      Style
-      Difficulty
-      Teaching
-      After a loss
-    Growth
-      Rewards
-      Upgrades kept
-      New sets
-      New rules
-      Old saves
-    Reading and feedback
-      Text or symbols
-      Language
-      Size
-      Signals
+  root((Choice map))
+    Shared by all games
+      Look
+      Movement
       Sound
+      Reading
+      Controls
+      Pace
+      Learning
+      How far a change spreads
+    Kind of play
+      Cards: deck, combinations, prices
+      Story: viewpoint, branches, endings
+      Management: scarcity, queues, growth
+      Action: movement, aim, timing
+    How it is shown
+      2D layers
+      3D camera and light
+      Small screens
+    Ways to adjust
+      Mood
+      Finish
+      Weight
+      Detail
+      Several tries, a range or a mix
+    Your own words
+      Your phrase
+      The example you chose
+      The guesses you rejected
 </pre></div>
 <div class="kw">
-<div><b>How it is used</b><span>You say "make it cheaper" while pointing at Deal again. The map says this is Price. It tries one coin less and shows what that buys.</span></div>
-<div><b>How it asks</b><span>Each entry carries a pair of pictures: "Fan or row?", "Flat mat or angled table?". You only see the next one that matters.</span></div>
-<div><b>Other kinds of game</b><span>Same structure, different lists: story (viewpoint, branching, endings), management (scarcity, queues, growth), action (movement, aim, timing), 3D (camera, scale, light).</span></div>
-<div><b>How it grows</b><span>Each repeated misunderstanding adds an example to the map. Games already made keep the edition they were made with.</span></div>
+<div><b>What was missing</b><span>The first map had fifty choices about which game to build. It gave almost no help with making a game already on screen feel better.</span></div>
+<div><b>More than two options</b><span>"Heavier" could mean a slower lift, a sharper landing or a deeper sound. Each is tried separately.</span></div>
+<div><b>Your own words</b><span>When you said "boring" you meant waiting during combat. The map keeps your phrase with the scene and the fix that worked.</span></div>
+<div><b>Size</b><span>Astra's judgment: about 80 to 130 entries for one kind of game, with the shared ones reused. Designers write them; the tester checks them against real misunderstandings.</span></div>
 </div>
+<p class="note">The map for a kind of game is written when your first task of that kind arrives. Your taste stays with your project unless you ask to reuse it.</p>
 </section>
 
 <section>
-<div class="num">5 · Where pictures come from</div>
-<h2>Almost every picture is free: it is the game itself, or drawn in code</h2>
+<div class="num">5 · Painted or drawn in code</div>
+<h2>A sorting step for each piece, and most pieces use both</h2>
 <div class="cols">
-<div class="col go"><h3>No picture model needed</h3><div class="chips"><span class="chip">Screenshots of real play</span><span class="chip">Three looks side by side</span><span class="chip">Diagrams and mind maps</span><span class="chip">Charts of match results</span><span class="chip">3D shapes and light in three.js</span></div></div>
-<div class="col mid"><h3>Needs a picture model</h3><div class="chips"><span class="chip">A painted illustration as inspiration</span><span class="chip">Painted card art, if you want it in the game</span></div></div>
+<div class="col keep"><h3>Drawn in code</h3><div class="chips"><span class="chip">Letters and prices</span><span class="chip">Buttons and tap areas</span><span class="chip">Values that change in play</span><span class="chip">Movement, effects, light</span><span class="chip">3D shapes</span></div><p class="note">Anything that must stay exact or changes while you play.</p></div>
+<div class="col new"><h3>Painted</h3><div class="chips"><span class="chip">Faces and characters</span><span class="chip">Costumes</span><span class="chip">Landscapes and backgrounds</span><span class="chip">Brush texture</span></div><p class="note">Anything valued for richness that holds still.</p></div>
+<div class="col go"><h3>Both together</h3><div class="chips"><span class="chip">Painted card picture in a code-drawn frame</span><span class="chip">Painted beast, fire animated in code</span></div><p class="note">The usual case. A piece is split into parts with different jobs.</p></div>
 </div>
-<p class="note">Astra's pick: every worker on your Claude subscription, all shipped art drawn in code, the paid picture service left off. Your Codex subscription can paint pictures in an interactive session (not verified on your account). The designer chat's caution: art drawn in code has a ceiling. It suits clean, flat or geometric looks; it will not match painted card illustrations. That is question 4 below.</p>
+<p class="note">Fixed rules protect the exact things; for the rest the look designer judges. When unsure, you see the same moment both ways at play size and pick. Small difference between us: the designer chat would start from the table alone; Astra adds the look designer's judgment from the start. Who paints: Claude cannot paint. Codex can, in a session a person drives. Whether it can paint on your subscription with nobody clicking is not checked; that is the biggest unknown here. The separate paid picture service stays off.</p>
 </section>
 
 <section>
-<div class="num">6 · Safety checks</div>
-<h2>We agree on the Mac checks. Most of the rest protects something other than "safety"</h2>
+<div class="num">6 · Workers</div>
+<h2>Job titles fell from eighteen to about twelve. Hands did not fall</h2>
+<div class="dia"><pre class="mermaid">
+flowchart TD
+  A["Look designer makes one example"] --> B["You try it in the scene"]
+  B -->|make this set| C["Controller hands out separate pieces"]
+  C --> D["Painter A, a Codex worker"]
+  C --> E["Painter B, a Codex worker"]
+  D --> F["Look designer checks the pictures together and in play"]
+  E --> F
+  F -->|fix the odd ones| C
+  F -->|ready| G["You see the set and can replace one piece"]
+</pre></div>
 <div class="cols">
-<div class="col go"><h3>Remove (once work leaves your Mac)</h3><div class="chips"><span class="chip">Mac inventory and Apple setup</span><span class="chip">Local process clean-up</span><span class="chip">Outside page fetching and paid picture requests from code-only jobs</span></div></div>
-<div class="col mid"><h3>Lighten</h3><div class="chips"><span class="chip">Permission per service: one reusable grant</span><span class="chip">Licence checks: only for new material and before release</span><span class="chip">Repeated screen and build checks: reuse unchanged proof</span><span class="chip">Routine logs shorter</span></div></div>
-<div class="col keep"><h3>Keep</h3><div class="chips"><span class="chip">Each job sees only its own project</span><span class="chip">Each worker has only its own tools</span><span class="chip">Game code runs walled off</span><span class="chip">Your login and keys stay hidden</span><span class="chip">Usage limits, no double charges</span><span class="chip">Time limits, retry limits, Stop</span><span class="chip">Saved versions, undo, recovery</span></div></div>
+<div class="col keep"><h3>Kept: every designer and maker</h3><div class="chips"><span class="chip">Rules</span><span class="chip">Screen layout</span><span class="chip">Look</span><span class="chip">Builder</span><span class="chip">World</span><span class="chip">Story</span><span class="chip">Sound</span><span class="chip">Tester</span><span class="chip">Rights</span></div></div>
+<div class="col go"><h3>Back, because art may be painted</h3><div class="chips"><span class="chip">Picture maker</span><span class="chip">Picture preparer: cuts out and lines up pictures so moving characters stay steady</span></div></div>
+<div class="col mid"><h3>Folded in or made automatic</h3><div class="chips"><span class="chip">Opening interviewer → interpreter</span><span class="chip">Routine coordination → controller</span><span class="chip">Machine check → a program</span><span class="chip">Packing the game → a program</span><span class="chip">Two 3D roles → world and look</span></div></div>
+<div class="col new"><h3>New, and by exception</h3><div class="chips"><span class="chip">Interpreter</span><span class="chip">Picture feedback</span><span class="chip">Outside-art finder, only when existing art is wanted</span></div></div>
 </div>
-<p class="note">Today the agents work on your own Mac, so "it runs in the cloud" is not true yet. For the removals to be sound, a remote job must get only its project copy: no local folders, no keys, no login. Whether your subscription can be used away from the Mac is not yet proven.</p>
+<p class="note">A title is a set of instructions; it can be started as many times as the work needs. Your idea of a designer who hands work to helpers is how painted sets would be made. Astra's caution: start with one Codex painter, then two at once if the style holds; if the style drifts twice, stop and show you the mismatch. More hands only help up to what the Mac and the two subscriptions can carry.</p>
 </section>
 
 <section>
-<div class="num">7 · Reviewers</div>
-<h2>From six document reviews to automatic checks plus one reviewer that plays</h2>
+<div class="num">7 · Where it runs</div>
+<h2>You steer from a web page; your Mac does the work</h2>
+<div class="dia"><pre class="mermaid">
+flowchart TD
+  A["Your page, on any device"] --> B["Private mailbox"]
+  B -->|Mac collects your answers| C["Controller on your Mac"]
+  C --> D["Claude and Codex workers on your Mac"]
+  D --> C
+  C -->|pictures, playable copies, progress| B
+  B --> A
+</pre></div>
 <div class="cols">
-<div class="col mid"><h3>Before: six reviews of documents</h3><div class="chips"><span class="chip">Rights</span><span class="chip">Rules</span><span class="chip">Screens</span><span class="chip">Content list</span><span class="chip">Technical plan</span><span class="chip">Assembly</span></div><p class="note">Each one a separate model reading text, each one a wait.</p></div>
-<div class="col go"><h3>After</h3><div class="chips"><span class="chip">Counts, values, navigation, sizes, versions: checked by software</span><span class="chip">Rights: only when something new is used</span><span class="chip">Assembly review: dropped, replaced by a drawn map</span></div></div>
-<div class="col new"><h3>New: the play reviewer</h3><div class="chips"><span class="chip">Plays the exact build</span><span class="chip">Tries a bad move</span><span class="chip">Checks a small screen</span><span class="chip">Looks for a dull or winning-always strategy</span><span class="chip">Shows one marked frame per issue</span></div><p class="note">Only at the first full round and at the complete game. No model reviewer on small edits.</p></div>
+<div class="col go"><h3>Already exists</h3><div class="chips"><span class="chip">The studio page and its private mailbox</span><span class="chip">Picture uploads and playable copies</span><span class="chip">Workers on your Claude subscription</span></div></div>
+<div class="col mid"><h3>Missing</h3><div class="chips"><span class="chip">Buttons that record exactly which picture you kept</span><span class="chip">Workers on your Codex subscription</span><span class="chip">A start that needs no key file</span></div></div>
+<div class="col keep"><h3>Stays: every Mac protection</h3><div class="chips"><span class="chip">Each job sees only its own folder</span><span class="chip">Game code runs walled off</span><span class="chip">Logins never leave the Mac</span><span class="chip">Stop, undo, recovery</span><span class="chip">Usage limits</span></div></div>
 </div>
-<p class="note">Your approvals stay but move: the look at the first board, the feel at the first full round, the whole game, and the final copy. A lesson from the last game: 32 of 75 screen problems came from a layout approved on paper, so the first hand is drawn and measured with real card names before more cards are made.</p>
+<p class="note">Both chats would choose this arrangement. The Mac must be on and awake for new work; when it sleeps the page still shows the last result. The page sends only small named actions such as "keep picture 3 of set 7", never commands. The earlier idea of dropping the Mac checks no longer applies, because the work stays on the Mac.</p>
 </section>
 
 <section>
-<div class="num">8 · Workers</div>
-<h2>Eighteen roles become about ten, plus two new functions</h2>
+<div class="num">8 · Reviewers and the discussion group</div>
+<h2>Software checks, one reviewer that plays, and two models discussing only the hard questions</h2>
+<div class="dia"><pre class="mermaid">
+flowchart TD
+  P["A hard question"] --> C1["Claude answers alone"]
+  P --> C2["Codex answers alone"]
+  C1 --> L["Lead compares the two"]
+  C2 --> L
+  L -->|they agree| R["One recommendation"]
+  L -->|they differ| X["One exchange: each tests the other's weakest point"]
+  X --> Y["One recommendation, or two versions you can play"]
+</pre></div>
 <div class="cols">
-<div class="col keep"><h3>Keep</h3><div class="chips"><span class="chip">Rules designer</span><span class="chip">Interface designer</span><span class="chip">Look designer</span><span class="chip">Builder</span><span class="chip">Tester (expanded: plays)</span><span class="chip">Rights checker (on demand)</span><span class="chip">World builder, story writer, sound (when needed)</span></div></div>
-<div class="col mid"><h3>Merge or automate</h3><div class="chips"><span class="chip">Operator → controller</span><span class="chip">Interviewer → interpreter</span><span class="chip">Image maker → look designer</span><span class="chip">Sprite processor → builder</span><span class="chip">Model maker → world builder</span><span class="chip">Model finisher → look designer</span><span class="chip">Machine check, packager → automatic</span></div></div>
-<div class="col go"><h3>Retire</h3><div class="chips"><span class="chip">Asset sourcer (no outside art search)</span></div></div>
-<div class="col new"><h3>New</h3><div class="chips"><span class="chip">Interpreter: words → exact change</span><span class="chip">Picture feedback: results → pictures and captions</span></div></div>
+<div class="col go"><h3>When it is called</h3><div class="chips"><span class="chip">A decision that touches many pieces</span><span class="chip">Two goals in conflict</span><span class="chip">A step that failed twice</span><span class="chip">You ask for it</span></div></div>
+<div class="col mid"><h3>What it costs</h3><div class="chips"><span class="chip">Three to five model turns</span><span class="chip">About 1 to 5 minutes</span><span class="chip">Allowance on both subscriptions</span></div></div>
+<div class="col keep"><h3>Who decides</h3><div class="chips"><span class="chip">Lead: details that are easy to undo</span><span class="chip">You: feel, scope, spending</span><span class="chip">The tester stays outside the discussion</span></div></div>
 </div>
+<p class="note">Your question of today, and both chats say yes, on demand. It is not used for ordinary edits, and a disagreement about taste goes to you as a visible choice instead of a longer argument. It needs workers on Codex, which are not built. Unchanged from the first version: six document reviews become software checks plus one reviewer that plays the game at the first full play-through and at the end.</p>
 </section>
 
 <section>
 <div class="num">9 · Size of the change</div>
-<h2>What survives and how much work</h2>
-<div class="bar">
-<span>Card path on the Mac</span><i style="width:44%"></i>
-<span>+ private remote</span><i style="width:67%"></i>
-<span>+ story, management, action, 3D</span><i style="width:100%"></i>
+<h2>About 19 to 36 weeks of one agent's work, by Astra's judgment</h2>
+<div class="bar wide">
+<span>Shared page, saved decisions, replay, undo</span><i style="width:67%"></i>
+<span>Mac connection, both subscriptions, recovery</span><i style="width:50%"></i>
+<span>Painted and coded examples, helpers, tries, sets</span><i style="width:67%"></i>
+<span>Choice maps and checks for several kinds, 3D</span><i style="width:100%"></i>
+<span>Discussion group</span><i class="o" style="width:17%"></i>
 </div>
-<p class="note">Astra's estimate, in weeks of one agent's work: 8–16 for a small complete card path on the Mac, 12–24 with private remote running, 18–36 with the other kinds of game. Several agents can work at once, so calendar time is shorter. Kept: saved records, versions and approvals, worker limits, the model connections, browser play and capture. Replaced: the fixed march through documents, the stage order and recipes, the Godot and Unreal presets. These are judgments; nothing was timed.</p>
+<p class="note">Bars show the upper end of each part: 5–8, 3–6, 4–8, 6–12 and 1–2 weeks. Several agents work at once, so calendar time is shorter. Staying on the Mac saves work; painted art, several kinds of game from the start and two subscriptions add work. Nothing was timed. Astra's order of building: first the page, preview, play, Keep and Undo, tried on a conversation, a jump and a purchase side by side; then painters, helpers and sets; then mixed games, 3D and delivery.</p>
 </section>
 
 <section>
-<div class="num">10 · Your choices</div>
-<h2>Five questions</h2>
-<div class="q"><b>1. What do we prove first?</b><div class="ab"><div><em>A card round</em> tests prices, purchases and quick changes first. Closest to what exists.</div><div><em>A story scene</em> tests first whether the pictures carry feeling.</div></div></div>
-<div class="q"><b>2. When several cards follow the same pattern, how often do we stop?</b><div class="ab"><div><em>Each card</em>: closest control, more stops.</div><div><em>One example, then the set</em>: you try one and approve the matching ones together. Faster.</div></div></div>
-<div class="q"><b>3. When a change takes longer than 15 seconds, what appears first?</b><div class="ab"><div><em>A rough working example</em>: something to try sooner, may look unfinished.</div><div><em>The finished change only</em>: the current game stays open with a progress picture.</div></div></div>
-<div class="q"><b>4. Painted art or art drawn in code?</b><div class="ab"><div><em>Code only</em>: what you see is exactly what you play; free; a clean, flat style.</div><div><em>Painted too</em>: richer looks; needs a picture model (Codex subscription or the paid service) and uses allowance or money.</div></div></div>
-<div class="q"><b>5. Where does the first trial run?</b><div class="ab"><div><em>On your Mac</em>: playing sooner; the local protections stay.</div><div><em>Remote from the start</em>: the Mac checks can go; adds 4–8 weeks and depends on using your subscription away from the Mac.</div></div></div>
+<div class="num">10 · Still open</div>
+<h2>Two things for you</h2>
+<div class="q"><b>1. May Astra try one painted picture on your Codex subscription with nobody clicking?</b><div class="ab"><div><em>Yes</em>: it uses a little of your Codex allowance, and we learn whether painted sets can be made automatically.</div><div><em>No</em>: painted art comes only from a Codex session a person drives, or from art you supply.</div></div></div>
+<div class="q"><b>2. Is the structure settled enough to start building the first part?</b><div class="ab"><div><em>Yes</em>: Astra starts the page, preview, play, Keep and Undo, and you get something to try first.</div><div><em>Not yet</em>: we stay on paper and you tell us what to change.</div></div></div>
 </section>
 </div>
 </main>
