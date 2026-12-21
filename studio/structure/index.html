@@ -72,7 +72,7 @@ pre.mermaid{margin:0;background:transparent}
 <div class="wrap">
 <header>
 <h1>New pipeline structure</h1>
-<p class="sub">Sixth version, 21 December, with the painting test, the agreed documents and the map of game kinds. Nothing is built yet. Worked out by the designer chat and Astra; where the two differ it is said.</p>
+<p class="sub">Seventh version, 21 December, with your decision on the kinds of game, the drawing of the shared core and the list of documents left out. Nothing is built yet. Worked out by the designer chat and Astra; where the two differ it is said.</p>
 </header>
 
 <section>
@@ -92,6 +92,7 @@ pre.mermaid{margin:0;background:transparent}
 <div><b>Documents fill step by step</b><span>A fixed set of named documents. Nothing is generated in full at the start; you fill no forms.</span></div>
 <div><b>References</b><span>You are asked what you have in mind: a game, a website, a novel, anything. Nothing is copied.</span></div>
 <div><b>Questions</b><span>A question gets an answer and starts no work.</span></div>
+<div><b>Map first, one core</b><span>The map of kinds is drawn first, one shared core is built, and kinds are added one at a time.</span></div>
 </div>
 </section>
 
@@ -168,8 +169,8 @@ flowchart TD
 </div>
 <p class="note">Both chats now agree on these eleven and on the headings inside them; nothing from your own list (glossary, functions, to-do, problems, PRD, design) is lost. The set is yours to decide. Today's built pipeline does the opposite: its first two stages require 17 files (brief, rights plan, rules, screens, content list, technical plan and more) before anything can be played, and it has no glossary, function guide, to-do list or problem list at all.</p>
 <div class="cols">
-<div class="col go"><h3>From the open-source project: worth taking</h3><div class="chips"><span class="chip">Game pillars</span><span class="chip">Art bible, sound bible</span><span class="chip">Level, character, economy, difficulty sheets</span><span class="chip">Screen and control sheets, accessibility</span><span class="chip">Technical decisions, list of systems</span><span class="chip">Problem report and test evidence</span><span class="chip">The three sizes of change</span><span class="chip">Documents written from what was built</span><span class="chip">Lessons after a game</span></div><p class="note">About 25 of its 65. Taken as headings inside our eleven documents, filled as you go; a sheet appears only for a kind of game that needs it.</p></div>
-<div class="col mid"><h3>Skip</h3><div class="chips"><span class="chip">Sprint plans, milestones, work stories</span><span class="chip">Pitch document, risk register</span><span class="chip">Store certification, launch, patch notes</span><span class="chip">Incident response, long-run test</span></div><p class="note">These serve a human team's schedule, a store release and a live service.</p></div>
+<div class="col go"><h3>From the open-source project: worth taking</h3><div class="chips"><span class="chip">Game pillars</span><span class="chip">Art bible, sound bible</span><span class="chip">Level, character, economy, difficulty sheets</span><span class="chip">Screen and control sheets, accessibility</span><span class="chip">Technical decisions, list of systems</span><span class="chip">Problem report and test evidence</span><span class="chip">The three sizes of change</span><span class="chip">Documents written from what was built</span><span class="chip">Lessons after a game</span></div><p class="note">33 of its 63 files. Taken as headings inside our eleven documents, filled as you go; a sheet appears only for a kind of game that needs it.</p></div>
+<div class="col mid"><h3>Skip</h3><div class="chips"><span class="chip">Sprint plans, milestones, work stories</span><span class="chip">Pitch document, risk register</span><span class="chip">Store certification, launch, patch notes</span><span class="chip">Incident response, long-run test</span></div><p class="note">30 files and two folders. They serve a human team's schedule, a store release, a live service, or the open-source tool itself.</p></div>
 </div>
 </section>
 
@@ -197,7 +198,7 @@ flowchart TD
 </section>
 
 <section>
-<div class="num">New · Kinds of game</div>
+<div class="num">Kinds of game</div>
 <h2>One browser game is a mix: pick from each layer, on one shared core</h2>
 <div class="dia"><pre class="mermaid">
 mindmap
@@ -241,6 +242,17 @@ mindmap
       Drawn in code
       Painted
       Supplied
+</pre></div>
+<p class="note">The shared core, the same for every game, and what each layer plugs into it:</p>
+<div class="dia"><pre class="mermaid">
+flowchart TD
+  A["Your idea, references and choices"] --> B["One designer and one history of the game"]
+  C["Kind of play, players, time, saving"] -->|moves and what follows from them| D["One playable scene"]
+  E["How it is shown, size, content, art"] -->|scenes and controls| D
+  B --> D
+  D --> F["You try it. A quick look. What was not checked is said"]
+  F --> G["Keep, adjust or undo"]
+  G --> B
 </pre></div>
 <div class="steps">
 <div class="step"><b>Try 1 · Illustrated mystery</b><span>Choose a reply and return later. Shows the core remembers a consequence without turns, scores or a winner.</span></div>
@@ -450,9 +462,8 @@ flowchart TD
 
 <section>
 <div class="num">10 · Still open</div>
-<h2>Two things for you</h2>
-<div class="q"><b>1. Do we use this set of eleven documents for every game?</b><div class="ab"><div><em>Yes</em>: these eleven names become fixed. They start almost empty and fill as you talk.</div><div><em>Change it</em>: tell us what to add, remove or rename, and we redraw the set.</div></div></div>
-<div class="q"><b>2. All kinds of game: the whole map first, or one by one?</b><div class="ab"><div><em>Map first, one core, kinds added one at a time</em>: what the designer chat recommends. The one-page map is in the section "Kinds of game" above.</div><div><em>Design every kind fully first</em>: much paper built on guesses.</div><div><em>Build kinds apart and join at the end</em>: joining would mean rebuilding most of it.</div></div></div>
+<h2>One thing for you</h2>
+<div class="q"><b>Do we use this set of eleven documents for every game?</b><div class="ab"><div><em>Yes</em>: these eleven names become fixed. They start almost empty and fill as you talk.</div><div><em>Change it</em>: tell us what to add, remove or rename, and we redraw the set.</div></div></div>
 <p class="note">Building has not started. It waits for your word.</p>
 </section>
 </div>
