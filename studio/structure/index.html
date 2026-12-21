@@ -1,0 +1,271 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>New pipeline structure</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600&display=swap">
+<style>
+:root{--bg:#f6f4ef;--card:#ffffff;--fg:#1d2230;--mute:#5c6475;--line:#dcd8cf;--accent:#3b5bdb;--go:#2b8a3e;--gobg:#e3f4e6;--mid:#b7791f;--midbg:#fbf0d9;--keep:#3b5bdb;--keepbg:#e4eafc;--new:#9c36b5;--newbg:#f5e6fa}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#14161c;--card:#1d2029;--fg:#e8eaf0;--mute:#9aa2b3;--line:#2f3442;--accent:#8ea2ff;--go:#69db7c;--gobg:#16301c;--mid:#f0b860;--midbg:#3a2c10;--keep:#8ea2ff;--keepbg:#1c2547;--new:#da8cf0;--newbg:#33193d;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#14161c;--card:#1d2029;--fg:#e8eaf0;--mute:#9aa2b3;--line:#2f3442;--accent:#8ea2ff;--go:#69db7c;--gobg:#16301c;--mid:#f0b860;--midbg:#3a2c10;--keep:#8ea2ff;--keepbg:#1c2547;--new:#da8cf0;--newbg:#33193d;color-scheme:dark}
+body{background:var(--bg);color:var(--fg);font:15px/1.5 Inter,system-ui,sans-serif}
+.wrap{max-width:1040px;margin:0 auto;padding-block:28px 60px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:flex;flex-direction:column;gap:26px}
+h1,h2{font-family:"Space Grotesk",Inter,sans-serif;text-wrap:balance;margin:0}
+h1{font-size:30px}h2{font-size:21px}
+.sub{color:var(--mute);max-width:65ch;margin:6px 0 0}
+section{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;display:flex;flex-direction:column;gap:14px;min-width:0}
+.num{font:600 12px "Space Grotesk";letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
+.dia{overflow-x:auto}
+pre.mermaid{margin:0;background:transparent}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px}
+.step{border:1px solid var(--line);border-radius:10px;padding:10px;display:flex;flex-direction:column;gap:4px;min-width:0}
+.step b{font:600 14px "Space Grotesk"}
+.step .t{font-size:12px;color:var(--accent);font-weight:600}
+.step span{font-size:13px;color:var(--mute)}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+.col{border-radius:10px;padding:12px;display:flex;flex-direction:column;gap:8px;min-width:0}
+.col h3{margin:0;font:600 14px "Space Grotesk"}
+.go{background:var(--gobg)}.go h3{color:var(--go)}
+.mid{background:var(--midbg)}.mid h3{color:var(--mid)}
+.keep{background:var(--keepbg)}.keep h3{color:var(--keep)}
+.new{background:var(--newbg)}.new h3{color:var(--new)}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:3px 10px;font-size:13px}
+.bar{display:grid;grid-template-columns:110px 1fr;gap:6px 10px;align-items:center;font-size:13px}
+.bar i{display:block;height:16px;border-radius:4px;background:var(--accent)}
+.bar .o{background:var(--mid)}
+.q{border-left:4px solid var(--accent);padding:6px 0 6px 12px;display:flex;flex-direction:column;gap:6px}
+.q b{font-size:15px}
+.ab{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:8px}
+.ab div{border:1px solid var(--line);border-radius:8px;padding:8px 10px;font-size:13px}
+.ab em{font-style:normal;font-weight:600;color:var(--accent)}
+.note{font-size:13px;color:var(--mute);margin:0;max-width:75ch}
+.kw{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:8px}
+.kw div{border:1px solid var(--line);border-radius:10px;padding:10px;min-width:0}
+.kw b{display:block;font:600 14px "Space Grotesk";margin-bottom:4px}
+.kw span{font-size:12.5px;color:var(--mute)}
+</style>
+</head>
+<body>
+<main>
+<div class="wrap">
+<header>
+<h1>New pipeline structure</h1>
+<p class="sub">A proposal for you to decide. Nothing is built yet. Worked out on 21 December by the designer chat and Astra from what you said on 20 and 21 December.</p>
+</header>
+
+<section>
+<div class="num">1 · The new order</div>
+<h2>Three looks first, then play, then one change at a time</h2>
+<div class="dia"><pre class="mermaid">
+flowchart LR
+  A["Your idea in one sentence"] --> B["Same scene, three looks"]
+  B -->|you pick one| C["That look, playable: one move"]
+  C --> D["Say one change"]
+  D --> E{"Before / after. Keep?"}
+  E -->|adjust| D
+  E -->|go back| D
+  E -->|keep| F["Saved version"]
+  F -->|next move, card or scene| D
+  F -->|round ready| G["Play a full round"]
+  G -->|grow or fix| D
+  G -->|all content in| H["Play the whole game"]
+  H -->|fix one thing| D
+  H -->|approve| I["Finished browser game"]
+</pre></div>
+<div class="steps">
+<div class="step"><b>1 Look</b><span class="t">10–30 s</span><span>Three working drawings of the same moment</span></div>
+<div class="step"><b>2 First move</b><span class="t">30–90 s</span><span>Tap, see the result, undo</span></div>
+<div class="step"><b>3 One change</b><span class="t">2–15 s</span><span>Before and after, both playable</span></div>
+<div class="step"><b>4 Full round</b><span class="t">1–3 min check</span><span>Win or lose, restart; a map of what is missing</span></div>
+<div class="step"><b>5 Grow</b><span class="t">15–90 s each</span><span>One card family or effect at a time</span></div>
+<div class="step"><b>6 Whole game</b><span class="t">2–5 min check</span><span>Route map, replays of trouble spots</span></div>
+<div class="step"><b>7 Deliver</b><span class="t">1–3 min</span><span>Open the final copy on a clean page</span></div>
+</div>
+<p class="note">One step is one decision you can judge in a single scene or a short play. The times are targets for a small card game and are not measured yet. A story game starts the same way: the same opening line shown in three looks.</p>
+</section>
+
+<section>
+<div class="num">2 · The quick loop</div>
+<h2>One sentence becomes a visible change in about 15 seconds</h2>
+<div class="dia"><pre class="mermaid">
+flowchart LR
+  S["You: make a new deal cost one coin"] --> T["Turned into exact game language"]
+  T --> U["Applied to a private copy"]
+  U --> V["Replayed from the same deal"]
+  V --> W["Before and after, side by side, both playable"]
+  W --> X["Keep · Adjust · Go back"]
+</pre></div>
+<div class="bar">
+<span>Save your words</span><i style="width:7%"></i>
+<span>Understand</span><i style="width:40%"></i>
+<span>Check and apply</span><i style="width:13%"></i>
+<span>Replay and capture</span><i style="width:27%"></i>
+<span>Show the pair</span><i style="width:13%"></i>
+<span>New code instead</span><i class="o" style="width:100%"></i>
+</div>
+<p class="note">Blue bars together are 15 seconds. A change that needs new code (orange) takes 30 to 90 seconds; the first real frame is shown as soon as it exists, marked "still testing". A ready-made slider or button answers in under 2 seconds. Before building more, we would time 30 ordinary requests and aim for 27 right first time within 15 seconds.</p>
+</section>
+
+<section>
+<div class="num">3 · Words in, pictures out</div>
+<h2>Your plain words go in; game language stays inside; pictures come back</h2>
+<div class="dia"><pre class="mermaid">
+flowchart LR
+  A["Sentence, tap or mark on the screen"] --> B["Interpreter reads the scene and the choice map"]
+  B --> C{"Could two different games fit?"}
+  C -->|yes| D["One picture choice: A or B"] --> B
+  C -->|no| E["Exact instruction, kept inside"]
+  E --> F["Act on a copy"]
+  F --> G["Real play, picture or chart"]
+  G --> H["One short caption and the next choice"]
+</pre></div>
+<p class="note">It decides silently when you already said the answer or the detail is easy to undo. It asks once, with two pictures or two short clips, only when the choice changes what gets built. You never get a plan to read and approve.</p>
+</section>
+
+<section>
+<div class="num">4 · The choice map for a card game</div>
+<h2>Your keyword idea: ten areas, each a handful of game-changing choices</h2>
+<div class="dia"><pre class="mermaid">
+mindmap
+  root((Card game))
+    Look
+      World
+      Drawing style
+      Colour
+      Light
+      Motion
+    Layout
+      Table
+      Hand
+      Shop
+      Price position
+      Detail view
+    How to play
+      Players
+      Tap or drag
+      Targets
+      Confirm
+      Undo
+    Rules
+      Goal
+      Turn
+      Draw
+      Order
+      Tie
+    Deck
+      Built before or during
+      Copies
+      Opening hand
+      Discard
+      Combos
+    Numbers and chance
+      Income
+      Price
+      Damage
+      Odds
+      Luck limit
+    Time
+      Length
+      Clock
+      Rounds
+      Pace
+      Saving
+    Opponent
+      Shows intent
+      Style
+      Difficulty
+      Teaching
+      After a loss
+    Growth
+      Rewards
+      Upgrades kept
+      New sets
+      New rules
+      Old saves
+    Reading and feedback
+      Text or symbols
+      Language
+      Size
+      Signals
+      Sound
+</pre></div>
+<div class="kw">
+<div><b>How it is used</b><span>You say "make it cheaper" while pointing at Deal again. The map says this is Price. It tries one coin less and shows what that buys.</span></div>
+<div><b>How it asks</b><span>Each entry carries a pair of pictures: "Fan or row?", "Flat mat or angled table?". You only see the next one that matters.</span></div>
+<div><b>Other kinds of game</b><span>Same structure, different lists: story (viewpoint, branching, endings), management (scarcity, queues, growth), action (movement, aim, timing), 3D (camera, scale, light).</span></div>
+<div><b>How it grows</b><span>Each repeated misunderstanding adds an example to the map. Games already made keep the edition they were made with.</span></div>
+</div>
+</section>
+
+<section>
+<div class="num">5 · Where pictures come from</div>
+<h2>Almost every picture is free: it is the game itself, or drawn in code</h2>
+<div class="cols">
+<div class="col go"><h3>No picture model needed</h3><div class="chips"><span class="chip">Screenshots of real play</span><span class="chip">Three looks side by side</span><span class="chip">Diagrams and mind maps</span><span class="chip">Charts of match results</span><span class="chip">3D shapes and light in three.js</span></div></div>
+<div class="col mid"><h3>Needs a picture model</h3><div class="chips"><span class="chip">A painted illustration as inspiration</span><span class="chip">Painted card art, if you want it in the game</span></div></div>
+</div>
+<p class="note">Astra's pick: every worker on your Claude subscription, all shipped art drawn in code, the paid picture service left off. Your Codex subscription can paint pictures in an interactive session (not verified on your account). The designer chat's caution: art drawn in code has a ceiling. It suits clean, flat or geometric looks; it will not match painted card illustrations. That is question 4 below.</p>
+</section>
+
+<section>
+<div class="num">6 · Safety checks</div>
+<h2>We agree on the Mac checks. Most of the rest protects something other than "safety"</h2>
+<div class="cols">
+<div class="col go"><h3>Remove (once work leaves your Mac)</h3><div class="chips"><span class="chip">Mac inventory and Apple setup</span><span class="chip">Local process clean-up</span><span class="chip">Outside page fetching and paid picture requests from code-only jobs</span></div></div>
+<div class="col mid"><h3>Lighten</h3><div class="chips"><span class="chip">Permission per service: one reusable grant</span><span class="chip">Licence checks: only for new material and before release</span><span class="chip">Repeated screen and build checks: reuse unchanged proof</span><span class="chip">Routine logs shorter</span></div></div>
+<div class="col keep"><h3>Keep</h3><div class="chips"><span class="chip">Each job sees only its own project</span><span class="chip">Each worker has only its own tools</span><span class="chip">Game code runs walled off</span><span class="chip">Your login and keys stay hidden</span><span class="chip">Usage limits, no double charges</span><span class="chip">Time limits, retry limits, Stop</span><span class="chip">Saved versions, undo, recovery</span></div></div>
+</div>
+<p class="note">Today the agents work on your own Mac, so "it runs in the cloud" is not true yet. For the removals to be sound, a remote job must get only its project copy: no local folders, no keys, no login. Whether your subscription can be used away from the Mac is not yet proven.</p>
+</section>
+
+<section>
+<div class="num">7 · Reviewers</div>
+<h2>From six document reviews to automatic checks plus one reviewer that plays</h2>
+<div class="cols">
+<div class="col mid"><h3>Before: six reviews of documents</h3><div class="chips"><span class="chip">Rights</span><span class="chip">Rules</span><span class="chip">Screens</span><span class="chip">Content list</span><span class="chip">Technical plan</span><span class="chip">Assembly</span></div><p class="note">Each one a separate model reading text, each one a wait.</p></div>
+<div class="col go"><h3>After</h3><div class="chips"><span class="chip">Counts, values, navigation, sizes, versions: checked by software</span><span class="chip">Rights: only when something new is used</span><span class="chip">Assembly review: dropped, replaced by a drawn map</span></div></div>
+<div class="col new"><h3>New: the play reviewer</h3><div class="chips"><span class="chip">Plays the exact build</span><span class="chip">Tries a bad move</span><span class="chip">Checks a small screen</span><span class="chip">Looks for a dull or winning-always strategy</span><span class="chip">Shows one marked frame per issue</span></div><p class="note">Only at the first full round and at the complete game. No model reviewer on small edits.</p></div>
+</div>
+<p class="note">Your approvals stay but move: the look at the first board, the feel at the first full round, the whole game, and the final copy. A lesson from the last game: 32 of 75 screen problems came from a layout approved on paper, so the first hand is drawn and measured with real card names before more cards are made.</p>
+</section>
+
+<section>
+<div class="num">8 · Workers</div>
+<h2>Eighteen roles become about ten, plus two new functions</h2>
+<div class="cols">
+<div class="col keep"><h3>Keep</h3><div class="chips"><span class="chip">Rules designer</span><span class="chip">Interface designer</span><span class="chip">Look designer</span><span class="chip">Builder</span><span class="chip">Tester (expanded: plays)</span><span class="chip">Rights checker (on demand)</span><span class="chip">World builder, story writer, sound (when needed)</span></div></div>
+<div class="col mid"><h3>Merge or automate</h3><div class="chips"><span class="chip">Operator → controller</span><span class="chip">Interviewer → interpreter</span><span class="chip">Image maker → look designer</span><span class="chip">Sprite processor → builder</span><span class="chip">Model maker → world builder</span><span class="chip">Model finisher → look designer</span><span class="chip">Machine check, packager → automatic</span></div></div>
+<div class="col go"><h3>Retire</h3><div class="chips"><span class="chip">Asset sourcer (no outside art search)</span></div></div>
+<div class="col new"><h3>New</h3><div class="chips"><span class="chip">Interpreter: words → exact change</span><span class="chip">Picture feedback: results → pictures and captions</span></div></div>
+</div>
+</section>
+
+<section>
+<div class="num">9 · Size of the change</div>
+<h2>What survives and how much work</h2>
+<div class="bar">
+<span>Card path on the Mac</span><i style="width:44%"></i>
+<span>+ private remote</span><i style="width:67%"></i>
+<span>+ story, management, action, 3D</span><i style="width:100%"></i>
+</div>
+<p class="note">Astra's estimate, in weeks of one agent's work: 8–16 for a small complete card path on the Mac, 12–24 with private remote running, 18–36 with the other kinds of game. Several agents can work at once, so calendar time is shorter. Kept: saved records, versions and approvals, worker limits, the model connections, browser play and capture. Replaced: the fixed march through documents, the stage order and recipes, the Godot and Unreal presets. These are judgments; nothing was timed.</p>
+</section>
+
+<section>
+<div class="num">10 · Your choices</div>
+<h2>Five questions</h2>
+<div class="q"><b>1. What do we prove first?</b><div class="ab"><div><em>A card round</em> tests prices, purchases and quick changes first. Closest to what exists.</div><div><em>A story scene</em> tests first whether the pictures carry feeling.</div></div></div>
+<div class="q"><b>2. When several cards follow the same pattern, how often do we stop?</b><div class="ab"><div><em>Each card</em>: closest control, more stops.</div><div><em>One example, then the set</em>: you try one and approve the matching ones together. Faster.</div></div></div>
+<div class="q"><b>3. When a change takes longer than 15 seconds, what appears first?</b><div class="ab"><div><em>A rough working example</em>: something to try sooner, may look unfinished.</div><div><em>The finished change only</em>: the current game stays open with a progress picture.</div></div></div>
+<div class="q"><b>4. Painted art or art drawn in code?</b><div class="ab"><div><em>Code only</em>: what you see is exactly what you play; free; a clean, flat style.</div><div><em>Painted too</em>: richer looks; needs a picture model (Codex subscription or the paid service) and uses allowance or money.</div></div></div>
+<div class="q"><b>5. Where does the first trial run?</b><div class="ab"><div><em>On your Mac</em>: playing sooner; the local protections stay.</div><div><em>Remote from the start</em>: the Mac checks can go; adds 4–8 weeks and depends on using your subscription away from the Mac.</div></div></div>
+</section>
+</div>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@10.9.1/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({startOnLoad:true,securityLevel:"strict",theme:matchMedia("(prefers-color-scheme: dark)").matches?"dark":"neutral"});</script>
+</body>
+</html>
