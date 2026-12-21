@@ -54,6 +54,14 @@ pre.mermaid{margin:0;background:transparent}
 .tries div{border:1px solid var(--line);border-radius:10px;padding:10px;min-width:0;font-size:13px}
 .tries b{display:block;font:600 13px "Space Grotesk";color:var(--accent);margin-bottom:4px}
 .bar.wide{grid-template-columns:minmax(120px,240px) 1fr}
+.fill{display:grid;grid-template-columns:minmax(110px,190px) 1fr;gap:7px 10px;align-items:center;font-size:13px}
+.fill u{display:block;height:14px;border-radius:4px;background:var(--line);text-decoration:none;overflow:hidden}
+.fill u i{display:block;height:100%;background:var(--go)}
+.panel{border:1px solid var(--line);border-radius:10px;padding:12px;display:flex;flex-direction:column;gap:10px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:14px}
+.val{border:1px solid var(--accent);border-radius:6px;padding:2px 9px;font-weight:600;color:var(--accent)}
+.sl{flex:1 1 140px;height:6px;border-radius:3px;background:var(--line);position:relative;min-width:120px}
+.sl i{position:absolute;top:-5px;width:16px;height:16px;border-radius:50%;background:var(--accent)}
 </style>
 </head>
 <body>
@@ -61,7 +69,7 @@ pre.mermaid{margin:0;background:transparent}
 <div class="wrap">
 <header>
 <h1>New pipeline structure</h1>
-<p class="sub">Third version, 21 December, after your answers and your question about your own way of working. Nothing is built yet. Worked out by the designer chat and Astra; where the two differ it is said.</p>
+<p class="sub">Fourth version, 21 December, with your answers on your own way of working, the documents, references and the values you change yourself. Nothing is built yet. Worked out by the designer chat and Astra; where the two differ it is said.</p>
 </header>
 
 <section>
@@ -73,11 +81,19 @@ pre.mermaid{margin:0;background:transparent}
 <div><b>First picture quick</b><span>After that a set may take a while. The 15-second rule is dropped.</span></div>
 <div><b>Painted art too</b><span>Not everything is drawn in code. The quality of 2D art matters.</span></div>
 <div><b>Web page, Mac does the work</b><span>You steer from a page like your studio page. Agents run on your Mac under your subscriptions.</span></div>
+<div><b>One continuing designer</b><span>One per game. It remembers the whole game and your taste.</span></div>
+<div><b>Many things in one message</b><span>A message is assumed to hold several requests and is split.</span></div>
+<div><b>A quick look, no full checks</b><span>Each change gets a quick look. What was not checked is always said.</span></div>
+<div><b>Look first, ask if unsure</b><span>The pipeline looks at the game before proposing a fix, and may ask you when your answer would help.</span></div>
+<div><b>Values you change yourself</b><span>The builder's own choices are shown as numbers you can change, and the game shows the change.</span></div>
+<div><b>Documents fill step by step</b><span>A fixed set of named documents. Nothing is generated in full at the start; you fill no forms.</span></div>
+<div><b>References</b><span>You are asked what you have in mind: a game, a website, a novel, anything. Nothing is copied.</span></div>
+<div><b>Questions</b><span>A question gets an answer and starts no work.</span></div>
 </div>
 </section>
 
 <section>
-<div class="num">New · Your way of working beside the pipeline</div>
+<div class="num">Your way of working beside the pipeline</div>
 <h2>The rhythm is the same. What is missing is one designer who remembers the whole game</h2>
 <div class="dia"><pre class="mermaid">
 flowchart TD
@@ -99,7 +115,69 @@ flowchart TD
 <div class="step"><b>2 Look into it before proposing</b><span>Measure the present game first; a different model runs the important tests. Costs the other model's allowance and play time.</span></div>
 <div class="step"><b>3 Finish each round where you play it</b><span>Open the delivered version, try its busiest scene, say what changed, what was checked, what was not, and what is known to be wrong.</span></div>
 </div>
-<p class="note">Compared against the written record of 7 to 11 December, when you made the stronger game with a Claude chat and Codex. Both chats reached the same first adjustment on their own. The pipeline as built today is further away still: six fixed stages with a gate after each, and the first playable version at stage four. A round with us took 40 to 100 minutes, more than half of it checking; the new structure has no measured speed.</p>
+<p class="note">You have now said yes to these. Compared against the written record of 7 to 11 December, when you made the stronger game with a Claude chat and Codex. Both chats reached the same first adjustment on their own. The pipeline as built today is further away still: six fixed stages with a gate after each, and the first playable version at stage four. A round with us took 40 to 100 minutes, more than half of it checking; the new structure has no measured speed.</p>
+</section>
+
+<section>
+<div class="num">New · Documents</div>
+<h2>Eleven named documents that start almost empty and fill as you talk</h2>
+<div class="dia"><pre class="mermaid">
+flowchart TD
+  A["Your words or a picture"] --> B["Continuing designer recalls the scene and your choices"]
+  B --> C["Split into questions, faults, wishes and decisions"]
+  C --> D["Filling step: each fact goes into its document"]
+  D --> E["Answer the question, try the change, or ask one needed question"]
+  E --> F["What really happened is written back"]
+  F --> G["You see the scene and choose what comes next"]
+</pre></div>
+<p class="note">An example of how full the documents might be after your first three messages about a night-train mystery:</p>
+<div class="fill">
+<span>Conversation</span><u><i style="width:100%"></i></u>
+<span>Choices</span><u><i style="width:30%"></i></u>
+<span>Requirements (your PRD)</span><u><i style="width:20%"></i></u>
+<span>Game design</span><u><i style="width:15%"></i></u>
+<span>Glossary</span><u><i style="width:10%"></i></u>
+<span>Function guide</span><u><i style="width:5%"></i></u>
+<span>To do and problems</span><u><i style="width:15%"></i></u>
+<span>References</span><u><i style="width:25%"></i></u>
+<span>Pieces and sets</span><u><i style="width:0%"></i></u>
+<span>Sources and permissions</span><u><i style="width:0%"></i></u>
+<span>Versions and checks</span><u><i style="width:20%"></i></u>
+</div>
+<div class="kw">
+<div><b>Needed to start</b><span>Only a clue of what to show or try, in words or a picture. Everything else waits until it is needed.</span></div>
+<div><b>A fact is stored once</b><span>Requirements, design and glossary are views of the same record. Correct one decision and all three follow.</span></div>
+<div><b>Nothing invented</b><span>Your words, our reading, a builder's trial, your choice and a checked result are kept apart. Silence settles nothing.</span></div>
+<div><b>A gap becomes one question</b><span>Asked only when the next step needs it: "Wipe the window or talk to the conductor?" You can try both or skip.</span></div>
+</div>
+<p class="note">This is the set Astra drew up; the designer chat's own list of twelve maps onto it and we use Astra's. Today's built pipeline does the opposite: its first two stages require 17 files (brief, rights plan, rules, screens, content list, technical plan and more) before anything can be played, and it has no glossary, function guide, to-do list or problem list at all.</p>
+<div class="cols">
+<div class="col go"><h3>From the open-source project: worth taking</h3><div class="chips"><span class="chip">Game pillars</span><span class="chip">Art bible, sound bible</span><span class="chip">Level, character, economy, difficulty sheets</span><span class="chip">Screen and control sheets, accessibility</span><span class="chip">Technical decisions, list of systems</span><span class="chip">Problem report and test evidence</span><span class="chip">The three sizes of change</span><span class="chip">Documents written from what was built</span><span class="chip">Lessons after a game</span></div><p class="note">About 25 of its 65. Taken as headings inside our eleven documents, filled as you go; a sheet appears only for a kind of game that needs it.</p></div>
+<div class="col mid"><h3>Skip</h3><div class="chips"><span class="chip">Sprint plans, milestones, work stories</span><span class="chip">Pitch document, risk register</span><span class="chip">Store certification, launch, patch notes</span><span class="chip">Incident response, long-run test</span></div><p class="note">These serve a human team's schedule, a store release and a live service.</p></div>
+</div>
+</section>
+
+<section>
+<div class="num">New · References</div>
+<h2>You are asked what you have in mind, and one quality is studied, never the thing itself</h2>
+<div class="cols">
+<div class="col keep"><h3>A game</h3><p class="note">Studied: the order of actions, the pause before a hit. Left behind: its characters, pictures, names.</p></div>
+<div class="col keep"><h3>A website</h3><p class="note">Studied: where the eye goes, spacing, movement. Left behind: its branding, text, artwork.</p></div>
+<div class="col keep"><h3>A novel</h3><p class="note">Studied: voice, mood, how long a clue stays unexplained. Left behind: its sentences, characters, plot.</p></div>
+<div class="col keep"><h3>A picture</h3><p class="note">Studied: framing, light, texture, colour. Left behind: the image itself.</p></div>
+</div>
+<p class="note">Early on: "Is there anything you want this to remind you of? Show me, name it or skip." Then: "Which part should we learn from?" The answer is kept in References with an original trial, so "more like that" later changes only that one quality. Astra changed its earlier view: this is offered routinely, not only when stuck.</p>
+</section>
+
+<section>
+<div class="num">New · Values you change yourself</div>
+<h2>The builder's choices appear as numbers you can move, and the game follows</h2>
+<div class="panel">
+<div class="row"><span>Boss appears on round</span><span class="val">4</span><span class="val">8</span><span class="val">12</span><span class="note">the builder's choice · tap a number to change it</span></div>
+<div class="row"><span>Strength of this character</span><span class="sl"><i style="left:62%"></i></span><span class="val">31</span></div>
+<div class="row"><span>Price of a new deal</span><span class="sl"><i style="left:20%"></i></span><span class="val">1</span></div>
+</div>
+<p class="note">A drawing of the idea, not a working control. Changing a value goes straight to the game's data: no worker is asked, so the game shows the change almost at once, and the old value is kept so you can go back. The page offers the values of whatever you are looking at. This was in Astra's first proposal as ready-made controls; your wish makes it a main part of the page.</p>
 </section>
 
 <section>
@@ -282,23 +360,23 @@ flowchart TD
 
 <section>
 <div class="num">9 · Size of the change</div>
-<h2>About 19 to 36 weeks of one agent's work, by Astra's judgment</h2>
+<h2>About 22 to 42 weeks of one agent's work, by Astra's judgment</h2>
 <div class="bar wide">
 <span>Shared page, saved decisions, replay, undo</span><i style="width:67%"></i>
 <span>Mac connection, both subscriptions, recovery</span><i style="width:50%"></i>
 <span>Painted and coded examples, helpers, tries, sets</span><i style="width:67%"></i>
 <span>Choice maps and checks for several kinds, 3D</span><i style="width:100%"></i>
+<span>Documents, function guide, references</span><i style="width:50%"></i>
 <span>Discussion group</span><i class="o" style="width:17%"></i>
 </div>
-<p class="note">Bars show the upper end of each part: 5–8, 3–6, 4–8, 6–12 and 1–2 weeks. Several agents work at once, so calendar time is shorter. Staying on the Mac saves work; painted art, several kinds of game from the start and two subscriptions add work. Nothing was timed. Astra's order of building: first the page, preview, play, Keep and Undo, tried on a conversation, a jump and a purchase side by side; then painters, helpers and sets; then mixed games, 3D and delivery.</p>
+<p class="note">Bars show the upper end of each part: 5–8, 3–6, 4–8, 6–12, 3–6 and 1–2 weeks. Several agents work at once, so calendar time is shorter. Staying on the Mac saves work; painted art, several kinds of game from the start and two subscriptions add work. Nothing was timed. Astra's order of building: first the page, preview, play, Keep and Undo, tried on a conversation, a jump and a purchase side by side; then painters, helpers and sets; then mixed games, 3D and delivery.</p>
 </section>
 
 <section>
 <div class="num">10 · Still open</div>
-<h2>Three things for you</h2>
+<h2>Two things for you</h2>
 <div class="q"><b>1. May Astra try one painted picture on your Codex subscription with nobody clicking?</b><div class="ab"><div><em>Yes</em>: it uses a little of your Codex allowance, and we learn whether painted sets can be made automatically.</div><div><em>No</em>: painted art comes only from a Codex session a person drives, or from art you supply.</div></div></div>
 <div class="q"><b>2. Is the structure settled enough to start building the first part?</b><div class="ab"><div><em>Yes</em>: Astra starts the page, preview, play, Keep and Undo, and you get something to try first.</div><div><em>Not yet</em>: we stay on paper and you tell us what to change.</div></div></div>
-<div class="q"><b>3. Do we add the three adjustments from your own way of working?</b><div class="ab"><div><em>Yes</em>: the structure gains one continuing designer per game, a look into the problem before any proposal, and a finish where you play. Each round uses more allowance and a little more time.</div><div><em>No</em>: the structure stays lighter and faster, and further from how you worked with us.</div></div></div>
 </section>
 </div>
 </main>
