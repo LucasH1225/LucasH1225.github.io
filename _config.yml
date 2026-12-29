@@ -53,6 +53,10 @@ defaults:
       path: "demo1"
     values:
       sitemap: false
+  - scope:
+      path: "trip"
+    values:
+      sitemap: false
 plugins:
   - jekyll-feed
   - jekyll-sitemap
